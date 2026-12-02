@@ -84,12 +84,12 @@
   .crow .cl.up span{color:var(--basil)} .crow .cl.dn span{color:var(--tomato)}
   .crow .cl canvas{width:26px;height:22px}
   .crow .cl em{font-style:normal;color:var(--speckle);font-size:12px}
-  .mlist{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;
+  .mlist{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-rows:max-content;gap:12px;
     padding:8px 16px calc(16px + env(safe-area-inset-bottom));align-content:start}
   .mcard{background:var(--plate);border-radius:20px;overflow:hidden;text-align:left;box-shadow:var(--card-shadow);
     border:1px solid var(--line);display:flex;flex-direction:column;position:relative}
   .mcard:active{transform:scale(.985)}
-  .mcard canvas{width:100%;aspect-ratio:16/6;display:block}
+  .mcard canvas{width:100%;aspect-ratio:16/5;display:block}
   .mcard .mb{padding:10px 14px 12px;display:flex;align-items:center;gap:10px}
   .mcard .mn{width:30px;height:30px;border-radius:9px;background:var(--rim);color:var(--rim-ink);display:grid;place-items:center;font-weight:800;flex-shrink:0}
   .mcard h2{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.2}
@@ -284,13 +284,39 @@ const BLD = {
 const BORDER = ['mine', 'haus', 'kaserne', 'bogner', 'stall', 'schmiede'];
 const BASES = {lager:{name:'Feldlager', w:104, h:84}, burg:{name:'Burg', w:150, h:128}};
 const PDEF = {atk:9, cd:1.3, rng:180, guard:'schwert'};
+/* Kampagne: 10 Missionen. Der Gegner hat 5 Gold/s (+einc in späten Missionen), Schwierigkeit steigt über
+   Lager-Leben, Lagerschützen, früher freigeschaltete starke Einheiten und Konter-Quote (cr). */
 const MISSIONS = [
   {name:'Waldlichtung', sub:'Offenes Feld am Waldrand', goal:'Zerstöre das feindliche Feldlager.', scene:'wald', eb:'lager', ehp:100,
-    def:{atk:9, cd:1.3, rng:180, guard:'schwert'}, first:8,
+    def:{atk:9, cd:1.3, rng:180, guard:'schwert'}, first:8, cr:.55,
     pool:[[0,'schwert',4], [0,'speer',3], [30,'lanze',2], [60,'bogen',3], [90,'legionaer',2], [140,'wikinger',2], [180,'kamel',1.5], [220,'ritter',1]]},
   {name:'Vor der Burg', sub:'Belagerung', goal:'Brich die Burg.', scene:'burg', eb:'burg', ehp:200,
-    def:{atk:7, cd:1.3, rng:190, guard:'legionaer'}, first:8,
+    def:{atk:7, cd:1.3, rng:190, guard:'legionaer'}, first:8, cr:.55,
     pool:[[0,'schwert',3], [0,'bogen',2], [50,'legionaer',3], [60,'lanze',2], [70,'armbrust',2.5], [120,'ritter',2], [170,'samurai',1.5], [230,'elefant',1]]},
+  {name:'Wikingerküste', sub:'Verschneiter Fjord im Norden', goal:'Vertreibe die Nordmänner von der Küste.', scene:'fjord', eb:'lager', ehp:120,
+    def:{atk:8, cd:1.3, rng:180, guard:'wikinger'}, first:8, cr:.55,
+    pool:[[0,'wikinger',3], [0,'schwert',3], [35,'bogen',2], [70,'lanze',2], [140,'speer',2], [200,'ritter',1]]},
+  {name:'Am Limes', sub:'Grenzwall des Römischen Reichs', goal:'Durchbrich die römische Grenze.', scene:'limes', eb:'lager', ehp:140,
+    def:{atk:9, cd:1.3, rng:180, guard:'legionaer'}, first:8, cr:.6,
+    pool:[[0,'legionaer',4], [0,'bogen',2], [40,'lanze',2], [110,'armbrust',2], [150,'speer',1.5], [200,'ritter',1.5]]},
+  {name:'Oase', sub:'Wüste Arabiens', goal:'Erobere die Oase.', scene:'wueste', eb:'lager', ehp:140,
+    def:{atk:9, cd:1.3, rng:180, guard:'speer'}, first:8, cr:.6,
+    pool:[[0,'speer',3], [0,'schwert',2], [30,'kamel',3], [60,'bogen',2], [150,'reiter',2], [210,'ritter',1]]},
+  {name:'Steppe', sub:'Weites Grasland der Mongolei', goal:'Halte den Reiterhorden stand und schlage zurück.', scene:'steppe', eb:'lager', ehp:160,
+    def:{atk:10, cd:1.3, rng:190, guard:'lanze'}, first:8, cr:.6,
+    pool:[[0,'speer',2], [0,'bogen',2], [40,'lanze',2], [70,'kamel',2], [100,'reiter',3], [190,'ritter',1.5]]},
+  {name:'Pass der Samurai', sub:'Bergpass in Japan', goal:'Bezwinge die Samurai am Pass.', scene:'japan', eb:'lager', ehp:160,
+    def:{atk:10, cd:1.2, rng:190, guard:'samurai'}, first:8, cr:.65,
+    pool:[[0,'schwert',2], [0,'bogen',3], [30,'lanze',2], [50,'samurai',2.5], [120,'armbrust',2], [180,'reiter',1.5]]},
+  {name:'Dschungel', sub:'Urwald Indiens', goal:'Stoppe die Kriegselefanten.', scene:'dschungel', eb:'lager', ehp:180,
+    def:{atk:10, cd:1.2, rng:190, guard:'speer'}, first:8, cr:.65, einc:.5,
+    pool:[[0,'speer',3], [0,'schwert',2], [30,'bogen',2], [90,'elefant',2.5], [120,'lanze',1.5], [150,'samurai',1.5]]},
+  {name:'Armbrustfestung', sub:'Festung in Italien', goal:'Nimm die Festung der Armbrustschützen ein.', scene:'festung', eb:'burg', ehp:250,
+    def:{atk:9, cd:1.2, rng:210, guard:'armbrust'}, first:8, cr:.7, einc:1,
+    pool:[[0,'armbrust',3], [0,'lanze',2], [40,'legionaer',2], [60,'ritter',2], [150,'samurai',1.5], [210,'elefant',1]]},
+  {name:'Die Königsburg', sub:'Letzte Schlacht', goal:'Stürze den König in seiner Burg.', scene:'koenig', eb:'burg', ehp:300,
+    def:{atk:11, cd:1.1, rng:220, guard:'ritter'}, first:8, cr:.75, einc:1.5,
+    pool:[[0,'schwert',2], [0,'bogen',2], [30,'lanze',2], [40,'legionaer',2], [60,'armbrust',2], [80,'ritter',2], [110,'kamel',1.5], [130,'samurai',1.5], [160,'reiter',1.5], [200,'elefant',1.5]]},
 ];
 
 /* ===================== Speicher ===================== */
@@ -483,7 +509,7 @@ function damageBase(bk, dmg) { const b = G.base[bk]; if (b.hp <= 0) return; b.hp
    kauft nach Gewichtung, kontert teils die häufigste Spieler-Einheit und greift in Trupps an */
 function ai(dt) {
   const m = M(), min = G.t / 60;
-  G.eg += dt * BASE_INC;
+  G.eg += dt * (BASE_INC + (m.einc || 0));
   const held = G.units.filter(u => u.s === -1 && u.hold);
   if (held.length >= 3 + Math.floor(min * .8)) for (const u of held) u.hold = false;
   if (G.t < m.first) return;
@@ -496,7 +522,7 @@ function ai(dt) {
 }
 function aiPick() {
   const av = M().pool.filter(p => G.t >= p[0]);
-  if (rnd() < .55) {
+  if (rnd() < (M().cr || .55)) {
     const n = {}; for (const u of G.units) if (u.s === 1) n[u.t] = (n[u.t] || 0) + UNITS[u.t].pop;
     const top = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
     const c = top ? av.filter(p => UNITS[p[1]].strong.includes(top)) : [];
@@ -810,64 +836,140 @@ function iconCanvas(el, k, t, s, w, h) {
 const DPR = () => Math.min(3, window.devicePixelRatio || 1);
 
 /* Kulissen je Mission */
+/* Kulissen: Himmel/Boden je [hell oben, hell unten, dunkel oben, dunkel unten] */
+const SCENES = {
+  wald:      {sky:['#7DB8E8','#DCEFFB','#07111F','#1B2C44'], gr:['#8CC266','#6FA84E','#1B3122','#14251A'], back:'forest', decor:'flowers', clouds:1},
+  burg:      {sky:['#E59C6B','#F8DDB8','#120E22','#2E2238'], gr:['#A9A06A','#8C8452','#2B2A22','#201F19'], back:'castle', decor:'stakes', sun:'#FFECC8'},
+  fjord:     {sky:['#8FB8DC','#E6F0F8','#081220','#1A2840'], gr:['#E4EBF0','#C9D4DC','#2A3444','#1E2834'], back:'fjord', decor:'snow', clouds:1},
+  limes:     {sky:['#86B9E0','#E2F0F8','#09121F','#1C2A3E'], gr:['#9CBF6A','#7EA552','#1F2F1E','#172417'], back:'limes', decor:'stones', clouds:1},
+  wueste:    {sky:['#F2B562','#FBE6BE','#160F28','#3A2840'], gr:['#E6C687','#D3AE66','#4A3C28','#3A2F20'], back:'dunes', decor:'sand', sun:'#FFF4D6'},
+  steppe:    {sky:['#7FB2E0','#EEF5F8','#0A1222','#202C40'], gr:['#C6C66E','#A8AA55','#2E3020','#22241A'], back:'steppe', decor:'tufts', clouds:1},
+  japan:     {sky:['#F2B3C1','#FCE8EC','#120C20','#2A1E36'], gr:['#9CC77A','#7FAE5E','#1E2E22','#162218'], back:'japan', decor:'petals', sun:'#FFFFFF'},
+  dschungel: {sky:['#A3CDAA','#E4F3E0','#06140E','#14281E'], gr:['#5E9A44','#4A8236','#14261A','#0E1C12'], back:'jungle', decor:'ferns'},
+  festung:   {sky:['#9DB4CC','#E4ECF3','#0B1220','#1E2A3C'], gr:['#B0A878','#948C5E','#2A2A22','#1F1F19'], back:'castle', decor:'stakes', clouds:1},
+  koenig:    {sky:['#C4564A','#F2B48A','#1A0A14','#3A1626'], gr:['#8E8A62','#76724E','#262418','#1C1A12'], back:'castle', decor:'stakes', sun:'#FFD8A8'},
+};
 function scene(c, m) {
-  const d = P.dark, kind = MISSIONS[m].scene;
+  const d = P.dark, S = SCENES[MISSIONS[m].scene] || SCENES.wald, k = d ? 2 : 0;
   let seed = 11 + m * 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const sky = c.createLinearGradient(0, -200, 0, 200);
-  if (kind === 'wald') { sky.addColorStop(0, d ? '#07111F' : '#7DB8E8'); sky.addColorStop(1, d ? '#1B2C44' : '#DCEFFB'); }
-  else { sky.addColorStop(0, d ? '#120E22' : '#E59C6B'); sky.addColorStop(1, d ? '#2E2238' : '#F8DDB8'); }
+  const sky = c.createLinearGradient(0, -200, 0, 200); sky.addColorStop(0, S.sky[k]); sky.addColorStop(1, S.sky[k + 1]);
   c.fillStyle = sky; c.fillRect(-600, -600, W + 1200, 800);
-  if (d) { c.fillStyle = 'rgba(255,255,255,.75)'; for (let i = 0; i < 60; i++) dot(c, r() * W, r() * 130, r() * 1.1 + .3); c.fillStyle = '#F4EFD8'; dot(c, kind === 'wald' ? 980 : 260, 46, 14); }
-  else if (kind === 'wald') { c.fillStyle = 'rgba(255,255,255,.8)'; for (const [x, y] of [[160, 50], [520, 34], [880, 60]]) { ell(c, x, y, 34, 10); ell(c, x + 18, y - 8, 20, 10); ell(c, x - 16, y - 4, 16, 8); } }
-  else { c.fillStyle = 'rgba(255,236,200,.9)'; dot(c, 300, 90, 26); }
-  if (kind === 'wald') {
-    c.fillStyle = d ? '#1E3550' : '#9CC7B4';
-    c.beginPath(); c.moveTo(-600, 170); for (let x = -600; x <= W + 600; x += 40) c.lineTo(x, 132 + Math.sin(x * .006) * 18 + Math.sin(x * .017) * 7); c.lineTo(W + 600, 220); c.lineTo(-600, 220); c.closePath(); c.fill();
-    for (let row = 0; row < 2; row++) {
-      for (let x = -40; x < W + 40; x += 15 + r() * 10) {
-        const y = 176 + row * 16 + r() * 8, h = 34 + r() * 26 - row * 6;
-        const g = row ? (d ? '#14331F' : '#3E7A3A') : (d ? '#10291A' : '#2F6532');
-        if (r() < .7) { c.fillStyle = g; tri(c, x - h * .32, y, x, y - h, x + h * .32, y); tri(c, x - h * .26, y - h * .35, x, y - h * 1.1, x + h * .26, y - h * .35); }
-        else { c.fillStyle = d ? '#3A2A1C' : '#6B4A2B'; c.fillRect(x - 1.5, y - 10, 3, 10); c.fillStyle = shade(g, .12); dot(c, x, y - 18, h * .3); }
-      }
+  if (d) { c.fillStyle = 'rgba(255,255,255,.75)'; for (let i = 0; i < 60; i++) dot(c, r() * W, r() * 130, r() * 1.1 + .3); c.fillStyle = '#F4EFD8'; dot(c, 260 + (m * 137) % 700, 46, 14); }
+  else {
+    if (S.sun) { c.fillStyle = S.sun; c.globalAlpha = .9; dot(c, 280 + (m * 151) % 640, 86, 26); c.globalAlpha = 1; }
+    if (S.clouds) { c.fillStyle = 'rgba(255,255,255,.8)'; for (const [x, y] of [[160, 50], [520, 34], [880, 60]]) { ell(c, x, y, 34, 10); ell(c, x + 18, y - 8, 20, 10); ell(c, x - 16, y - 4, 16, 8); } }
+  }
+  const hills = (col, base, amp, f1, f2) => { c.fillStyle = col; c.beginPath(); c.moveTo(-600, 230); for (let x = -600; x <= W + 600; x += 30) c.lineTo(x, base + Math.sin(x * f1) * amp + Math.sin(x * f2) * amp * .4); c.lineTo(W + 600, 230); c.closePath(); c.fill(); };
+  const peaks = (col, cap, base, hgt, step) => {
+    const pts = []; for (let x = -600; x <= W + 600; x += step) pts.push([x, base - (x / step % 2 ? hgt * (.6 + r() * .4) : hgt * .25 * r())]);
+    c.fillStyle = col; c.beginPath(); c.moveTo(-600, 230); for (const [x, y] of pts) c.lineTo(x, y); c.lineTo(W + 600, 230); c.closePath(); c.fill();
+    if (cap) { c.fillStyle = cap; for (let i = 1; i < pts.length - 1; i++) { const [x, y] = pts[i]; if (y < base - hgt * .5) tri(c, x - step * .28, y + (base - y) * .32, x, y, x + step * .28, y + (base - y) * .32); } }
+  };
+  const tree = (x, y, h, g) => { c.fillStyle = g; tri(c, x - h * .32, y, x, y - h, x + h * .32, y); tri(c, x - h * .26, y - h * .35, x, y - h * 1.1, x + h * .26, y - h * .35); };
+  const B = S.back;
+  if (B === 'forest') {
+    hills(d ? '#1E3550' : '#9CC7B4', 140, 16, .006, .017);
+    for (let row = 0; row < 2; row++) for (let x = -40; x < W + 40; x += 15 + r() * 10) {
+      const y = 176 + row * 16 + r() * 8, h = 34 + r() * 26 - row * 6, g = row ? (d ? '#14331F' : '#3E7A3A') : (d ? '#10291A' : '#2F6532');
+      if (r() < .7) tree(x, y, h, g); else { c.fillStyle = d ? '#3A2A1C' : '#6B4A2B'; c.fillRect(x - 1.5, y - 10, 3, 10); c.fillStyle = shade(g, .12); dot(c, x, y - 18, h * .3); }
     }
-  } else {
-    c.fillStyle = d ? '#251E36' : '#C79A86';
+  } else if (B === 'castle') {
+    c.fillStyle = d ? '#251E36' : shade(S.sky[0], -.18);
     c.beginPath(); c.moveTo(-600, 190); for (let x = -600; x <= W + 600; x += 60) c.lineTo(x, 120 + (Math.abs(((x / 60) | 0) % 4 - 2)) * 16 + r() * 10); c.lineTo(W + 600, 220); c.lineTo(-600, 220); c.closePath(); c.fill();
     const sf = d ? '#4E4A55' : '#B9AE9C', sd = d ? '#37333D' : '#968B78';
     c.fillStyle = sf; c.strokeStyle = sd; c.lineWidth = 1.4;
     c.fillRect(820, 112, 500, 90); c.strokeRect(820, 112, 500, 90);
-    for (let x = 820; x < 1320; x += 14) { c.fillRect(x, 104, 8, 8); }
+    for (let x = 820; x < 1320; x += 14) c.fillRect(x, 104, 8, 8);
     for (const [tx, th] of [[850, 120], [985, 140], [1130, 130]]) {
       c.fillStyle = sf; c.fillRect(tx, 200 - th, 34, th); c.strokeRect(tx, 200 - th, 34, th);
       for (let i = 0; i < 4; i++) c.fillRect(tx + i * 9, 200 - th - 7, 6, 7);
       c.fillStyle = d ? '#F3C969' : '#3B3128'; c.fillRect(tx + 15, 200 - th + 22, 4, 10); c.fillRect(tx + 15, 200 - th + 56, 4, 10);
-      c.fillStyle = sf;
     }
-    c.fillStyle = d ? 'rgba(18,14,34,.25)' : 'rgba(248,221,184,.25)'; c.fillRect(800, 90, 520, 120);
+    c.fillStyle = d ? 'rgba(18,14,34,.25)' : 'rgba(255,240,220,.22)'; c.fillRect(800, 90, 520, 120);
+  } else if (B === 'fjord') {
+    peaks(d ? '#26344C' : '#7F98B4', d ? '#C9D4E2' : '#FFFFFF', 178, 90, 70);
+    const sea = c.createLinearGradient(0, 168, 0, 200); sea.addColorStop(0, d ? '#16304A' : '#4F86B6'); sea.addColorStop(1, d ? '#0E2034' : '#3A6F9E');
+    c.fillStyle = sea; c.fillRect(-600, 170, W + 1200, 30);
+    c.strokeStyle = d ? 'rgba(255,255,255,.15)' : 'rgba(255,255,255,.45)'; c.lineWidth = 1.2; for (let i = 0; i < 26; i++) { const x = r() * W, y = 176 + r() * 18; L(c, x, y, x + 12, y); }
+    for (let x = -20; x < 380; x += 16 + r() * 12) tree(x, 194 + r() * 4, 30 + r() * 18, d ? '#0F2A22' : '#2B5440');
+    for (let x = 820; x < W + 30; x += 16 + r() * 12) tree(x, 194 + r() * 4, 30 + r() * 18, d ? '#0F2A22' : '#2B5440');
+    c.fillStyle = d ? '#6E5A44' : '#7A5534'; c.beginPath(); c.moveTo(560, 190); c.quadraticCurveTo(600, 196, 640, 190); c.lineTo(632, 184); c.lineTo(568, 184); c.closePath(); c.fill();
+    c.strokeStyle = d ? '#8E7A60' : '#5A3D24'; c.lineWidth = 1.6; L(c, 600, 184, 600, 160); c.fillStyle = d ? '#B9A88E' : '#E9E0CF'; tri(c, 601, 162, 601, 182, 620, 180);
+  } else if (B === 'limes') {
+    hills(d ? '#1E3550' : '#A8CBB8', 146, 12, .005, .019);
+    const wood = d ? '#6B5236' : '#8A6440', woodD = shade(wood, -.3);
+    c.fillStyle = wood; c.strokeStyle = woodD; c.lineWidth = .8;
+    for (let x = -20; x < W + 20; x += 7) { c.beginPath(); c.moveTo(x, 196); c.lineTo(x, 166); c.lineTo(x + 3, 161); c.lineTo(x + 6, 166); c.lineTo(x + 6, 196); c.closePath(); c.fill(); c.stroke(); }
+    c.lineWidth = 2; L(c, -20, 176, W + 20, 176);
+    for (const tx of [180, 600, 1020]) {
+      c.fillStyle = wood; c.fillRect(tx - 14, 136, 28, 60); c.strokeRect(tx - 14, 136, 28, 60);
+      c.fillStyle = d ? '#7A2A22' : '#B23A2E'; tri(c, tx - 19, 137, tx, 118, tx + 19, 137);
+      c.fillStyle = d ? '#16120E' : '#3B3128'; c.fillRect(tx - 4, 146, 8, 9);
+    }
+  } else if (B === 'dunes') {
+    hills(d ? '#3A2C3E' : '#E9C38A', 150, 14, .004, .011);
+    hills(d ? '#4A3A38' : '#E0B573', 170, 10, .007, .013);
+    c.fillStyle = d ? 'rgba(80,140,170,.5)' : '#5EA9C9'; ell(c, 600, 196, 70, 6);
+    for (const [x, h] of [[548, 46], [575, 38], [632, 50], [660, 40]]) {
+      c.strokeStyle = d ? '#5A4630' : '#8A6440'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, 196); c.quadraticCurveTo(x + 6, 196 - h / 2, x + 3, 196 - h); c.stroke();
+      c.fillStyle = d ? '#1F3A26' : '#3E8A3A';
+      for (const a of [-2.6, -2, -1.2, -.5, .2]) { c.beginPath(); c.ellipse(x + 3 + Math.cos(a) * 9, 196 - h + Math.sin(a) * 5 + 3, 10, 3, a, 0, PI2); c.fill(); }
+    }
+  } else if (B === 'steppe') {
+    hills(d ? '#22304A' : '#A9BCD0', 160, 8, .003, .009);
+    for (const x of [260, 330, 880, 950, 1010]) {
+      c.fillStyle = d ? '#B8B2A4' : '#F4EFE4'; c.beginPath(); c.moveTo(x - 18, 196); c.lineTo(x - 18, 182); c.quadraticCurveTo(x, 166, x + 18, 182); c.lineTo(x + 18, 196); c.closePath(); c.fill();
+      c.strokeStyle = d ? '#7A5A3A' : '#B23A2E'; c.lineWidth = 2; L(c, x - 18, 185, x + 18, 185);
+      c.fillStyle = d ? '#16120E' : '#5A3D24'; c.fillRect(x - 4, 188, 8, 8);
+    }
+  } else if (B === 'japan') {
+    c.fillStyle = d ? '#2A2440' : '#8E8CB8'; tri(c, 300, 196, 600, 70, 900, 196);
+    c.fillStyle = d ? '#CFCBE0' : '#FFFFFF'; c.beginPath(); c.moveTo(600, 70); c.lineTo(545, 96); c.lineTo(565, 92); c.lineTo(585, 100); c.lineTo(605, 92); c.lineTo(625, 100); c.lineTo(655, 96); c.closePath(); c.fill();
+    hills(d ? '#1E3326' : '#7FAE6E', 182, 6, .008, .02);
+    const pg = d ? '#5A1E22' : '#A8322A';
+    for (let i = 0; i < 4; i++) { const y = 196 - i * 18, w = 40 - i * 7; c.fillStyle = d ? '#2A1A16' : '#3B2A22'; c.fillRect(1000 - w / 2 + 6, y - 12, w - 12, 12); c.fillStyle = pg; c.beginPath(); c.moveTo(1000 - w / 2 - 6, y - 10); c.quadraticCurveTo(1000, y - 20, 1000 + w / 2 + 6, y - 10); c.lineTo(1000 + w / 2 - 4, y - 14); c.lineTo(1000 - w / 2 + 4, y - 14); c.closePath(); c.fill(); }
+    for (const x of [120, 190, 380, 760, 1110]) { c.fillStyle = d ? '#3A2A20' : '#5E3E2A'; c.fillRect(x - 2, 180, 4, 16); c.fillStyle = d ? '#7A4A64' : '#F5A9C0'; dot(c, x, 174, 13); dot(c, x - 10, 179, 9); dot(c, x + 10, 179, 9); }
+  } else if (B === 'jungle') {
+    hills(d ? '#10261A' : '#6FA77A', 140, 14, .007, .02);
+    for (let row = 0; row < 3; row++) for (let x = -30; x < W + 30; x += 20 + r() * 14) {
+      const y = 170 + row * 10 + r() * 6, g = [d ? '#0C2016' : '#2E6A34', d ? '#0F281A' : '#3C7E3E', d ? '#12301E' : '#4C9446'][row];
+      c.fillStyle = g; dot(c, x, y - 18, 14 + r() * 8); dot(c, x + 10, y - 10, 10 + r() * 6);
+    }
+    for (const x of [140, 470, 820, 1090]) {
+      c.strokeStyle = d ? '#4A3A28' : '#7A5A38'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, 198); c.quadraticCurveTo(x - 6, 170, x + 2, 140); c.stroke();
+      c.fillStyle = d ? '#14341F' : '#2F7A38'; for (const a of [-2.8, -2.1, -1.4, -.7, 0]) { c.beginPath(); c.ellipse(x + 2 + Math.cos(a) * 12, 142 + Math.sin(a) * 6 + 4, 13, 3.5, a, 0, PI2); c.fill(); }
+    }
+    c.strokeStyle = d ? 'rgba(60,110,70,.5)' : 'rgba(40,100,40,.5)'; c.lineWidth = 1.2; for (let i = 0; i < 10; i++) { const x = r() * W; c.beginPath(); c.moveTo(x, 150); c.quadraticCurveTo(x + 8, 170, x + 2, 186); c.stroke(); }
   }
-  const gr = c.createLinearGradient(0, 180, 0, H);
-  if (kind === 'wald') { gr.addColorStop(0, d ? '#1B3122' : '#8CC266'); gr.addColorStop(1, d ? '#14251A' : '#6FA84E'); }
-  else { gr.addColorStop(0, d ? '#2B2A22' : '#A9A06A'); gr.addColorStop(1, d ? '#201F19' : '#8C8452'); }
+  const gr = c.createLinearGradient(0, 180, 0, H); gr.addColorStop(0, S.gr[k]); gr.addColorStop(1, S.gr[k + 1]);
   c.fillStyle = gr; c.fillRect(-600, 192, W + 1200, H + 600);
-  c.fillStyle = kind === 'wald' ? (d ? 'rgba(255,255,255,.035)' : 'rgba(255,255,230,.18)') : (d ? 'rgba(255,230,190,.05)' : 'rgba(110,80,40,.16)');
+  c.fillStyle = d ? 'rgba(255,255,255,.035)' : 'rgba(255,255,230,.16)';
   c.beginPath(); c.ellipse(W / 2, (LANE0 + LANE1) / 2 + 4, W * .62, (LANE1 - LANE0) / 2 + 6, 0, 0, PI2); c.fill();
   c.lineCap = 'round';
-  for (let i = 0; i < 160; i++) {
-    const x = r() * W, y = 198 + r() * 120;
-    c.strokeStyle = kind === 'wald' ? (d ? 'rgba(140,200,140,.2)' : 'rgba(50,100,40,.3)') : (d ? 'rgba(200,190,140,.14)' : 'rgba(80,70,30,.25)');
-    c.lineWidth = 1.3; L(c, x, y, x - 2, y - 5); L(c, x, y, x, y - 6); L(c, x, y, x + 2, y - 5);
-  }
-  if (kind === 'wald') {
-    for (let i = 0; i < 26; i++) { c.fillStyle = ['#F4E04D', '#FFFFFF', '#E86A8A'][i % 3]; c.globalAlpha = d ? .35 : .8; dot(c, r() * W, 200 + r() * 115, 1.6); }
+  const tuft = shade(S.gr[k + 1], d ? .25 : -.35);
+  c.strokeStyle = tuft; c.globalAlpha = .55; c.lineWidth = 1.3;
+  for (let i = 0; i < (S.decor === 'tufts' ? 260 : S.decor === 'snow' || S.decor === 'sand' ? 60 : 160); i++) { const x = r() * W, y = 198 + r() * 120; L(c, x, y, x - 2, y - 5); L(c, x, y, x, y - 6); L(c, x, y, x + 2, y - 5); }
+  c.globalAlpha = 1;
+  const D2 = S.decor;
+  if (D2 === 'flowers' || D2 === 'petals') {
+    for (let i = 0; i < 30; i++) { c.fillStyle = D2 === 'petals' ? '#F5A9C0' : ['#F4E04D', '#FFFFFF', '#E86A8A'][i % 3]; c.globalAlpha = d ? .35 : .85; dot(c, r() * W, 200 + r() * 115, 1.6); }
     c.globalAlpha = 1;
-    for (const x of [300, 640, 820]) { c.fillStyle = d ? '#173322' : '#4F8F3F'; dot(c, x, 204, 9); dot(c, x + 9, 206, 7); dot(c, x - 8, 207, 6); }
-  } else {
+    if (D2 === 'flowers') for (const x of [300, 640, 820]) { c.fillStyle = d ? '#173322' : '#4F8F3F'; dot(c, x, 204, 9); dot(c, x + 9, 206, 7); dot(c, x - 8, 207, 6); }
+  } else if (D2 === 'stakes' || D2 === 'stones' || D2 === 'sand') {
     c.fillStyle = d ? 'rgba(255,255,255,.08)' : 'rgba(70,60,40,.22)';
     for (let i = 0; i < 40; i++) ell(c, r() * W, 200 + r() * 115, 2 + r() * 3, 1.2 + r() * 1.5);
-    c.strokeStyle = d ? '#8A6A48' : '#6E4A2A'; c.lineWidth = 2.4;
-    for (const x of [200, 230, 260]) { L(c, x, 210, x + 10, 194); L(c, x + 10, 210, x, 194); }
-    c.fillStyle = d ? '#2A2016' : '#5E4A2E'; for (const x of [560, 700]) { c.globalAlpha = .45; ell(c, x, 312, 40, 5); } c.globalAlpha = 1;
+    if (D2 === 'stakes') {
+      c.strokeStyle = d ? '#8A6A48' : '#6E4A2A'; c.lineWidth = 2.4;
+      for (const x of [200, 230, 260]) { L(c, x, 210, x + 10, 194); L(c, x + 10, 210, x, 194); }
+      c.fillStyle = d ? '#2A2016' : '#5E4A2E'; c.globalAlpha = .45; for (const x of [560, 700]) ell(c, x, 312, 40, 5); c.globalAlpha = 1;
+    }
+  } else if (D2 === 'snow') {
+    c.fillStyle = d ? 'rgba(220,230,245,.25)' : '#FFFFFF';
+    for (let i = 0; i < 14; i++) ell(c, r() * W, 204 + r() * 110, 14 + r() * 18, 3 + r() * 2);
+    c.fillStyle = d ? 'rgba(255,255,255,.08)' : 'rgba(80,90,110,.2)'; for (let i = 0; i < 24; i++) ell(c, r() * W, 200 + r() * 115, 2 + r() * 3, 1.2 + r() * 1.5);
+  } else if (D2 === 'ferns') {
+    c.strokeStyle = d ? '#1C4A2A' : '#2E7A36'; c.lineWidth = 1.6;
+    for (let i = 0; i < 22; i++) { const x = r() * W, y = 202 + r() * 112; for (const a of [-2.4, -1.9, -1.2, -.7]) L(c, x, y, x + Math.cos(a) * 9, y + Math.sin(a) * 9); }
   }
 }
 function drawBase(c, bk, at) {
@@ -1085,7 +1187,8 @@ function preview(el, m) {
     c.save(); c.translate(x, BY); if (kind === 'burg') c.scale(1.34, 1.34); paintBld(c, kind, s, 0); c.restore();
   }
   [['schwert', 420, 250], ['lanze', 450, 280], ['bogen', 395, 290], ['ritter', 500, 262]].forEach(([t, x, y]) => { c.save(); c.translate(x, y); paintUnit(c, t, 1, 0, false, 0); c.restore(); });
-  (m ? [['legionaer', 760, 262], ['armbrust', 800, 290], ['ritter', 720, 280]] : [['schwert', 740, 262], ['speer', 780, 286], ['lanze', 710, 290]]).forEach(([t, x, y]) => { c.save(); c.translate(x, y); paintUnit(c, t, -1, 0, false, 0); c.restore(); });
+  const en = [...new Set(ms.pool.slice().sort((a, b) => b[2] - a[2]).map(p => p[1]))].slice(0, 3);
+  en.forEach((t, i) => { c.save(); c.translate([740, 790, 700][i], [262, 288, 290][i]); paintUnit(c, t, -1, 0, false, 0); c.restore(); });
 }
 
 /* ===================== Blätter ===================== */
@@ -1167,8 +1270,9 @@ function buy(k) {
 }
 function brief(m) {
   const ms = MISSIONS[m];
-  openSheet('<div class="big" style="font-size:26px">' + ms.name + '</div><p class="lead">' + ms.goal + '</p>'
-    + '<div class="chips c"><span class="chip"><small>Gegner</small>' + BASES[ms.eb].name + ' · ' + ms.ehp + '</span><span class="chip"><small>Dein Lager</small>' + (100 + 25 * (PRG.up.hp || 0)) + '</span></div>'
+  openSheet('<p class="lead" style="margin-bottom:0">Mission ' + (m + 1) + ' von ' + MISSIONS.length + ' · ' + ms.sub + '</p><div class="big" style="font-size:26px">' + ms.name + '</div><p class="lead">' + ms.goal + '</p>'
+    + '<div class="chips c"><span class="chip"><small>Gegner</small>' + BASES[ms.eb].name + ' · ' + ms.ehp + '</span><span class="chip"><small>Gegner-Gold</small>' + String(BASE_INC + (ms.einc || 0)).replace('.', ',') + '/s</span><span class="chip"><small>Dein Lager</small>' + (100 + 25 * (PRG.up.hp || 0)) + '</span></div>'
+    + '<div class="ghead" style="text-align:center;margin-left:0">Gegner</div><div class="chips c">' + [...new Set(ms.pool.map(p => p[1]))].map(t => '<span class="chip">' + icon('u', t, -1, 28, 24) + UNITS[t].short + '</span>').join('') + '</div>'
     + '<button class="btn primary" data-act="start" data-m="' + m + '">Starten</button>', ms.name);
 }
 function gameMenu() {
