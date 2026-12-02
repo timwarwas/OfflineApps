@@ -4082,6 +4082,10 @@ function runInfo(){
     poker: poker.hero.some(Boolean) || poker.board.some(Boolean) ? 'Karten liegen' : '',
   };
 }
+function kriegerRun(){   // laufende Mission aus krieger.html (gleicher Speicher)
+  try{ const g = JSON.parse(localStorage.getItem('krieger-run')); if(!g || g.over) return '';
+    const t = Math.floor(g.t || 0); return 'Mission ' + (g.m + 1) + ' · ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }catch(e){ return ''; }
+}
 function renderSpiele(){
   const r = runInfo();
   const card = (fn, bg, icon, name, desc, run) => `
@@ -4094,7 +4098,8 @@ function renderSpiele(){
     + card('openImposter()', 'var(--coral)', '🕵️', 'Imposter', 'Einer kennt das Wort nicht · Findet ihn!', '')
     + card('openTracker()', 'var(--blue)', '🎯', 'Punkte-Tracker', 'Für alle Brett- &amp; Kartenspiele', r.tracker)
     + card('openUno()', 'var(--coral)', '🎴', 'Uno-Punktetracker', 'Rundenweise zählen bis zum Ziel', r.uno)
-    + card('openPoker()', 'var(--violet)', '🃏', 'Poker-Assistent', 'Gewinnwahrscheinlichkeit live berechnen', r.poker);
+    + card('openPoker()', 'var(--violet)', '🃏', 'Poker-Assistent', 'Gewinnwahrscheinlichkeit live berechnen', r.poker)
+    + card("location.href='krieger.html'", 'var(--yellow)', '⚔️', 'Strichkrieger', 'Strategie · Missionen gegen den Computer', kriegerRun());
   const recent = gamesSorted(G.games).slice(0, 3);
   $id('recent-box').innerHTML = recent.length ? `<div class="sect">Zuletzt gespielt</div>${recent.map(histRow).join('')}` : '';
 }
