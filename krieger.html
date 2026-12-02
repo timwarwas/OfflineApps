@@ -94,7 +94,7 @@
   .mcard .mn{width:30px;height:30px;border-radius:9px;background:var(--rim);color:var(--rim-ink);display:grid;place-items:center;font-weight:800;flex-shrink:0}
   .mcard h2{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.2}
   .mcard .st{font-size:13px;color:var(--speckle);margin-top:1px;font-weight:600}
-  .mcard .st.won{color:var(--basil)} .mcard .st.run{color:var(--rim)}
+  .mcard .st.won{color:var(--basil)}
   .mcard.locked canvas{filter:grayscale(1);opacity:.45}
   .mcard .lock{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:12px;background:color-mix(in srgb,var(--plate) 85%,transparent);
     display:grid;place-items:center;color:var(--speckle)}
@@ -259,7 +259,7 @@ const UNITS = {
   legionaer: {name:'Legionär', short:'Legionär', region:'Rom', role:'Schildträger', cost:60, pop:1, hp:150, atk:11, rng:22, spd:'langsam', cd:1.1, siege:1, tt:3, req:['kaserne',2], strong:['bogen','speer'], w:24, h:34, cx:2},
   wikinger:  {name:'Wikinger', short:'Wikinger', region:'Skandinavien', role:'Axtkämpfer', cost:60, pop:1, hp:120, atk:16, rng:22, spd:'mittel', cd:1.0, siege:1.5, tt:3, req:['kaserne',2], strong:['legionaer','lanze'], w:28, h:37, cx:2},
   samurai:   {name:'Samurai', short:'Samurai', region:'Japan', role:'Elite-Nahkampf', cost:100, pop:2, hp:170, atk:22, rng:24, spd:'schnell', cd:.9, siege:1.5, tt:4, req:['kaserne',3], strong:['schwert','wikinger'], w:24, h:44, cx:1},
-  bogen:     {name:'Bogenschütze', short:'Bogen', region:'England', role:'Fernkampf', cost:45, pop:1, hp:60, atk:8, rng:150, spd:'mittel', cd:1.5, siege:0.5, tt:2, req:['bogner',1], strong:['schwert','reiter'], w:28, h:31, cx:3},
+  bogen:     {name:'Bogenschütze', short:'Bogen', region:'England', role:'Fernkampf', cost:45, pop:1, hp:60, atk:8, rng:180, spd:'mittel', cd:1.5, siege:0.5, tt:2, req:['bogner',1], strong:['schwert','reiter'], w:28, h:31, cx:3},
   armbrust:  {name:'Armbrustschütze', short:'Armbrust', region:'Italien', role:'Fernkampf, durchschlagend', cost:65, pop:1, hp:75, atk:18, rng:120, spd:'langsam', cd:2.0, siege:1, tt:3, req:['bogner',2], strong:['ritter','samurai','wikinger'], w:28, h:31, cx:3},
   kamel:     {name:'Kamelreiter', short:'Kamel', region:'Arabien', role:'Reiterei', cost:90, pop:2, hp:180, atk:15, rng:28, spd:'schnell', cd:1.1, siege:1, tt:4, req:['stall',1], strong:['ritter','reiter','bogen'], w:46, h:50, cx:4},
   reiter:    {name:'Reiterbogenschütze', short:'Reiterbogen', region:'Mongolei', role:'Berittener Fernkampf', cost:100, pop:2, hp:140, atk:11, rng:150, spd:'sehr schnell', cd:1.3, siege:0.5, tt:4, req:['stall',2], strong:['armbrust','lanze','wikinger','heiler'], w:44, h:43, cx:3},
@@ -309,13 +309,15 @@ const UPG = [
   {k:'bau', name:'Vorbereitetes Lager', max:4, cost:l => 80 + 40 * l, eff:l => l ? 'Start mit ' + BAU_START[l - 1].map(k => BLD[k].name).join(', ') : 'Start ohne Gebäude', ic:'house', c:'#A2845E'},
   {k:'hp', name:'Feste Palisade', max:4, cost:l => 70 + 30 * l, eff:l => 'Lager ' + (100 + 25 * l) + ' Leben', ic:'shield', c:'#30B0C7'},
   {k:'def', name:'Bessere Lagerschützen', max:4, cost:l => 70 + 30 * l, eff:l => '+' + l * 25 + ' % Pfeilschaden', ic:'target', c:'#5856D6'},
+  {k:'rng', name:'Lange Bögen', max:3, cost:l => 80 + 40 * l, eff:l => '+' + l * 10 + ' % Reichweite der Bogenschützen', ic:'bow', c:'#2E9E5B'},
   {k:'reg', name:'Feldscher', max:3, cost:l => 100 + 50 * l, eff:l => l ? 'Lager heilt ' + String(l * .5).replace('.', ',') + ' Leben/s' : 'Lager heilt nicht', ic:'heart', c:'#FF2D55'},
   {k:'heiler', name:'Heiler', max:1, cost:() => 150, eff:l => l ? 'Neue Einheit freigeschaltet' : 'Neue Einheit', ic:'plus', c:'#34C759'},
 ];
 const savePrg = () => lsSet(PKEY, PRG);
-let G = (() => { const r = lsGet(RKEY, null); return r && r.v === 2 && MISSIONS[r.m] && !r.over && Array.isArray(r.units) ? r : null; })();
-if (G) { G.paused = true; G.up = G.up || {}; }
-const saveRun = () => { lsSet(RKEY, G && !G.over ? G : null); savePrg(); };
+/* Gespeichert wird nur der Fortschritt (Edelsteine, Schatzkammer, bestandene Missionen, Bestzeiten) – nicht der Stand einer Mission */
+lsSet(RKEY, null);
+let G = null;
+const saveRun = savePrg;
 const M = () => MISSIONS[G.m];
 
 function newRun(m) {
@@ -396,6 +398,7 @@ function unitStep(u, dt) {
   const d = UNITS[u.t], sp = SPD[d.spd];
   u.cd -= dt; u.mv = 0;
   if (d.heal) return healerStep(u, d, sp, dt);
+  const rg = d.rng * (u.s === 1 && u.t === 'bogen' ? 1 + .1 * (G.up.rng || 0) : 1);
   let tg = null, best = SIGHT;
   for (const v of G.units) {
     if (v.s === u.s || v.hp <= 0) continue;
@@ -404,7 +407,7 @@ function unitStep(u, dt) {
   }
   if (tg) {
     const dx = Math.abs(tg.x - u.x);
-    if (dx <= d.rng) { if (u.cd <= 0) attack(u, tg); }
+    if (dx <= rg) { if (u.cd <= 0) attack(u, tg); }
     else move(u, Math.sign(tg.x - u.x), sp, dt);
     if (d.rng < 40) u.y += Math.max(-10 * dt, Math.min(10 * dt, tg.y - u.y));
   } else if (u.s === 1 ? G.hold : u.hold) {   // sammeln: vor dem eigenen Lager warten
@@ -412,7 +415,7 @@ function unitStep(u, dt) {
     if (Math.abs(rally - u.x) > 6 + (u.id % 5) * 7) move(u, Math.sign(rally - u.x), SPD[d.spd], dt);
   } else {
     const bk = u.s === 1 ? 'e' : 'p', dx = (baseFront(bk) - u.x) * u.s;
-    if (dx <= d.rng) { if (u.cd <= 0) hitBase(u, bk); }
+    if (dx <= rg) { if (u.cd <= 0) hitBase(u, bk); }
     else move(u, u.s, sp, dt);
   }
 }
@@ -510,7 +513,6 @@ function finish(res) {
     if (!PRG.best[G.m] || G.t < PRG.best[G.m]) PRG.best[G.m] = Math.round(G.t);
     lsSet(PKEY, PRG);
   }
-  lsSet(RKEY, null);
   setTimeout(() => { if (screen === 'game' && G && G.over) endSheet(); }, 1200);
 }
 
@@ -1061,10 +1063,10 @@ function renderHome() {
   setText('h-gemn', PRG.gems);
   const box = $('missions'); box.innerHTML = '';
   MISSIONS.forEach((m, i) => {
-    const locked = i > 0 && !PRG.won[i - 1], run = G && G.m === i && !G.over;
+    const locked = i > 0 && !PRG.won[i - 1];
     const b = document.createElement('button'); b.className = 'mcard' + (locked ? ' locked' : ''); b.dataset.m = i;
     b.setAttribute('aria-label', 'Mission ' + (i + 1) + ': ' + m.name);
-    const st = locked ? '<div class="st">Gesperrt</div>' : run ? '<div class="st run">Läuft · ' + fmtT(G.t) + '</div>'
+    const st = locked ? '<div class="st">Gesperrt</div>'
       : PRG.won[i] ? '<div class="st won">Bestanden · ' + fmtT(PRG.best[i] || 0) + '</div>' : '<div class="st">' + m.sub + '</div>';
     b.innerHTML = '<canvas></canvas><div class="mb"><span class="mn">' + (i + 1) + '</span><div><h2>' + m.name + '</h2>' + st + '</div></div>'
       + (locked ? '<span class="lock">' + LOCK.replace(/12/g, '18') + '</span>' : '');
@@ -1141,6 +1143,7 @@ const UPG_IC = {
   house:'<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/>',
   shield:'<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/>',
   target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
+  bow:'<path d="M6 3c6 3 9 9 6 18"/><path d="M6 3l6 18"/><path d="M4 12h14"/><path d="M15 9l3 3-3 3"/>',
   heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   plus:'<path d="M12 5v14M5 12h14"/>'};
 function treasury() {
@@ -1163,11 +1166,10 @@ function buy(k) {
   PRG.gems -= cost; PRG.up[k] = l + 1; savePrg(); treasury(); renderHome();
 }
 function brief(m) {
-  const ms = MISSIONS[m], run = G && G.m === m && !G.over;
+  const ms = MISSIONS[m];
   openSheet('<div class="big" style="font-size:26px">' + ms.name + '</div><p class="lead">' + ms.goal + '</p>'
     + '<div class="chips c"><span class="chip"><small>Gegner</small>' + BASES[ms.eb].name + ' · ' + ms.ehp + '</span><span class="chip"><small>Dein Lager</small>' + (100 + 25 * (PRG.up.hp || 0)) + '</span></div>'
-    + (run ? '<div class="btns2"><button class="btn" data-act="start" data-m="' + m + '">Neu starten</button><button class="btn primary" data-act="resume">Fortsetzen · ' + fmtT(G.t) + '</button></div>'
-           : '<button class="btn primary" data-act="start" data-m="' + m + '">Starten</button>'), ms.name);
+    + '<button class="btn primary" data-act="start" data-m="' + m + '">Starten</button>', ms.name);
 }
 function gameMenu() {
   openSheet('<h3 class="c">' + M().name + '</h3><div class="glist">'
@@ -1197,7 +1199,10 @@ $('h-menu').addEventListener('click', overview);
 $('h-info').addEventListener('click', overview);
 $('h-gems').addEventListener('click', treasury);
 $('g-info').addEventListener('click', () => { if (G && !G.over) overview(); });
-$('g-back').addEventListener('click', () => { saveRun(); show('home'); });
+$('g-back').addEventListener('click', () => {
+  if (!G || G.over) { G = null; return show('home'); }
+  openSheet('<h3 class="c">Mission verlassen?</h3><p class="lead">Der Fortschritt in dieser Mission geht verloren, Edelsteine bleiben.</p><div class="btns2"><button class="btn" data-act="close">Weiterspielen</button><button class="btn danger" data-act="leave">Verlassen</button></div>', 'Mission verlassen');
+});
 $('g-pause').addEventListener('click', () => { if (G && !G.over) { G.paused = !G.paused; pauseIcon(); saveRun(); } });
 $('g-hold').addEventListener('click', () => { if (G && !G.over) { G.hold = !G.hold; holdIcon(); toast(G.hold ? 'Sammeln' : 'Angriff!'); } });
 $('g-menu').addEventListener('click', () => { if (G && !G.over) gameMenu(); });
@@ -1229,7 +1234,7 @@ $('sheet').addEventListener('click', ev => {
   else if (act === 'uinfo') unitInfo(b.dataset.t);
   else if (act === 'buy') buy(b.dataset.k);
   else if (act === 'start') startMission(+b.dataset.m);
-  else if (act === 'resume') { $('modal').classList.remove('open'); sheetKind = ''; G.paused = false; show('game'); }
+  else if (act === 'leave') { $('modal').classList.remove('open'); sheetKind = ''; savePrg(); G = null; show('home'); }
   else if (act === 'restart') startMission(G.m);
   else if (act === 'home') { $('modal').classList.remove('open'); sheetKind = ''; G = null; show('home'); }
 });
