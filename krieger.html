@@ -61,6 +61,29 @@
     background:radial-gradient(circle at 35% 30%,#FFF0A8 0,#F4C531 42%,#B8860B 100%);box-shadow:inset 0 0 0 1px rgba(120,80,0,.45)}
 
   /* Missionen */
+  .gembtn{height:44px;min-width:44px;border-radius:14px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--plate);
+    border:1px solid var(--line);box-shadow:var(--card-shadow);font-variant-numeric:tabular-nums}
+  .gembtn b{font-size:17px;font-weight:800}
+  .gem{width:16px;height:16px;flex-shrink:0;display:inline-block;background:linear-gradient(150deg,#B9F3FF 0,#4FC3E8 45%,#2B7FC4 100%);
+    clip-path:polygon(25% 0,75% 0,100% 35%,50% 100%,0 35%)}
+  .buy{min-width:76px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;
+    background:var(--rim);color:var(--rim-ink);font-weight:800;font-size:15px;flex-shrink:0;font-variant-numeric:tabular-nums}
+  .buy.no{background:var(--surface2);color:var(--speckle)}
+  .buy.max{background:none;color:var(--basil)}
+  .gemhead{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:18px;margin-bottom:4px}
+  .lvdots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
+  .lvdots i{width:7px;height:7px;border-radius:50%;background:var(--line)} .lvdots i.on{background:var(--rim)}
+  .cgrid{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
+  @media (min-width:640px){ .cgrid{grid-template-columns:1fr 1fr} }
+  .crow{display:flex;align-items:center;gap:10px;text-align:left;background:var(--plate);border-radius:14px;padding:6px 10px;box-shadow:var(--card-shadow);min-height:52px}
+  .crow>canvas{width:44px;height:38px;flex-shrink:0}
+  .crow .cb{flex:1;min-width:0}
+  .crow .cn{font-weight:700;font-size:15px}
+  .crow .cl{display:flex;align-items:center;gap:2px;flex-wrap:wrap;min-height:24px}
+  .crow .cl span{font-size:12px;font-weight:700;width:52px;flex-shrink:0}
+  .crow .cl.up span{color:var(--basil)} .crow .cl.dn span{color:var(--tomato)}
+  .crow .cl canvas{width:26px;height:22px}
+  .crow .cl em{font-style:normal;color:var(--speckle);font-size:12px}
   .mlist{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;
     padding:8px 16px calc(16px + env(safe-area-inset-bottom));align-content:start}
   .mcard{background:var(--plate);border-radius:20px;overflow:hidden;text-align:left;box-shadow:var(--card-shadow);
@@ -185,6 +208,8 @@
   <header class="top">
     <a class="iconbtn back" href="spiele.html" aria-label="Zurück zu Spiele">‹</a>
     <h1 class="ttl grow">Strichkrieger</h1>
+    <button class="gembtn" id="h-gems" aria-label="Schatzkammer"><span class="gem"></span><b id="h-gemn">0</b></button>
+    <button class="iconbtn" id="h-info" aria-label="Wer ist stark gegen wen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/></svg></button>
     <button class="iconbtn" id="h-menu" aria-label="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg></button>
   </header>
   <div class="mlist" id="missions"></div>
@@ -199,6 +224,7 @@
     <span class="pill"><span class="coin"></span><b id="g-gold">0</b><small id="g-inc"></small></span>
     <span class="pill" id="g-poppill"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c.8-4.6 4-7 8-7s7.2 2.4 8 7z"/></svg><b id="g-pop">0</b></span>
     <button class="iconbtn hold" id="g-hold" aria-label="Sammeln"></button>
+    <button class="iconbtn" id="g-info" aria-label="Wer ist stark gegen wen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/></svg></button>
     <button class="iconbtn" id="g-pause" aria-label="Pause"></button>
     <button class="iconbtn" id="g-menu" aria-label="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg></button>
   </header>
@@ -227,7 +253,8 @@ const START_GOLD = 100, BASE_INC = 5, BOUNTY = .15, GUARD_CD = 7;
 const SPD = {'langsam':20, 'mittel':26, 'schnell':36, 'sehr schnell':44};
 const UNITS = {
   schwert:   {name:'Schwertkämpfer', short:'Schwert', region:'Europa', role:'Nahkampf', cost:40, pop:1, hp:100, atk:12, rng:22, spd:'mittel', cd:1.0, siege:1, tt:2, req:null, strong:['lanze','speer'], w:24, h:38, cx:2},
-  speer:     {name:'Speerwerfer', short:'Speer', region:'Südafrika', role:'Plänkler', cost:35, pop:1, hp:70, atk:11, rng:80, spd:'schnell', cd:1.5, siege:0.5, tt:2, req:null, strong:['armbrust','elefant','kamel'], w:30, h:36, cx:2},
+  speer:     {name:'Speerwerfer', short:'Speer', region:'Südafrika', role:'Plänkler', cost:35, pop:1, hp:70, atk:11, rng:80, spd:'schnell', cd:1.5, siege:0.5, tt:2, req:null, strong:['armbrust','elefant','kamel','heiler'], w:30, h:36, cx:2},
+  heiler:    {name:'Heiler', short:'Heiler', region:'Persien', role:'Unterstützung – heilt Verbündete', cost:60, pop:1, hp:70, atk:0, heal:9, rng:110, spd:'mittel', cd:1.4, siege:0, tt:3, req:['meta','heiler'], strong:[], w:22, h:40, cx:2},
   lanze:     {name:'Lanzenträger', short:'Lanze', region:'Europa', role:'Stangenwaffe', cost:40, pop:1, hp:95, atk:10, rng:26, spd:'mittel', cd:1.1, siege:0.5, tt:2, req:['kaserne',1], strong:['ritter','kamel','elefant'], w:22, h:52, cx:2},
   legionaer: {name:'Legionär', short:'Legionär', region:'Rom', role:'Schildträger', cost:60, pop:1, hp:150, atk:11, rng:22, spd:'langsam', cd:1.1, siege:1, tt:3, req:['kaserne',2], strong:['bogen','speer'], w:24, h:34, cx:2},
   wikinger:  {name:'Wikinger', short:'Wikinger', region:'Skandinavien', role:'Axtkämpfer', cost:60, pop:1, hp:120, atk:16, rng:22, spd:'mittel', cd:1.0, siege:1.5, tt:3, req:['kaserne',2], strong:['legionaer','lanze'], w:28, h:37, cx:2},
@@ -235,7 +262,7 @@ const UNITS = {
   bogen:     {name:'Bogenschütze', short:'Bogen', region:'England', role:'Fernkampf', cost:45, pop:1, hp:60, atk:8, rng:150, spd:'mittel', cd:1.5, siege:0.5, tt:2, req:['bogner',1], strong:['schwert','reiter'], w:28, h:31, cx:3},
   armbrust:  {name:'Armbrustschütze', short:'Armbrust', region:'Italien', role:'Fernkampf, durchschlagend', cost:65, pop:1, hp:75, atk:18, rng:120, spd:'langsam', cd:2.0, siege:1, tt:3, req:['bogner',2], strong:['ritter','samurai','wikinger'], w:28, h:31, cx:3},
   kamel:     {name:'Kamelreiter', short:'Kamel', region:'Arabien', role:'Reiterei', cost:90, pop:2, hp:180, atk:15, rng:28, spd:'schnell', cd:1.1, siege:1, tt:4, req:['stall',1], strong:['ritter','reiter','bogen'], w:46, h:50, cx:4},
-  reiter:    {name:'Reiterbogenschütze', short:'Reiterbogen', region:'Mongolei', role:'Berittener Fernkampf', cost:100, pop:2, hp:140, atk:11, rng:150, spd:'sehr schnell', cd:1.3, siege:0.5, tt:4, req:['stall',2], strong:['armbrust','lanze','wikinger'], w:44, h:43, cx:3},
+  reiter:    {name:'Reiterbogenschütze', short:'Reiterbogen', region:'Mongolei', role:'Berittener Fernkampf', cost:100, pop:2, hp:140, atk:11, rng:150, spd:'sehr schnell', cd:1.3, siege:0.5, tt:4, req:['stall',2], strong:['armbrust','lanze','wikinger','heiler'], w:44, h:43, cx:3},
   ritter:    {name:'Ritter', short:'Ritter', region:'Frankreich', role:'Schwere Reiterei', cost:120, pop:2, hp:230, atk:22, rng:30, spd:'schnell', cd:1.2, siege:1.5, tt:4, req:['schmiede',1], strong:['bogen','schwert','samurai'], w:52, h:38, cx:8},
   elefant:   {name:'Kriegselefant', short:'Elefant', region:'Indien', role:'Schwere Einheit', cost:200, pop:4, hp:450, atk:30, rng:30, spd:'langsam', cd:1.4, siege:4, tt:6, req:['stall',3], strong:['legionaer','samurai'], w:54, h:55, cx:3},
 };
@@ -271,17 +298,33 @@ const PKEY = 'krieger-prog', RKEY = 'krieger-run';
 const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
 const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 try { localStorage.removeItem('krieger-v1'); } catch (e) {}
-let PRG = lsGet(PKEY, {won:[], best:[]});
+let PRG = lsGet(PKEY, {});
+PRG = Object.assign({won:[], best:[], gems:0, up:{}}, PRG); PRG.up = PRG.up || {};
+/* Schatzkammer: dauerhafte Verbesserungen für Edelsteine (1 je besiegtem Gegner, 20 je Sieg) */
+const GEM_WIN = 20;
+const BAU_START = [['mine'], ['mine', 'kaserne'], ['mine', 'kaserne', 'bogner'], ['mine', 'kaserne', 'bogner', 'haus']];
+const UPG = [
+  {k:'dmg', name:'Schärfere Klingen', max:5, cost:l => 100 + 50 * l, eff:l => '+' + l * 10 + ' % Schaden', ic:'sword', c:'#FF3B30'},
+  {k:'gold', name:'Kriegskasse', max:4, cost:l => 60 + 30 * l, eff:l => '+' + l * 50 + ' Startgold', ic:'coin', c:'#FFB800'},
+  {k:'bau', name:'Vorbereitetes Lager', max:4, cost:l => 80 + 40 * l, eff:l => l ? 'Start mit ' + BAU_START[l - 1].map(k => BLD[k].name).join(', ') : 'Start ohne Gebäude', ic:'house', c:'#A2845E'},
+  {k:'hp', name:'Feste Palisade', max:4, cost:l => 70 + 30 * l, eff:l => 'Lager ' + (100 + 25 * l) + ' Leben', ic:'shield', c:'#30B0C7'},
+  {k:'def', name:'Bessere Lagerschützen', max:4, cost:l => 70 + 30 * l, eff:l => '+' + l * 25 + ' % Pfeilschaden', ic:'target', c:'#5856D6'},
+  {k:'reg', name:'Feldscher', max:3, cost:l => 100 + 50 * l, eff:l => l ? 'Lager heilt ' + String(l * .5).replace('.', ',') + ' Leben/s' : 'Lager heilt nicht', ic:'heart', c:'#FF2D55'},
+  {k:'heiler', name:'Heiler', max:1, cost:() => 150, eff:l => l ? 'Neue Einheit freigeschaltet' : 'Neue Einheit', ic:'plus', c:'#34C759'},
+];
+const savePrg = () => lsSet(PKEY, PRG);
 let G = (() => { const r = lsGet(RKEY, null); return r && r.v === 2 && MISSIONS[r.m] && !r.over && Array.isArray(r.units) ? r : null; })();
-if (G) G.paused = true;
-const saveRun = () => lsSet(RKEY, G && !G.over ? G : null);
+if (G) { G.paused = true; G.up = G.up || {}; }
+const saveRun = () => { lsSet(RKEY, G && !G.over ? G : null); savePrg(); };
 const M = () => MISSIONS[G.m];
 
 function newRun(m) {
-  const ms = MISSIONS[m];
-  return {v:2, m, t:0, seed:(Date.now() % 2147483646) + 1, gold:START_GOLD, eg:START_GOLD, nid:1, units:[], queue:[], cons:{},
+  const ms = MISSIONS[m], up = Object.assign({}, PRG.up), php = 100 + 25 * (up.hp || 0);
+  const g = {v:2, m, t:0, up, gems:0, seed:(Date.now() % 2147483646) + 1, gold:START_GOLD + 50 * (up.gold || 0), eg:START_GOLD, nid:1, units:[], queue:[], cons:{},
     lv:{kaserne:0, bogner:0, stall:0, schmiede:0}, cnt:{mine:0, haus:0}, wave:0, eNext:null, eGap:0, paused:false, over:null, hold:false,
-    base:{p:{hp:100, max:100, cd:1, gd:0}, e:{hp:ms.ehp, max:ms.ehp, cd:1, gd:0}}, kills:0, lost:0};
+    base:{p:{hp:php, max:php, cd:1, gd:0}, e:{hp:ms.ehp, max:ms.ehp, cd:1, gd:0}}, kills:0, lost:0};
+  if (up.bau) for (const k of BAU_START[up.bau - 1]) { if (BLD[k].max) g.cnt[k]++; else g.lv[k] = 1; }
+  return g;
 }
 function rnd() { G.seed = (G.seed * 16807) % 2147483647; return (G.seed - 1) / 2147483646; }
 
@@ -290,9 +333,9 @@ const income = () => BASE_INC + BLD.mine.inc * G.cnt.mine;
 const popCap = () => 10 + BLD.haus.pop * G.cnt.haus;
 const popUsed = () => G.units.reduce((a, u) => u.s === 1 ? a + UNITS[u.t].pop : a, 0) + G.queue.reduce((a, q) => a + UNITS[q.t].pop, 0);
 const ePop = () => G.units.reduce((a, u) => u.s === -1 ? a + UNITS[u.t].pop : a, 0);
-const unlocked = t => { const r = UNITS[t].req; return !r || G.lv[r[0]] >= r[1]; };
-const reqText = t => { const r = UNITS[t].req, b = BLD[r[0]]; return (b.lock || b.short) + (r[1] > 1 ? ' ' + r[1] : ''); };
-const reqLong = t => { const r = UNITS[t].req; return r ? BLD[r[0]].name + (r[1] > 1 ? ' Stufe ' + r[1] : '') : 'Feldlager'; };
+const unlocked = t => { const r = UNITS[t].req; return !r || (r[0] === 'meta' ? !!(G && G.up && G.up[r[1]]) : G.lv[r[0]] >= r[1]); };
+const reqText = t => { const r = UNITS[t].req; if (r[0] === 'meta') return 'Schatzk.'; const b = BLD[r[0]]; return (b.lock || b.short) + (r[1] > 1 ? ' ' + r[1] : ''); };
+const reqLong = t => { const r = UNITS[t].req; if (r && r[0] === 'meta') return 'Schatzkammer'; return r ? BLD[r[0]].name + (r[1] > 1 ? ' Stufe ' + r[1] : '') : 'Feldlager'; };
 function nextBuild(k) {   // {cost, time} oder null (ausgebaut)
   const b = BLD[k];
   if (b.max) return G.cnt[k] >= b.max ? null : {cost:b.cost, time:b.time};
@@ -329,6 +372,7 @@ let proj = [];
 function step(dt) {
   G.t += dt;
   G.gold += income() * dt;
+  const pb = G.base.p; if (G.up.reg && pb.hp > 0 && pb.hp < pb.max) pb.hp = Math.min(pb.max, pb.hp + .5 * G.up.reg * dt);
   for (const k of Object.keys(G.cons)) {
     const c = G.cons[k];
     if (G.t >= c.t0 + c.dur) {
@@ -351,6 +395,7 @@ function step(dt) {
 function unitStep(u, dt) {
   const d = UNITS[u.t], sp = SPD[d.spd];
   u.cd -= dt; u.mv = 0;
+  if (d.heal) return healerStep(u, d, sp, dt);
   let tg = null, best = SIGHT;
   for (const v of G.units) {
     if (v.s === u.s || v.hp <= 0) continue;
@@ -371,19 +416,34 @@ function unitStep(u, dt) {
     else move(u, u.s, sp, dt);
   }
 }
+function healerStep(u, d, sp, dt) {   // heilt den am stärksten verletzten Verbündeten in Reichweite, bleibt hinter der Front
+  let tg = null, worst = 1, front = null;
+  for (const v of G.units) {
+    if (v.s !== u.s || v === u || v.hp <= 0) continue;
+    if (!UNITS[v.t].heal && (!front || (v.x - front.x) * u.s > 0)) front = v;
+    const r = v.hp / v.max;
+    if (r < worst && Math.abs(v.x - u.x) <= d.rng) { worst = r; tg = v; }
+  }
+  if (tg && u.cd <= 0) { u.cd = d.cd; u.at = G.t; tg.hp = Math.min(tg.max, tg.hp + d.heal); addTxt(tg.x, tg.y - UNITS[tg.t].h - 2, '+', 'heal'); }
+  const danger = G.units.some(v => v.s !== u.s && v.hp > 0 && Math.abs(v.x - u.x) < 45);
+  const home = u.s === 1 ? baseFront('p') + 40 : baseFront('e') - 40;
+  const goal = danger ? u.x - u.s * 60 : front ? front.x - u.s * 50 : home;
+  if (Math.abs(goal - u.x) > 8) move(u, Math.sign(goal - u.x), sp, dt);
+}
 function move(u, dir, sp, dt) { u.x += dir * sp * dt; u.mv = 1; u.ph += dt * sp * .3; }
 const ranged = d => d.rng >= 60;
 const projKind = t => t === 'armbrust' ? 'bolt' : t === 'speer' ? 'jav' : 'arrow';
 function attack(u, tg) {
   const d = UNITS[u.t]; u.cd = d.cd; u.at = G.t;
-  const dmg = d.atk * (d.strong.includes(tg.t) ? BONUS : 1);
+  const dmg = d.atk * (d.strong.includes(tg.t) ? BONUS : 1) * (u.s === 1 ? 1 + .1 * (G.up.dmg || 0) : 1);
   if (ranged(d)) shoot(u.x + u.s * 8, u.y - 24, tg, null, dmg, projKind(u.t), u.s);
   else hurt(tg, dmg, u.s);
 }
 function hitBase(u, bk) {
   const d = UNITS[u.t]; u.cd = d.cd; u.at = G.t;
-  if (ranged(d)) shoot(u.x + u.s * 8, u.y - 24, null, bk, d.siege, projKind(u.t), u.s);
-  else damageBase(bk, d.siege);
+  const dmg = d.siege * (u.s === 1 ? 1 + .1 * (G.up.dmg || 0) : 1);
+  if (ranged(d)) shoot(u.x + u.s * 8, u.y - 24, null, bk, dmg, projKind(u.t), u.s);
+  else damageBase(bk, dmg);
 }
 function baseStep(bk, dt) {
   const b = G.base[bk]; b.cd -= dt; b.gd = (b.gd || 0) - dt;
@@ -395,7 +455,7 @@ function baseStep(bk, dt) {
   let tg = null, best = def.rng;
   for (const u of G.units) if (u.s !== side && u.hp > 0) { const dd = Math.abs(u.x - bx); if (dd < best) { best = dd; tg = u; } }
   if (!tg) { b.cd = .3; return; }
-  b.cd = def.cd; shoot(bx + side * 20, BY - BASES[baseKind(bk)].h * .7, tg, null, def.atk, 'arrow', side);
+  b.cd = def.cd; shoot(bx + side * 20, BY - BASES[baseKind(bk)].h * .7, tg, null, def.atk * (bk === 'p' ? 1 + .25 * (G.up.def || 0) : 1), 'arrow', side);
 }
 function shoot(x, y, tg, bk, dmg, kind, s) {
   const x1 = tg ? tg.x : baseX(bk), y1 = tg ? tg.y - 18 : BY - 40, dist = Math.hypot(x1 - x, y1 - y);
@@ -411,7 +471,7 @@ function hurt(v, dmg, from) {
   if (v.hp > 0) return;
   const c = UNITS[v.t].cost, bounty = Math.round(c * BOUNTY);
   corpse(v);
-  if (from === 1) { G.gold += bounty; G.kills++; addTxt(v.x, v.y - UNITS[v.t].h - 4, '+' + bounty, 'gold'); }
+  if (from === 1) { G.gold += bounty; G.kills++; G.gems = (G.gems || 0) + 1; PRG.gems++; addTxt(v.x, v.y - UNITS[v.t].h - 4, '+' + bounty, 'gold'); }
   else { G.eg += bounty; G.lost++; }
 }
 function damageBase(bk, dmg) { const b = G.base[bk]; if (b.hp <= 0) return; b.hp = Math.max(0, b.hp - dmg); spark(baseX(bk), BY - 30); }
@@ -446,7 +506,7 @@ function aiPick() {
 function finish(res) {
   G.over = res; proj = [];
   if (res === 'win') {
-    PRG.won[G.m] = true;
+    PRG.won[G.m] = true; PRG.gems += GEM_WIN; G.gems = (G.gems || 0) + GEM_WIN;
     if (!PRG.best[G.m] || G.t < PRG.best[G.m]) PRG.best[G.m] = Math.round(G.t);
     lsSet(PKEY, PRG);
   }
@@ -527,6 +587,13 @@ function horse(c, hc, col) {
   c.fillStyle = shade(col, -.15); rr(c, -6.5, -17.5, 11, 7.5, 2); c.fill();
 }
 const DRAW = {
+  heiler(c, col) {
+    fig(c, col, {fx:5.5, fy:-15, bx:-3, by:-12});
+    c.strokeStyle = P.wood; c.lineWidth = 1.8; L(c, 5.5, -1, 5.5, -31);
+    c.fillStyle = 'rgba(91,209,139,.35)'; dot(c, 5.5, -33.5, 5.2); c.fillStyle = '#5BD18B'; dot(c, 5.5, -33.5, 2.8);
+    c.fillStyle = P.hide; cap(c, 0, -22.2, 4.3); c.fillRect(-4.3, -22.4, 2, 5);
+    c.fillStyle = P.wood; rr(c, -6.5, -12.5, 4.5, 5, 1); c.fill();
+  },
   schwert(c, col) {
     fig(c, col, {fx:5, fy:-14, bx:-2.5, by:-20});
     c.strokeStyle = P.steel; c.lineWidth = 1.8; L(c, -2.5, -20, 3, -31); L(c, -4.7, -21.5, -.3, -19.3);
@@ -857,7 +924,7 @@ function drawFx(c, f, now) {
   if (f.type === 'txt') {
     c.globalAlpha = 1 - k * k; c.font = '800 15px ' + FONT; c.textAlign = 'center'; c.lineJoin = 'round';
     const y = f.y - k * 18; c.lineWidth = 3.5; c.strokeStyle = P.txtLine; c.strokeText(f.text, f.x, y);
-    c.fillStyle = f.kind === 'gold' ? P.txtGold : P.bad; c.fillText(f.text, f.x, y);
+    c.fillStyle = f.kind === 'gold' ? P.txtGold : f.kind === 'heal' ? P.ok : P.bad; c.fillText(f.text, f.x, y);
   } else if (f.type === 'puff') {
     c.fillStyle = P.dark ? 'rgba(220,225,235,.5)' : 'rgba(120,110,90,.45)'; c.globalAlpha = 1 - k;
     for (let i = 0; i < 7; i++) { const a = i / 7 * PI2, r = 4 + k * 14; dot(c, f.x + Math.cos(a) * r, f.y - 3 + Math.sin(a) * r * .45, 2.6 * (1 - k * .5)); }
@@ -991,6 +1058,7 @@ function show(id) {
 
 /* Missionsauswahl */
 function renderHome() {
+  setText('h-gemn', PRG.gems);
   const box = $('missions'); box.innerHTML = '';
   MISSIONS.forEach((m, i) => {
     const locked = i > 0 && !PRG.won[i - 1], run = G && G.m === i && !G.over;
@@ -1034,7 +1102,7 @@ function unitInfo(t) {
   const d = UNITS[t];
   let h = '<div class="ihead">' + icon('u', t, 1, 96, 80) + '<div><h3>' + d.name + '</h3><div class="sub">' + d.region + ' · ' + d.role + '</div></div></div>'
     + '<div class="chips"><span class="chip"><span class="coin"></span>' + d.cost + '</span><span class="chip">' + PERSON + d.pop + '</span>'
-    + '<span class="chip"><small>Leben</small>' + d.hp + '</span><span class="chip"><small>Angriff</small>' + d.atk + '</span>'
+    + '<span class="chip"><small>Leben</small>' + d.hp + '</span>' + (d.heal ? '<span class="chip"><small>Heilung</small>' + d.heal + '</span>' : '<span class="chip"><small>Angriff</small>' + d.atk + '</span>')
     + '<span class="chip"><small>Reichweite</small>' + rngText(d.rng) + '</span><span class="chip"><small>Tempo</small>' + d.spd + '</span>'
     + '<span class="chip"><small>Ausbildung</small>' + d.tt + ' s</span><span class="chip' + (G && unlocked(t) ? ' ok' : '') + '"><small>Braucht</small>' + reqLong(t) + '</span></div>'
     + '<div class="twocol"><div><div class="ghead">Stark gegen</div><div class="chips">' + d.strong.map(x => '<span class="chip up">' + icon('u', x, -1, 28, 24) + UNITS[x].name + '</span>').join('') + '</div></div>'
@@ -1059,18 +1127,45 @@ function bldInfo(k) {
   }
   openSheet(h, b.name);
 }
-function overview() {
-  openSheet('<h3 class="c">Einheiten</h3><div class="glist">' + ORDER.map(t => {
+function overview() {   // Wer ist stark gegen wen (pausiert das Spiel, solange offen)
+  const ic = l => l.length ? l.map(x => icon('u', x, -1, 26, 22)).join('') : '<em>–</em>';
+  openSheet('<h3 class="c">Stark und schwach</h3><div class="cgrid">' + ORDER.map(t => {
     const u = UNITS[t];
-    return '<button class="gi" data-act="uinfo" data-t="' + t + '">' + icon('u', t, 1, 44, 38) + '<span class="gbody"><span class="glbl">' + u.name
-      + '<small><b class="u">Stark:</b> ' + u.strong.map(x => UNITS[x].short).join(', ') + ' · <b class="d">Schwach:</b> ' + u.weak.map(x => UNITS[x].short).join(', ') + '</small>'
-      + '<small>Braucht ' + reqLong(t) + '</small></span><span class="gval"><span class="coin"></span>' + u.cost + '</span></span></button>';
-  }).join('') + '</div>', 'Einheiten');
+    return '<button class="crow" data-act="uinfo" data-t="' + t + '" aria-label="' + u.name + '">' + icon('u', t, 1, 44, 38) + '<div class="cb"><div class="cn">' + u.name + '</div>'
+      + '<div class="cl up"><span>Stark</span>' + ic(u.strong) + '</div><div class="cl dn"><span>Schwach</span>' + ic(u.weak) + '</div></div></button>';
+  }).join('') + '</div>', 'Stark und schwach');
+}
+const UPG_IC = {
+  sword:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>',
+  coin:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',
+  house:'<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/>',
+  shield:'<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>'};
+function treasury() {
+  const rows = UPG.map(u => {
+    const l = PRG.up[u.k] || 0, max = l >= u.max, cost = max ? 0 : u.cost(l), can = PRG.gems >= cost;
+    const dots = u.max > 1 ? '<span class="lvdots">' + Array.from({length:u.max}, (_, i) => '<i' + (i < l ? ' class="on"' : '') + '></i>').join('') + '</span>' : '';
+    return '<div class="gi"><span class="gic" style="--c:' + u.c + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + UPG_IC[u.ic] + '</svg></span>'
+      + '<span class="gbody"><span class="glbl">' + u.name + dots + '<small>' + (max ? u.eff(l) : (l ? u.eff(l) + ' → ' : '') + u.eff(l + 1)) + '</small></span>'
+      + (max ? '<span class="buy max">' + (u.max > 1 ? 'max' : 'frei') + '</span>'
+             : '<button class="buy' + (can ? '' : ' no') + '" data-act="buy" data-k="' + u.k + '" aria-label="' + u.name + ' für ' + cost + ' Edelsteine"><span class="gem"></span>' + cost + '</button>')
+      + '</span></div>';
+  }).join('');
+  openSheet('<h3 class="c">Schatzkammer</h3><div class="gemhead"><span class="gem"></span>' + PRG.gems + '</div><div class="glist">' + rows + '</div>', 'Schatzkammer');
+}
+function buy(k) {
+  const u = UPG.find(x => x.k === k), l = PRG.up[k] || 0;
+  if (!u || l >= u.max) return;
+  const cost = u.cost(l);
+  if (PRG.gems < cost) return toast('Zu wenig Edelsteine');
+  PRG.gems -= cost; PRG.up[k] = l + 1; savePrg(); treasury(); renderHome();
 }
 function brief(m) {
   const ms = MISSIONS[m], run = G && G.m === m && !G.over;
   openSheet('<div class="big" style="font-size:26px">' + ms.name + '</div><p class="lead">' + ms.goal + '</p>'
-    + '<div class="chips c"><span class="chip"><small>Gegner</small>' + BASES[ms.eb].name + ' · ' + ms.ehp + '</span><span class="chip"><small>Dein Lager</small>100</span></div>'
+    + '<div class="chips c"><span class="chip"><small>Gegner</small>' + BASES[ms.eb].name + ' · ' + ms.ehp + '</span><span class="chip"><small>Dein Lager</small>' + (100 + 25 * (PRG.up.hp || 0)) + '</span></div>'
     + (run ? '<div class="btns2"><button class="btn" data-act="start" data-m="' + m + '">Neu starten</button><button class="btn primary" data-act="resume">Fortsetzen · ' + fmtT(G.t) + '</button></div>'
            : '<button class="btn primary" data-act="start" data-m="' + m + '">Starten</button>'), ms.name);
 }
@@ -1084,7 +1179,7 @@ function gameMenu() {
 function endSheet() {
   const win = G.over === 'win', next = win && MISSIONS[G.m + 1];
   openSheet('<div class="big ' + (win ? 'win' : 'lose') + '">' + (win ? 'Sieg!' : 'Niederlage') + '</div><p class="lead">' + M().name + ' · ' + fmtT(G.t) + '</p>'
-    + '<div class="chips c"><span class="chip"><small>Besiegt</small>' + G.kills + '</span><span class="chip"><small>Verloren</small>' + G.lost + '</span></div>'
+    + '<div class="chips c"><span class="chip"><small>Besiegt</small>' + G.kills + '</span><span class="chip"><small>Verloren</small>' + G.lost + '</span><span class="chip"><span class="gem"></span>+' + (G.gems || 0) + '</span></div>'
     + (next ? '<button class="btn primary" data-act="start" data-m="' + (G.m + 1) + '">Nächste Mission</button>' : '')
     + '<div class="btns2"><button class="btn" data-act="home">Missionen</button><button class="btn' + (next ? '' : ' primary') + '" data-act="start" data-m="' + G.m + '">Nochmal</button></div>', win ? 'Sieg' : 'Niederlage', 'end');
 }
@@ -1099,6 +1194,9 @@ $('missions').addEventListener('click', ev => {
   brief(m);
 });
 $('h-menu').addEventListener('click', overview);
+$('h-info').addEventListener('click', overview);
+$('h-gems').addEventListener('click', treasury);
+$('g-info').addEventListener('click', () => { if (G && !G.over) overview(); });
 $('g-back').addEventListener('click', () => { saveRun(); show('home'); });
 $('g-pause').addEventListener('click', () => { if (G && !G.over) { G.paused = !G.paused; pauseIcon(); saveRun(); } });
 $('g-hold').addEventListener('click', () => { if (G && !G.over) { G.hold = !G.hold; holdIcon(); toast(G.hold ? 'Sammeln' : 'Angriff!'); } });
@@ -1129,6 +1227,7 @@ $('sheet').addEventListener('click', ev => {
   if (act === 'close') closeSheet();
   else if (act === 'overview') overview();
   else if (act === 'uinfo') unitInfo(b.dataset.t);
+  else if (act === 'buy') buy(b.dataset.k);
   else if (act === 'start') startMission(+b.dataset.m);
   else if (act === 'resume') { $('modal').classList.remove('open'); sheetKind = ''; G.paused = false; show('game'); }
   else if (act === 'restart') startMission(G.m);
@@ -1162,7 +1261,7 @@ requestAnimationFrame(frame);
 
 /* Für automatische Tests */
 window.KR = {
-  get G() { return G; }, get PRG() { return PRG; }, UNITS, BLD, MISSIONS, quiet:false,
+  get G() { return G; }, get PRG() { return PRG; }, UPG, buy, UNITS, BLD, MISSIONS, quiet:false,
   start: startMission, train, build, popUsed, popCap, income, unlocked,
   sim(sec) { let n = Math.round(sec / STEP); while (n-- > 0 && G && !G.over) step(STEP); ui(true); },
   gold(g) { G.gold = g; ui(true); }, icon: iconCanvas, step: () => step(STEP),
