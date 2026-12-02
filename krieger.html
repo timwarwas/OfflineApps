@@ -259,13 +259,11 @@ const BASES = {lager:{name:'Feldlager', w:104, h:84}, burg:{name:'Burg', w:150, 
 const PDEF = {atk:9, cd:1.3, rng:180, guard:'schwert'};
 const MISSIONS = [
   {name:'Waldlichtung', sub:'Offenes Feld am Waldrand', goal:'Zerstöre das feindliche Feldlager.', scene:'wald', eb:'lager', ehp:100,
-    def:{atk:9, cd:1.3, rng:180, guard:'schwert'}, inc:[5.8, 2.2], start:60, cap:[9, 3.8], first:18,
-    pool:[[0,'schwert',4], [0,'speer',3], [30,'lanze',2], [60,'bogen',3], [90,'legionaer',2], [140,'wikinger',2], [180,'kamel',1.5], [220,'ritter',1]],
-    waves:[[105, ['schwert','schwert','speer']], [185, ['lanze','bogen','bogen','schwert']], [265, ['wikinger','wikinger','ritter','bogen','bogen']]]},
+    def:{atk:9, cd:1.3, rng:180, guard:'schwert'}, first:8,
+    pool:[[0,'schwert',4], [0,'speer',3], [30,'lanze',2], [60,'bogen',3], [90,'legionaer',2], [140,'wikinger',2], [180,'kamel',1.5], [220,'ritter',1]]},
   {name:'Vor der Burg', sub:'Belagerung', goal:'Brich die Burg.', scene:'burg', eb:'burg', ehp:200,
-    def:{atk:7, cd:1.3, rng:190, guard:'legionaer'}, inc:[3.7, 1.4], start:30, cap:[7, 2.4], first:28,
-    pool:[[0,'schwert',3], [0,'bogen',2], [50,'legionaer',3], [60,'lanze',2], [70,'armbrust',2.5], [120,'ritter',2], [170,'samurai',1.5], [230,'elefant',1]],
-    waves:[[110, ['legionaer','schwert','bogen']], [190, ['ritter','armbrust','lanze']], [270, ['samurai','elefant','armbrust']]]},
+    def:{atk:7, cd:1.3, rng:190, guard:'legionaer'}, first:8,
+    pool:[[0,'schwert',3], [0,'bogen',2], [50,'legionaer',3], [60,'lanze',2], [70,'armbrust',2.5], [120,'ritter',2], [170,'samurai',1.5], [230,'elefant',1]]},
 ];
 
 /* ===================== Speicher ===================== */
@@ -281,7 +279,7 @@ const M = () => MISSIONS[G.m];
 
 function newRun(m) {
   const ms = MISSIONS[m];
-  return {v:2, m, t:0, seed:(Date.now() % 2147483646) + 1, gold:START_GOLD, eg:ms.start, nid:1, units:[], queue:[], cons:{},
+  return {v:2, m, t:0, seed:(Date.now() % 2147483646) + 1, gold:START_GOLD, eg:START_GOLD, nid:1, units:[], queue:[], cons:{},
     lv:{kaserne:0, bogner:0, stall:0, schmiede:0}, cnt:{mine:0, haus:0}, wave:0, eNext:null, eGap:0, paused:false, over:null, hold:false,
     base:{p:{hp:100, max:100, cd:1, gd:0}, e:{hp:ms.ehp, max:ms.ehp, cd:1, gd:0}}, kills:0, lost:0};
 }
@@ -418,22 +416,18 @@ function hurt(v, dmg, from) {
 }
 function damageBase(bk, dmg) { const b = G.base[bk]; if (b.hp <= 0) return; b.hp = Math.max(0, b.hp - dmg); spark(baseX(bk), BY - 30); }
 
-/* Gegner: eigenes Gold, kauft nach Gewichtung, kontert teils die häufigste Spieler-Einheit; dazu feste Angriffswellen */
+/* Gegner: gleiche Bedingungen wie der Spieler (100 Gold Start, 5 Gold/s, Bevölkerung 10 bis 30),
+   kauft nach Gewichtung, kontert teils die häufigste Spieler-Einheit und greift in Trupps an */
 function ai(dt) {
   const m = M(), min = G.t / 60;
-  G.eg += dt * (m.inc[0] + m.inc[1] * min);
-  while (G.wave < m.waves.length && G.t >= m.waves[G.wave][0]) {
-    m.waves[G.wave][1].forEach(t => spawn(t, -1)); G.wave++;
-    for (const u of G.units) if (u.s === -1) u.hold = false;
-    toast('Angriffswelle');
-  }
+  G.eg += dt * BASE_INC;
   const held = G.units.filter(u => u.s === -1 && u.hold);
   if (held.length >= 3 + Math.floor(min * .8)) for (const u of held) u.hold = false;
   if (G.t < m.first) return;
   if (!G.eNext) G.eNext = aiPick();
   G.eGap -= dt;
   const d = UNITS[G.eNext];
-  if (G.eGap <= 0 && G.eg >= d.cost && ePop() + d.pop <= m.cap[0] + m.cap[1] * min) {
+  if (G.eGap <= 0 && G.eg >= d.cost && ePop() + d.pop <= Math.min(30, 10 + 5 * Math.floor(min * 1.2))) {
     G.eg -= d.cost; spawn(G.eNext, -1); G.units[G.units.length - 1].hold = true; G.eNext = null; G.eGap = 1.4;
   }
 }
