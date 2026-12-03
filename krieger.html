@@ -249,6 +249,7 @@
    Schlachtfeld 1200 × 320, Spieler links (läuft nach rechts), Gegner rechts.
    „stark“ ist je Einheit festgelegt, „schwach“ wird daraus abgeleitet. Konter-Bonus: ×1,75 Schaden. */
 const W = 1200, H = 320, U = 1.4, LANE0 = 216, LANE1 = 302, BY = 272, PBX = 72, EBX = 1128, SIGHT = 230, BONUS = 1.75, STEP = 1 / 30;
+const EMINE_AT = [60, 180], CR_PLUS = .03;   // Gegner: Zeitpunkte der Minen, Zuschlag auf die Konter-Quote
 const START_GOLD = 100, BASE_INC = 5, BOUNTY = .15, GUARD_CD = 7;
 const SPD = {'langsam':20, 'mittel':26, 'schnell':36, 'sehr schnell':44};
 const UNITS = {
@@ -289,19 +290,19 @@ const PDEF = {atk:9, cd:1.3, rng:180, guard:'schwert'};
 const MISSIONS = [
   {name:'Waldlichtung', sub:'Offenes Feld am Waldrand', goal:'Zerstöre das feindliche Feldlager.', scene:'wald', eb:'lager', ehp:100,
     def:{atk:9, cd:1.3, rng:180, guard:'schwert'}, first:8, cr:.55,
-    pool:[[0,'schwert',4], [0,'speer',3], [30,'lanze',2], [60,'bogen',3], [90,'legionaer',2], [140,'wikinger',2], [180,'kamel',1.5], [220,'ritter',1]]},
+    pool:[[0,'schwert',4], [0,'speer',3], [25,'lanze',2], [45,'bogen',3], [60,'legionaer',2], [90,'wikinger',2], [120,'kamel',1.5], [150,'ritter',1.5]]},
   {name:'Vor der Burg', sub:'Belagerung', goal:'Brich die Burg.', scene:'burg', eb:'burg', ehp:200,
     def:{atk:7, cd:1.3, rng:190, guard:'legionaer'}, first:8, cr:.55,
-    pool:[[0,'schwert',3], [0,'bogen',2], [50,'legionaer',3], [60,'lanze',2], [70,'armbrust',2.5], [120,'ritter',2], [170,'samurai',1.5], [230,'elefant',1]]},
+    pool:[[0,'schwert',3], [0,'bogen',2], [35,'legionaer',3], [45,'lanze',2], [55,'armbrust',2.5], [85,'ritter',2], [125,'samurai',1.5], [170,'elefant',1.2]]},
   {name:'Wikingerküste', sub:'Verschneiter Fjord im Norden', goal:'Vertreibe die Nordmänner von der Küste.', scene:'fjord', eb:'lager', ehp:120,
     def:{atk:8, cd:1.3, rng:180, guard:'wikinger'}, first:8, cr:.55,
-    pool:[[0,'wikinger',3], [0,'schwert',3], [35,'bogen',2], [70,'lanze',2], [140,'speer',2], [200,'ritter',1]]},
+    pool:[[0,'wikinger',3], [0,'schwert',3], [25,'bogen',2], [50,'lanze',2], [90,'speer',2], [120,'samurai',1.2], [140,'ritter',1.5]]},
   {name:'Am Limes', sub:'Grenzwall des Römischen Reichs', goal:'Durchbrich die römische Grenze.', scene:'limes', eb:'lager', ehp:140,
     def:{atk:9, cd:1.3, rng:180, guard:'legionaer'}, first:8, cr:.6,
-    pool:[[0,'legionaer',4], [0,'bogen',2], [40,'lanze',2], [110,'armbrust',2], [150,'speer',1.5], [200,'ritter',1.5]]},
+    pool:[[0,'schwert',2], [0,'bogen',2], [20,'legionaer',3], [40,'lanze',2], [90,'armbrust',2], [120,'speer',1.5], [160,'ritter',1.5]]},
   {name:'Oase', sub:'Wüste Arabiens', goal:'Erobere die Oase.', scene:'wueste', eb:'lager', ehp:140,
-    def:{atk:9, cd:1.3, rng:180, guard:'speer'}, first:8, cr:.6,
-    pool:[[0,'speer',3], [0,'schwert',2], [30,'kamel',3], [60,'bogen',2], [150,'reiter',2], [210,'ritter',1]]},
+    def:{atk:8, cd:1.3, rng:180, guard:'speer'}, first:8, cr:.5,
+    pool:[[0,'speer',3], [0,'schwert',2], [40,'bogen',2], [70,'kamel',2.5], [160,'reiter',2], [220,'ritter',1]]},
   {name:'Steppe', sub:'Weites Grasland der Mongolei', goal:'Halte den Reiterhorden stand und schlage zurück.', scene:'steppe', eb:'lager', ehp:160,
     def:{atk:10, cd:1.3, rng:190, guard:'lanze'}, first:8, cr:.6,
     pool:[[0,'speer',2], [0,'bogen',2], [40,'lanze',2], [70,'kamel',2], [100,'reiter',3], [190,'ritter',1.5]]},
@@ -309,11 +310,11 @@ const MISSIONS = [
     def:{atk:10, cd:1.2, rng:190, guard:'samurai'}, first:8, cr:.65,
     pool:[[0,'schwert',2], [0,'bogen',3], [30,'lanze',2], [50,'samurai',2.5], [120,'armbrust',2], [180,'reiter',1.5]]},
   {name:'Dschungel', sub:'Urwald Indiens', goal:'Stoppe die Kriegselefanten.', scene:'dschungel', eb:'lager', ehp:180,
-    def:{atk:10, cd:1.2, rng:190, guard:'speer'}, first:8, cr:.65, einc:.5,
-    pool:[[0,'speer',3], [0,'schwert',2], [30,'bogen',2], [90,'elefant',2.5], [120,'lanze',1.5], [150,'samurai',1.5]]},
+    def:{atk:9, cd:1.3, rng:190, guard:'speer'}, first:8, cr:.55,
+    pool:[[0,'speer',3], [0,'schwert',2], [30,'bogen',2], [110,'elefant',2.2], [130,'lanze',1.5], [170,'samurai',1.5]]},
   {name:'Armbrustfestung', sub:'Festung in Italien', goal:'Nimm die Festung der Armbrustschützen ein.', scene:'festung', eb:'burg', ehp:250,
-    def:{atk:9, cd:1.2, rng:210, guard:'armbrust'}, first:8, cr:.7, einc:1,
-    pool:[[0,'armbrust',3], [0,'lanze',2], [40,'legionaer',2], [60,'ritter',2], [150,'samurai',1.5], [210,'elefant',1]]},
+    def:{atk:9, cd:1.2, rng:210, guard:'armbrust'}, first:8, cr:.6, einc:.5,
+    pool:[[0,'armbrust',3], [0,'lanze',2], [50,'legionaer',2], [80,'ritter',2.5], [130,'samurai',1.5], [180,'elefant',1.2]]},
   {name:'Die Königsburg', sub:'Letzte Schlacht', goal:'Stürze den König in seiner Burg.', scene:'koenig', eb:'burg', ehp:300,
     def:{atk:11, cd:1.1, rng:220, guard:'ritter'}, first:8, cr:.75, einc:1.5,
     pool:[[0,'schwert',2], [0,'bogen',2], [30,'lanze',2], [40,'legionaer',2], [60,'armbrust',2], [80,'ritter',2], [110,'kamel',1.5], [130,'samurai',1.5], [160,'reiter',1.5], [200,'elefant',1.5]]},
@@ -349,7 +350,7 @@ const M = () => MISSIONS[G.m];
 function newRun(m) {
   const ms = MISSIONS[m], up = Object.assign({}, PRG.up), php = 100 + 25 * (up.hp || 0);
   const g = {v:2, m, t:0, up, gems:0, seed:(Date.now() % 2147483646) + 1, gold:START_GOLD + 50 * (up.gold || 0), eg:START_GOLD, nid:1, units:[], queue:[], cons:{},
-    lv:{kaserne:0, bogner:0, stall:0, schmiede:0}, cnt:{mine:0, haus:0}, wave:0, eNext:null, eGap:0, paused:false, over:null, hold:false,
+    lv:{kaserne:0, bogner:0, stall:0, schmiede:0}, cnt:{mine:0, haus:0}, emine:0, econ:0, wave:0, eNext:null, eGap:0, paused:false, over:null, hold:false,
     base:{p:{hp:php, max:php, cd:1, gd:0}, e:{hp:ms.ehp, max:ms.ehp, cd:1, gd:0}}, kills:0, lost:0};
   if (up.bau) for (const k of BAU_START[up.bau - 1]) { if (BLD[k].max) g.cnt[k]++; else g.lv[k] = 1; }
   return g;
@@ -509,10 +510,15 @@ function damageBase(bk, dmg) { const b = G.base[bk]; if (b.hp <= 0) return; b.hp
    kauft nach Gewichtung, kontert teils die häufigste Spieler-Einheit und greift in Trupps an */
 function ai(dt) {
   const m = M(), min = G.t / 60;
-  G.eg += dt * (BASE_INC + (m.einc || 0));
+  G.emine = G.emine || 0;
+  G.eg += dt * (BASE_INC + (m.einc || 0) + BLD.mine.inc * G.emine);
+  if (G.econ && G.t >= G.econ) { G.econ = 0; G.emine++; }
+  // Minen nach Plan (gleiche Regeln wie für den Spieler)
+  const mineDue = !G.econ && G.emine < EMINE_AT.length && G.t >= EMINE_AT[G.emine];
+  if (mineDue && G.eg >= BLD.mine.cost) { G.eg -= BLD.mine.cost; G.econ = G.t + BLD.mine.time; }
   const held = G.units.filter(u => u.s === -1 && u.hold);
-  if (held.length >= 3 + Math.floor(min * .8)) for (const u of held) u.hold = false;
-  if (G.t < m.first) return;
+  if (G.t >= 35 && held.length >= 3 + Math.floor(min)) for (const u of held) u.hold = false;
+  if (G.t < m.first || mineDue) return;   // für fällige Mine sparen
   if (!G.eNext) G.eNext = aiPick();
   G.eGap -= dt;
   const d = UNITS[G.eNext];
@@ -522,7 +528,7 @@ function ai(dt) {
 }
 function aiPick() {
   const av = M().pool.filter(p => G.t >= p[0]);
-  if (rnd() < (M().cr || .55)) {
+  if (rnd() < Math.min(.9, (M().cr || .55) + CR_PLUS)) {
     const n = {}; for (const u of G.units) if (u.s === 1) n[u.t] = (n[u.t] || 0) + UNITS[u.t].pop;
     const top = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
     const c = top ? av.filter(p => UNITS[p[1]].strong.includes(top)) : [];
@@ -995,6 +1001,16 @@ function slots() {
   for (const k of ['kaserne', 'bogner', 'stall', 'schmiede']) list.push([k, G.lv[k] ? 1 : G.cons[k] ? 2 : 0]);
   return list;
 }
+function drawEnemyMines(c, at) {
+  const n = (G.emine || 0) + (G.econ ? 1 : 0);
+  for (let i = 0; i < n; i++) {
+    const x = EBX - 120 - i * 38, building = G.econ && i === n - 1;
+    c.save(); c.translate(x, 206); c.scale(.5, .5);
+    c.fillStyle = P.shadow; ell(c, 0, 1, BLD.mine.w * .45, 5);
+    if (building) c.globalAlpha = .35 + .4 * Math.min(1, 1 - (G.econ - G.t) / BLD.mine.time);
+    paintBld(c, 'mine', -1, at); c.restore();
+  }
+}
 function drawSlots(c, at) {
   let x = 150;
   for (const [k, st] of slots()) {
@@ -1070,7 +1086,7 @@ function draw() {
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
   if (bg) c.drawImage(bg, 0, 0);
   c.setTransform(D * sc, 0, 0, D * sc, D * ox, D * oy);
-  drawSlots(c, at);
+  drawSlots(c, at); drawEnemyMines(c, at);
   drawBase(c, 'p', at); drawBase(c, 'e', at);
   const list = G.units.slice().sort((a, b) => a.y - b.y || a.id - b.id);
   for (const u of list) { c.fillStyle = P.shadow; ell(c, u.x, u.y + 1, UNITS[u.t].w * .38, 3.2); }
@@ -1116,7 +1132,7 @@ function setTextEl(el, v) { if (el.textContent !== v) el.textContent = v; }
 const LOCK = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function renderCards() {
   const box = $('cards'); box.innerHTML = '';
-  const list = tab === 'u' ? ORDER.map(t => ['u', t]) : BORDER.map(t => ['b', t]);
+  const list = tab === 'u' ? [...ORDER.filter(t => unlocked(t)), ...ORDER.filter(t => !unlocked(t))].map(t => ['u', t]) : BORDER.map(t => ['b', t]);
   for (const [k, t] of list) {
     const b = document.createElement('button');
     b.className = 'card'; b.dataset.k = k; b.dataset.t = t;
