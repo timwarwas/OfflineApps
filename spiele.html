@@ -889,6 +889,50 @@
   .win-banner{background:color-mix(in srgb,var(--mustard) 7%,var(--plate))}
   .toast{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:max-content}
 
+
+  /* ---------- Imposter: mehrere Handys ---------- */
+  #imp-dev-toggle{margin-bottom:16px}
+  .impm-in{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font:16px var(--sans);padding:0 14px;margin-bottom:10px;-webkit-appearance:none;appearance:none}
+  .impm-in:focus{outline:2px solid var(--rim);outline-offset:-1px}
+  .impm-in.code{font:700 24px var(--serif);letter-spacing:.2em;text-align:center;text-transform:uppercase}
+  .impm-lbl{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
+  .impm-msg{background:color-mix(in srgb,var(--tomato) 12%,var(--surface));color:var(--tomato);border-radius:12px;padding:10px 12px;margin-top:12px;font-weight:600;font-size:14px}
+  .impm-menu{width:44px;height:44px;min-width:44px;border:0;border-radius:12px;background:none;color:var(--rim);font:700 20px var(--sans)}
+  .impm-menu:active{background:var(--rim-soft)}
+  .impm-pill{font-size:12px;color:var(--tomato);white-space:nowrap}
+  .impm-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .impm-card.center{text-align:center}
+  .impm-code{font:800 40px/1 var(--serif);letter-spacing:.16em;margin:6px 0 14px;font-variant-numeric:tabular-nums}
+  .impm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
+  .impm-row+.impm-row{border-top:1px solid var(--line)}
+  .impm-row b{font-weight:700}
+  .impm-row span{color:var(--muted);text-align:right;overflow-wrap:anywhere}
+  .impm-step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2)}
+  .impm-step button{width:48px;height:44px;border:0;background:none;color:var(--rim);font:700 22px var(--sans)}
+  .impm-step button:disabled{opacity:.35}
+  .impm-step .v{min-width:36px;text-align:center;font-weight:800;color:var(--text)}
+  .impm-card .toggle{margin:10px 0 12px}
+  .impm-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .impm-chips .pchip.on{background:var(--rim);border-color:var(--rim);color:var(--rim-ink)}
+  .impm-wait{text-align:center;color:var(--muted);font-size:15px;margin:16px 0}
+  .prow .me{color:var(--muted);font-weight:500}
+  .prow .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .prow .tick{color:var(--mint);font-weight:800;font-size:20px;width:30px;text-align:center}
+  .prow .pend{color:var(--muted);font-weight:800;font-size:20px;width:30px;text-align:center}
+  .prow .role{color:var(--muted);font-size:15px;font-weight:500;text-align:right}
+  .impm-stage{text-align:center;padding:26px 8px 10px}
+  .impm-stage .hint{color:var(--muted);font-size:16px;max-width:300px;margin:0 auto}
+  .impm-stage .big-name{font:800 38px/1.15 var(--serif);margin:6px 0 14px;color:var(--gold-text);overflow-wrap:anywhere}
+  .impm-cover{display:block;width:100%;border:2px dashed var(--line);background:var(--surface);color:var(--text);cursor:pointer;margin-bottom:16px}
+  .impm-cover .role-name{color:var(--rim)!important}
+  #impm-body .role-card{margin-bottom:16px}
+  #impm-body .primary+.ghost,#impm-body .ghost+.ghost{margin-top:10px}
+  #impm-body .imp-res{margin:4px 0 14px}
+  .impm-out{font:800 28px/1.2 var(--serif);margin:6px 0 4px}
+  .impm-out.won{color:var(--tomato)} .impm-out.caught{color:var(--mint)}
+  .impm-imps{font-size:18px;font-weight:700;margin-top:6px;overflow-wrap:anywhere}
+  .impm-saved{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:14px;margin:-4px 0 12px}
+  .impm-saved button{min-height:44px;border:0;background:none;color:var(--rim);font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
@@ -1155,6 +1199,12 @@
       <div class="sub">Mindestens 3 Spieler</div>
     </div>
   </header>
+  <div class="toggle" id="imp-dev-toggle">
+    <button id="imp-dev-one" class="on" onclick="impDev('one')">Ein Handy</button>
+    <button id="imp-dev-multi" onclick="impDev('multi')">Mehrere Handys</button>
+  </div>
+  <div id="imp-multi-panel" hidden></div>
+  <div id="imp-one-panel">
   <div class="player-input">
     <input id="imp-name-input" type="text" placeholder="Name eingeben" autocomplete="off" enterkeyhint="done">
     <button class="add-btn" onclick="impAddPlayer()" aria-label="Spieler hinzufügen">+</button>
@@ -1162,6 +1212,21 @@
   <div class="pchips" id="imp-setup-chips"></div>
   <div class="plist" id="imp-setup-list"></div>
   <button class="primary" id="imp-next-btn" onclick="show('scr-imp-cat')" disabled>Weiter zur Kategorie</button>
+  </div>
+</div>
+
+<!-- ========== IMPOSTER: MEHRERE HANDYS ========== -->
+<div class="screen" id="scr-impm">
+  <header>
+    <button class="back" onclick="show('scr-spiele')" aria-label="Zurück">‹</button>
+    <div>
+      <h1 id="impm-title">Imposter</h1>
+      <div class="sub" id="impm-sub"></div>
+    </div>
+    <span class="impm-pill" id="impm-pill"></span>
+    <button class="impm-menu" data-impm="menu" aria-label="Menü">•••</button>
+  </header>
+  <div id="impm-body"></div>
 </div>
 
 <!-- ========== IMPOSTER: KATEGORIE / MODUS ========== -->
@@ -2168,6 +2233,7 @@ function showOrig(id){
   if(id==='scr-setup') renderSetup();
   if(id==='scr-game') renderGame();
   if(id==='scr-imp-setup') impRenderSetup();
+  if(id==='scr-impm') IMPM.render();
   if(id==='scr-imp-cat') impRenderCats();
   if(id==='scr-tr-setup') trRenderSetup();
   if(id==='scr-tr-game') trRenderGame();
@@ -2485,7 +2551,15 @@ const SCENARIOS = [
 ];
 let imp = { players: [], mode:'word', category: null, scenario:null, scenarioEmoji:'', assign:[], roles: [], word: null, revealIndex: 0, starter: null };
 
-function openImposter(){ show('scr-imp-setup'); }
+function openImposter(){ show(IMPM.active() ? 'scr-impm' : 'scr-imp-setup'); }
+/* Ein Handy (weitergeben) oder mehrere Handys (Lobby über den Pi) */
+function impDev(m){ uiSet('impDev', m); impRenderDev(); }
+function impRenderDev(){
+  const multi = UI.impDev === 'multi';
+  $id('imp-dev-one').classList.toggle('on', !multi); $id('imp-dev-multi').classList.toggle('on', multi);
+  $id('imp-one-panel').hidden = multi; $id('imp-multi-panel').hidden = !multi;
+  if(multi) IMPM.renderSetup();
+}
 
 function impAddPlayer(){
   const inp = document.getElementById('imp-name-input');
@@ -2514,6 +2588,7 @@ function impRenderSetup(){
   document.getElementById('imp-next-btn').disabled = imp.players.length < 3;
   renderChips('imp-setup-chips', imp.players.map(n=>({name:n})), 'impChip');
   uiSet('impPlayers', imp.players);
+  try{ impRenderDev(); }catch(e){}
 }
 function impRenderCatsOrig(){
   document.getElementById('cat-grid').innerHTML = Object.keys(CATEGORIES).map(c=>`
@@ -2630,6 +2705,451 @@ function impQuit(){
   {detail:'Die aktuelle Rollenverteilung geht verloren und du landest wieder in der Spiele-Übersicht.',
    noLabel:'Nein, weiterspielen'});
 }
+
+/* ==================== IMPOSTER: MEHRERE HANDYS ====================
+   Eine Lobby ist ein verschlüsselter Datensatz in „trips“ auf dem Pi (wie „Wann war’s?“). Der Lobby-Code (6 Zeichen)
+   ist das Geheimnis: PBKDF2 (200.000, Salt „imposter-v1“) → HKDF → Datensatz-ID, Zugangsnachweis, AES-GCM-Schlüssel.
+   meta schreibt nur die Spielleitung (neuester Stand gewinnt), jeder Spieler seinen eigenen Eintrag (Name, bestätigte Runde).
+   Ablauf: lobby → round (jeder sieht verdeckt seine Rolle und bestätigt; wenn alle bestätigt haben: „Es beginnt …“)
+   → done (Spielleitung trägt das Ergebnis ein, alle sehen die Auflösung). Ins Verlauf schreibt nur die Spielleitung.
+   Hinweis: Alle Geräte erhalten die ganze Runde (Wort, Imposter); angezeigt wird nur die eigene Rolle. */
+const IMPM = (() => {
+  const KEY = 'impm-state', MAX_AGE = 24 * 3600e3, POLL = 2000;
+  const te = t => new TextEncoder().encode(t);
+  const now = () => Date.now();
+  const rnd = n => b64e(crypto.getRandomValues(new Uint8Array(n)));
+  let S = lsGet(KEY, null) || {};
+  if(!S.me || !S.me.id) S.me = { id: rnd(9), name: '' };
+  if(!S.prefs) S.prefs = { count: 1, mode: 'word', cat: '', scn: '', label: '🎲 Zufällig' };
+  if(!Array.isArray(S.recent)) S.recent = [];
+  const persist = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+  const GM = () => S.game;
+  const D = () => S.game && S.game.data;
+  const isHost = () => !!(D() && D().meta.host === S.me.id);
+  const meP = () => D() && D().players[S.me.id];
+  const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const maxImps = n => Math.max(1, Math.min(3, Math.floor((n - 1) / 2)));
+
+  /* ---------- Schlüssel, Server ---------- */
+  const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', IDABC = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  const normCode = s => String(s || '').toUpperCase().split('').filter(c => ABC.includes(c)).join('').slice(0, 6);
+  const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => ABC[b % 32]).join('');
+  const kc = new Map();
+  function keys(code){
+    if(!kc.has(code)) kc.set(code, (async () => {
+      const salt = te('imposter-v1');
+      const pw = await crypto.subtle.importKey('raw', te(code), 'PBKDF2', false, ['deriveBits']);
+      const master = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 200000 }, pw, 256);
+      const base = await crypto.subtle.importKey('raw', master, 'HKDF', false, ['deriveKey', 'deriveBits']);
+      const bits = async info => new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info: te(info) }, base, 256));
+      const idb = await bits('id'); let id = ''; for(let i = 0; i < 15; i++) id += IDABC[idb[i] % 36];
+      const enc = await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt, info: te('enc') }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      return { enc, auth: b64e(await bits('auth')), id };
+    })().catch(e => { kc.delete(code); throw e; }));
+    return kc.get(code);
+  }
+  async function req(method, path, auth, body){
+    const h = {}; if(auth) h['X-Trip-Auth'] = auth; if(body) h['Content-Type'] = 'application/json';
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+    try{
+      const r = await fetch(server() + '/api/collections/trips/records' + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', signal: ctl.signal });
+      let j = null; try{ j = await r.json(); }catch(e){}
+      return { status: r.status, json: j };
+    }finally{ clearTimeout(to); }
+  }
+  const errText = e => e && e.name === 'AbortError' ? 'Zeitüberschreitung' : (e && e.message && !/fetch|network|load failed/i.test(e.message) ? e.message : 'keine Verbindung');
+
+  /* ---------- Daten ---------- */
+  const str = (v, n) => String(v == null ? '' : v).slice(0, n);
+  const clone = o => JSON.parse(JSON.stringify(o));
+  function canon(o){ return JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((a, x) => { a[x] = v[x]; return a; }, {}) : v); }
+  const okPid = pid => /^[\w-]{4,40}$/.test(pid);
+  function newMeta(host){
+    const p = S.prefs;
+    return { host, at: now(), count: p.count, mode: p.mode, cat: p.cat, scn: p.scn, label: p.label, status: 'lobby', rid: 0, round: 0,
+      word: '', catName: '', scnName: '', emoji: '', assign: {}, imps: [], starter: '', go: 0, result: '', guessed: 0 };
+  }
+  function sanitize(d){
+    if(!d || typeof d !== 'object' || !d.meta || !d.players || typeof d.players !== 'object') return null;
+    const m = d.meta, assign = {};
+    if(m.assign && typeof m.assign === 'object') Object.keys(m.assign).slice(0, 40).forEach(pid => { if(okPid(pid)) assign[pid] = str(m.assign[pid], 60); });
+    const meta = { host: str(m.host, 40), at: +m.at || 0, count: Math.min(3, Math.max(1, Math.round(+m.count) || 1)),
+      mode: m.mode === 'scenario' ? 'scenario' : 'word', cat: str(m.cat, 60), scn: str(m.scn, 60), label: str(m.label, 60),
+      status: ['lobby', 'round', 'done'].includes(m.status) ? m.status : 'lobby', rid: +m.rid || 0, round: Math.max(0, Math.round(+m.round) || 0),
+      word: str(m.word, 80), catName: str(m.catName, 60), scnName: str(m.scnName, 60), emoji: str(m.emoji, 16), assign,
+      imps: (Array.isArray(m.imps) ? m.imps : []).filter(p => typeof p === 'string' && assign[p] !== undefined).slice(0, 3),
+      starter: str(m.starter, 40), go: +m.go || 0, result: ['caught', 'imposter'].includes(m.result) ? m.result : '', guessed: +m.guessed ? 1 : 0 };
+    if(meta.status !== 'lobby' && (!meta.rid || !meta.imps.length)) meta.status = 'lobby';
+    if(meta.status === 'done' && !meta.result) meta.status = 'round';
+    const out = { v: 1, meta, players: {} };
+    Object.keys(d.players).slice(0, 40).forEach(pid => {
+      const p = d.players[pid]; if(!okPid(pid) || !p || typeof p !== 'object') return;
+      out.players[pid] = { name: str(p.name || '?', 24), at: +p.at || 0, left: !!p.left, leftAt: +p.leftAt || 0, ok: +p.ok || 0 };
+    });
+    return out;
+  }
+  function merge(a, b){
+    const meta = clone(b.meta.at > a.meta.at ? b.meta : a.meta), players = {};
+    new Set(Object.keys(a.players).concat(Object.keys(b.players))).forEach(pid => {
+      const x = a.players[pid], y = b.players[pid];
+      if(!x || !y){ players[pid] = clone(x || y); return; }
+      const base = y.at > x.at ? y : x, lw = y.leftAt > x.leftAt ? y : x;
+      players[pid] = { name: base.name, at: base.at, left: lw.left, leftAt: lw.leftAt, ok: Math.max(x.ok, y.ok) };
+    });
+    return sanitize({ v: 1, meta, players });
+  }
+  const lastActivity = d => Math.max(d.meta.at, ...Object.values(d.players).map(p => p.at));
+  const active = d => Object.keys(d.players).filter(pid => !d.players[pid].left).sort((a, b) => d.players[a].name.localeCompare(d.players[b].name, 'de'));
+  const nameOf = (d, pid) => (d.players[pid] || {}).name || '?';
+  const inRound = d => Object.keys(d.meta.assign).filter(pid => d.players[pid] && !d.players[pid].left);
+  function view(){
+    const d = D(); if(!d) return 'none';
+    const m = d.meta;
+    if(m.status === 'lobby') return 'lobby';
+    if(m.status === 'done') return 'done';
+    if(m.assign[S.me.id] === undefined) return 'spect';
+    const all = inRound(d).every(pid => d.players[pid].ok === m.rid);
+    if(all || m.go === m.rid) return 'play';
+    return 'roles';
+  }
+
+  /* ---------- Abgleich ---------- */
+  let syncing = false, pending = false, timer = null, lastSync = 0;
+  const later = ms => { clearTimeout(timer); timer = setTimeout(sync, ms == null ? 300 : ms); };
+  function mutate(fn){
+    const g = GM(); if(!g) return;
+    fn(g.data); g.data = sanitize(g.data) || g.data; g.dirty = true; persist(); render(); later(80);
+  }
+  async function sync(){
+    const g = GM(); if(!g) return;
+    if(syncing){ pending = true; return; }
+    const same = () => S.game === g;
+    let changed = false;
+    syncing = true; lastSync = now();
+    try{
+      const k = await keys(g.code);
+      for(let i = 0; i < 6; i++){
+        const r = await req('GET', '/' + k.id, k.auth);
+        if(!same()) return;
+        if(r.status === 404){ gone(); return; }
+        if(r.status !== 200 || !r.json) throw new Error('Server antwortet mit ' + r.status);
+        const rec = r.json;
+        if(rec.updated === g.seen && !g.dirty) break;
+        const remote = sanitize(await decryptPayload(k.enc, rec.data));
+        if(!remote) throw new Error('Daten auf dem Server sind ungültig');
+        if(!same()) return;
+        g.dirty = false;
+        const merged = merge(sanitize(g.data), remote);
+        if(now() - lastActivity(merged) > MAX_AGE){ await req('DELETE', '/' + k.id, k.auth).catch(() => {}); gone('Die Lobby war länger als einen Tag ungenutzt und wurde gelöscht.'); return; }
+        if(canon(merged) !== canon(g.data)){ g.data = merged; persist(); changed = true; }
+        if(canon(merged) === canon(remote)){ g.seen = rec.updated; persist(); break; }
+        const u = await req('PATCH', '/' + k.id, k.auth, { data: await encryptPayload(k.enc, merged), rev: (+rec.rev || 0) + 1 });
+        if(!same()) return;
+        if(u.status === 404){ gone(); return; }
+        if(u.status !== 200 || !u.json) throw new Error('Server antwortet mit ' + u.status);
+        g.seen = u.json.updated; persist();
+      }
+      if(g.err){ g.err = ''; persist(); changed = true; }
+      const me = g.data.players[S.me.id];
+      if(!me || me.left){ leave('Du wurdest aus der Lobby entfernt.'); return; }
+    }catch(e){
+      if(same()){ g.dirty = true; if(!g.err) changed = true; g.err = errText(e); persist(); }
+    }finally{
+      syncing = false;
+      if(changed && same()) render();
+      if(pending){ pending = false; later(150); }
+    }
+  }
+  function clear(){ S.game = null; S.saved = null; persist(); }
+  function gone(msg){ if(!GM()) return; clear(); refresh(); info('Lobby beendet', msg || 'Die Spielleitung hat die Lobby gelöscht.'); }
+  function leave(msg){ clear(); refresh(); if(msg) notify(msg); }
+  function refresh(){
+    if(CUR === 'scr-impm' && !GM()){ uiSet('impDev', 'multi'); show('scr-imp-setup'); }
+    else if(CUR === 'scr-impm') render();
+    else if(CUR === 'scr-imp-setup') renderSetup();
+    else if(CUR === 'scr-spiele') renderSpiele();
+  }
+
+  /* ---------- Anzeige ---------- */
+  const colorOf = (d, pid) => COLORS[Math.max(0, Object.keys(d.players).sort().indexOf(pid)) % COLORS.length];
+  function prow(d, pid, right){
+    const m = d.meta;
+    return `<div class="prow"><span class="dot" style="background:${colorOf(d, pid)}"></span><span class="grow">${e2(nameOf(d, pid))}${pid === S.me.id ? ' <span class="me">(du)</span>' : ''}${pid === m.host ? ' ★' : ''}</span>${right || ''}</div>`;
+  }
+  function roleCard(d, pid){
+    const m = d.meta, isImp = m.imps.includes(pid), k = m.imps.length;
+    const more = k > 1 ? `<br>Ihr seid ${k} Imposter.` : '';
+    if(m.mode === 'scenario'){
+      if(!isImp) return `<div class="role-card innocent"><div class="role-label">Dein Ort ${e2(m.emoji)}</div><div class="role-name">${e2(m.scnName)}</div><div class="word-label">Deine Rolle</div><div class="word">${e2(m.assign[pid])}</div></div>`;
+      return `<div class="role-card imposter"><div class="role-label">Deine Rolle</div><div class="role-name">Imposter</div><p>Du kennst <b>weder den Ort noch deine Rolle</b>.${more}<br>Hör gut zu, tu so als gehörst du dazu – und flieg nicht auf!</p></div>`;
+    }
+    if(!isImp) return `<div class="role-card innocent"><div class="role-label">Deine Rolle</div><div class="role-name">Unschuldig</div><div class="word-label">Das geheime Wort lautet:</div><div class="word">${e2(m.word)}</div></div>`;
+    return `<div class="role-card imposter"><div class="role-label">Deine Rolle</div><div class="role-name">Imposter</div><p>Du kennst das Wort <b>nicht</b>.${more}<br>Bluffe dich durch und flieg nicht auf!</p></div>`;
+  }
+  let peekRid = 0, showRole = false;
+  function render(){
+    const g = GM(), body = $id('impm-body'); if(!body) return;
+    if(!g){ body.innerHTML = ''; return; }
+    const d = g.data, m = d.meta, v = view(), host = isHost(), hostName = e2(nameOf(d, m.host));
+    $id('impm-title').textContent = v === 'lobby' ? 'Imposter · Lobby' : 'Imposter · Runde ' + m.round;
+    $id('impm-sub').textContent = 'Code ' + g.code;
+    $id('impm-pill').textContent = g.err ? '⚠︎ offline' : '';
+    if(m.rid !== peekRid){ peekRid = m.rid; showRole = false; }
+    let h = '';
+    if(v === 'lobby'){
+      const act = active(d), n = act.length, mx = maxImps(n);
+      const short = n < 3 ? 'Mindestens 3 Spieler' : m.count > mx ? `Für ${m.count} Imposter mind. ${m.count * 2 + 1} Spieler` : '';
+      h += `<div class="impm-card center"><div class="impm-lbl">Lobby-Code</div><div class="impm-code">${e2(g.code)}</div><button class="ghost" data-impm="share">Einladen</button></div>
+        <div class="uno-sect">Spieler · ${n}</div><div class="plist">${act.map(pid => prow(d, pid, host && pid !== S.me.id ? `<button class="del" data-impm="kick" data-pid="${e2(pid)}" aria-label="${e2(nameOf(d, pid))} entfernen">✕</button>` : '')).join('')}</div>
+        <div class="uno-sect">Einstellungen</div>`;
+      if(host){
+        const list = m.mode === 'scenario' ? impScenarioList() : impCatList(), sel = m.mode === 'scenario' ? m.scn : m.cat;
+        h += `<div class="impm-card"><div class="impm-row"><b>Imposter</b><span class="impm-step"><button data-impm="cMinus" aria-label="Weniger"${m.count <= 1 ? ' disabled' : ''}>−</button><span class="v">${m.count}</span><button data-impm="cPlus" aria-label="Mehr"${m.count >= 3 ? ' disabled' : ''}>+</button></span></div>
+          <div class="toggle"><button class="${m.mode === 'word' ? 'on' : ''}" data-impm="mode" data-v="word">Wörter</button><button class="${m.mode === 'scenario' ? 'on' : ''}" data-impm="mode" data-v="scenario">Szenarien</button></div>
+          <div class="impm-chips"><button class="pchip${!sel ? ' on' : ''}" data-impm="pick" data-k="">🎲 Zufällig</button>${list.map(c => `<button class="pchip${sel === c.key ? ' on' : ''}" data-impm="pick" data-k="${e2(c.key)}">${e2((c.emoji || '🎲') + ' ' + c.name)}</button>`).join('')}</div></div>
+          <button class="primary" data-impm="start"${short ? ' disabled' : ''}>${short || 'Runde starten'}</button>`;
+      }else{
+        h += `<div class="impm-card"><div class="impm-row"><b>Imposter</b><span>${m.count}</span></div><div class="impm-row"><b>${m.mode === 'scenario' ? 'Szenario' : 'Wörter'}</b><span>${e2(m.label || '🎲 Zufällig')}</span></div></div>
+          <div class="impm-wait">${hostName} startet die Runde.</div>`;
+      }
+    }else if(v === 'spect'){
+      h += `<div class="impm-stage"><div class="hint">Die Runde läuft schon.</div><div class="big-name">Gleich bist du dabei</div><div class="hint">Ab der nächsten Runde bekommst du eine Rolle.</div></div>`;
+    }else if(v === 'roles'){
+      const mine = meP() && meP().ok === m.rid;
+      if(!mine){
+        h += showRole ? roleCard(d, S.me.id) + `<button class="primary" data-impm="ok">Verstanden</button>`
+          : `<button class="role-card impm-cover" data-impm="peek"><div class="role-label">Deine Rolle</div><div class="role-name">Antippen</div><p>Nur für deine Augen</p></button><button class="primary" disabled>Verstanden</button>`;
+      }else{
+        const ins = inRound(d), open = ins.filter(pid => d.players[pid].ok !== m.rid);
+        h += `<div class="impm-stage"><div class="hint">Warte auf die anderen</div></div>
+          <div class="plist">${ins.map(pid => prow(d, pid, d.players[pid].ok === m.rid ? '<span class="tick" aria-label="bereit">✓</span>' : '<span class="pend" aria-label="noch nicht">…</span>')).join('')}</div>
+          ${host && open.length ? '<button class="ghost" data-impm="go">Nicht mehr warten</button>' : ''}
+          ${showRole ? roleCard(d, S.me.id) : ''}<button class="ghost" data-impm="peek">${showRole ? 'Rolle verbergen' : 'Meine Rolle ansehen'}</button>`;
+      }
+    }else if(v === 'play'){
+      h += `<div class="impm-stage"><div class="hint">Alle bereit! Es beginnt:</div><div class="big-name">${e2(nameOf(d, m.starter))}</div>
+        <div class="hint">${m.mode === 'scenario' ? 'Stellt euch reihum Fragen – aber verratet den Ort nicht zu deutlich.' : 'Beschreibt reihum das Wort mit je einem Begriff – aber verratet es nicht zu deutlich.'} Dann wird abgestimmt, ${m.imps.length > 1 ? 'wer die Imposter sind' : 'wer der Imposter ist'}!</div></div>`;
+      if(host) h += `<div class="imp-res"><div class="imp-res-t">Wie ging die Runde aus?</div><div class="imp-res-btns"><button data-impm="caught">Imposter entlarvt</button><button data-impm="won">${m.imps.length > 1 ? 'Imposter haben gewonnen' : 'Imposter hat gewonnen'}</button></div></div>`;
+      else h += `<div class="impm-wait">${hostName} trägt das Ergebnis ein.</div>`;
+      h += (showRole ? roleCard(d, S.me.id) : '') + `<button class="ghost" data-impm="peek">${showRole ? 'Rolle verbergen' : 'Meine Rolle ansehen'}</button>`;
+    }else if(v === 'done'){
+      const won = m.result === 'imposter', imps = m.imps.map(pid => nameOf(d, pid)).join(' & ');
+      const out = won && m.guessed ? 'Entlarvt – aber ' + (m.mode === 'scenario' ? 'Ort' : 'Wort') + ' erraten!' : won ? (m.imps.length > 1 ? 'Die Imposter gewinnen!' : 'Der Imposter gewinnt!') : 'Imposter entlarvt!';
+      h += `<div class="impm-card center"><div class="impm-out ${won ? 'won' : 'caught'}">${out}</div>
+        <div class="impm-lbl">${m.imps.length > 1 ? 'Die Imposter waren' : 'Imposter war'}</div><div class="impm-imps">😈 ${e2(imps)}</div>
+        <div class="impm-lbl" style="margin-top:14px">${m.mode === 'scenario' ? 'Der Ort war' : 'Das Wort war'}</div>
+        <div class="impm-imps">${e2(m.mode === 'scenario' ? m.emoji + ' ' + m.scnName : m.word)}</div></div>`;
+      if(m.mode === 'scenario') h += `<div class="plist">${inRound(d).map(pid => prow(d, pid, `<span class="role">${m.imps.includes(pid) ? 'Imposter' : e2(m.assign[pid])}</span>`)).join('')}</div>`;
+      if(host){
+        if(S.saved && S.saved.rid === m.rid) h += `<div class="impm-saved"><span>✓ Im Verlauf gespeichert</span><button data-impm="undo">Rückgängig</button></div>`;
+        const act = active(d), short = act.length < 3 ? 'Mindestens 3 Spieler' : m.count > maxImps(act.length) ? `Für ${m.count} Imposter mind. ${m.count * 2 + 1} Spieler` : '';
+        h += `<button class="primary" data-impm="start"${short ? ' disabled' : ''}>${short || 'Neue Runde'}</button><button class="ghost" data-impm="lobby">Einstellungen ändern</button>`;
+      }else h += `<div class="impm-wait">${hostName} startet die nächste Runde.</div>`;
+    }
+    body.innerHTML = h;
+  }
+  function renderSetup(){
+    const el = $id('imp-multi-panel'); if(!el) return;
+    const g = GM();
+    if(g){
+      const d = g.data;
+      el.innerHTML = `<div class="impm-card center"><div class="impm-lbl">Du bist in der Lobby</div><div class="impm-code">${e2(g.code)}</div><div class="impm-lbl">${active(d).length} Spieler</div></div>
+        <button class="primary" data-impm="open">Zur Lobby</button>`;
+      return;
+    }
+    const names = (G.players || []).map(p => p.name).slice(0, 30);
+    el.innerHTML = `<label class="impm-lbl" for="impm-name">Dein Name</label>
+      <input class="impm-in" id="impm-name" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="Name eingeben" value="${e2(S.me.name)}">
+      ${names.length ? `<div class="pchips">${names.map(n => `<button class="pchip${n === S.me.name ? ' on' : ''}" data-impm="me" data-n="${e2(n)}">${e2(n)}</button>`).join('')}</div>` : ''}
+      <button class="primary" data-impm="create">Lobby erstellen</button>
+      <div class="uno-sect">Oder mitspielen</div>
+      <input class="impm-in code" id="impm-code" maxlength="7" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code">
+      <button class="ghost" data-impm="join">Beitreten</button>
+      <div class="impm-msg" id="impm-msg" hidden></div>`;
+    const c = $id('impm-code');
+    c.addEventListener('input', () => { const v = normCode(c.value); if(c.value !== v) c.value = v; });
+    c.addEventListener('keydown', e => { if(e.key === 'Enter') act.join(); });
+  }
+  function msg(t){ const el = $id('impm-msg'); if(el){ el.textContent = t || ''; el.hidden = !t; } }
+
+  /* ---------- Aktionen ---------- */
+  function readName(){
+    const inp = $id('impm-name'), n = (inp ? inp.value : S.me.name).trim().slice(0, 24);
+    if(!n){ msg('Bitte zuerst deinen Namen eintragen.'); if(inp) inp.focus(); return ''; }
+    S.me.name = n; persist(); return n;
+  }
+  function enter(code, data, seen){
+    const old = data.players[S.me.id];
+    if(old){ old.name = S.me.name; old.at = now(); if(old.left){ old.left = false; old.leftAt = now(); } }
+    else data.players[S.me.id] = { name: S.me.name, at: now(), left: false, leftAt: 0, ok: 0 };
+    S.game = { code, data: sanitize(data), seen: seen || '', dirty: true, err: '' };
+    persist(); show('scr-impm'); sync();
+  }
+  function hostSet(fn){ if(!isHost()) return; mutate(d => { fn(d.meta); d.meta.at = now(); const m = d.meta; S.prefs = { count: m.count, mode: m.mode, cat: m.cat, scn: m.scn, label: m.label }; }); }
+  function startRound(){
+    const d = D(); if(!d || !isHost()) return;
+    const m = d.meta, act = active(d), n = act.length;
+    if(n < 3 || m.count > maxImps(n)) return;
+    const imps = shuffle(act).slice(0, m.count);
+    const w = act.map(pid => imps.includes(pid) ? 1 : 4), sum = w.reduce((a, b) => a + b, 0);
+    let r = Math.random() * sum, starter = act[0];
+    for(let i = 0; i < n; i++){ r -= w[i]; if(r < 0){ starter = act[i]; break; } }
+    const assign = {}, x = { word: '', catName: '', scnName: '', emoji: '' };
+    if(m.mode === 'scenario'){
+      const pool = impScenarioList(), sc = (m.scn && pool.find(s => s.key === m.scn)) || pool[Math.floor(Math.random() * pool.length)];
+      x.scnName = sc.name; x.emoji = sc.emoji || '🎭';
+      let bag = shuffle(sc.roles);
+      act.forEach(pid => { if(imps.includes(pid)) assign[pid] = ''; else { if(!bag.length) bag = shuffle(sc.roles); assign[pid] = bag.shift(); } });
+    }else{
+      const list = impCatList(), c = (m.cat && list.find(k => k.key === m.cat)) || list[Math.floor(Math.random() * list.length)];
+      const fresh = c.words.filter(wd => !S.recent.includes(wd)), words = fresh.length ? fresh : c.words;
+      x.word = words[Math.floor(Math.random() * words.length)]; x.catName = c.name; x.emoji = c.emoji || '🎲';
+      S.recent = S.recent.concat(x.word).slice(-30);
+      act.forEach(pid => { assign[pid] = ''; });
+    }
+    const t = now();
+    hostSet(mm => Object.assign(mm, x, { status: 'round', rid: t, round: mm.round + 1, imps, starter, assign, go: 0, result: '', guessed: 0 }));
+  }
+  function saveResult(result, guessed){
+    const d = D(), m = d.meta, ins = inRound(d);
+    const impNames = m.imps.map(pid => nameOf(d, pid)).join(' & ');
+    const ps = ins.map(pid => {
+      const isImp = m.imps.includes(pid), name = nameOf(d, pid);
+      const o = { playerId: pidFor(name), name, score: null, place: isImp ? (result === 'imposter' ? 1 : 2) : (result === 'caught' ? 1 : 2) };
+      if(isImp) o.role = 'imposter';
+      return o;
+    }).sort((a, b) => a.place - b.place);
+    const what = m.mode === 'scenario' ? 'Ort' : 'Wort';
+    const note = (m.mode === 'scenario' ? `Imposter: ${impNames} · Szenario: ${m.scnName}` : `Imposter: ${impNames} · Wort: ${m.word} (${m.catName})`) + (guessed ? ` · ${what} erraten` : '') + ' · mehrere Handys';
+    const winner = ps.filter(p => p.place === 1).map(p => p.name).join(' & ');
+    const g = recordGame('imposter', ps, { startedAt: new Date(m.rid).toISOString(), winner, note,
+      meta: { result, imposter: impNames, mode: m.mode, word: m.mode === 'word' ? m.word : '', category: m.mode === 'word' ? m.catName : '', scenario: m.mode === 'scenario' ? m.scnName : '', guessed: guessed ? 1 : 0, multi: 1 } });
+    S.saved = { rid: m.rid, id: g.id }; persist();
+  }
+  async function decide(kind){
+    const d = D(); if(!d || !isHost() || view() !== 'play') return;
+    const m = d.meta, rid = m.rid;
+    let result = 'imposter', guessed = false;
+    if(kind === 'caught'){
+      const v = await impGuessDlg(m.mode, m.imps.length); if(!v) return;
+      if(!D() || D().meta.rid !== rid || view() !== 'play') return;
+      result = v === 'guessed' ? 'imposter' : 'caught'; guessed = v === 'guessed';
+    }
+    saveResult(result, guessed);
+    hostSet(mm => { mm.status = 'done'; mm.result = result; mm.guessed = guessed ? 1 : 0; });
+  }
+  async function menu(){
+    const g = GM(); if(!g) return;
+    const d = g.data, m = d.meta, host = isHost(), b = [{ label: 'Einladen', value: 'share' }];
+    if(!host) b.push({ label: 'Spielleitung übernehmen', value: 'host' });
+    b.push(host ? { label: 'Lobby löschen', value: 'del', style: 'danger' } : { label: 'Lobby verlassen', value: 'leave', style: 'danger' }, { label: 'Schließen', value: null, cancel: true });
+    const r = await dlg({ title: 'Lobby ' + g.code, text: '', buttons: b });
+    if(S.game !== g) return;
+    if(r === 'share') act.share();
+    if(r === 'host'){
+      if(!await dlg({ title: 'Spielleitung übernehmen?', text: `Dann startest du die Runden statt ${nameOf(d, m.host)}.`, buttons: [{ label: 'Übernehmen', value: true, style: 'primary' }, { label: 'Abbrechen', value: false, cancel: true }] })) return;
+      mutate(dd => { dd.meta.host = S.me.id; dd.meta.at = now(); });
+    }
+    if(r === 'del'){
+      if(!await dlg({ title: 'Lobby löschen?', text: 'Die Lobby wird für alle vom Server gelöscht.', buttons: [{ label: 'Löschen', value: true, style: 'danger' }, { label: 'Behalten', value: false, cancel: true }] })) return;
+      try{ const k = await keys(g.code), rr = await req('DELETE', '/' + k.id, k.auth); if(rr.status !== 204 && rr.status !== 404) throw new Error('Server antwortet mit ' + rr.status); leave('Lobby gelöscht'); }
+      catch(e){ info('Nicht gelöscht', `Der Server ist nicht erreichbar (${errText(e)}).`); }
+    }
+    if(r === 'leave'){
+      if(!await dlg({ title: 'Lobby verlassen?', text: '', buttons: [{ label: 'Verlassen', value: true, style: 'danger' }, { label: 'Bleiben', value: false, cancel: true }] })) return;
+      const me = meP(); if(me){ me.left = true; me.leftAt = now(); g.dirty = true; }
+      try{ await sync(); }catch(e){}
+      if(GM()) leave('Lobby verlassen');
+    }
+  }
+  const act = {
+    async create(){
+      const name = readName(); if(!name) return;
+      msg('');
+      try{
+        for(let i = 0; i < 5; i++){
+          const code = newCode(), k = await keys(code), data = { v: 1, meta: newMeta(S.me.id), players: {} };
+          data.players[S.me.id] = { name, at: now(), left: false, leftAt: 0, ok: 0 };
+          const r = await req('POST', '', null, { id: k.id, auth: k.auth, data: await encryptPayload(k.enc, data), rev: 1 });
+          if(r.status === 400) continue;
+          if(r.status !== 200 || !r.json) throw new Error('Server antwortet mit ' + r.status);
+          enter(code, data, r.json.updated); return;
+        }
+        throw new Error('kein freier Code');
+      }catch(e){ msg(`Lobby konnte nicht angelegt werden (${errText(e)}).`); }
+    },
+    async join(codeArg){
+      const name = readName(); if(!name) return;
+      const inp = $id('impm-code'), code = normCode(typeof codeArg === 'string' ? codeArg : inp ? inp.value : '');
+      if(code.length !== 6){ msg('Der Code hat 6 Zeichen.'); if(inp) inp.focus(); return; }
+      msg('');
+      try{
+        const k = await keys(code), r = await req('GET', '/' + k.id, k.auth);
+        if(r.status === 404){ msg('Keine Lobby mit diesem Code gefunden.'); return; }
+        if(r.status !== 200 || !r.json) throw new Error('Server antwortet mit ' + r.status);
+        const data = sanitize(await decryptPayload(k.enc, r.json.data)); if(!data) throw new Error('Daten ungültig');
+        enter(code, data, '');
+      }catch(e){ msg(`Beitreten nicht möglich (${errText(e)}).`); }
+    },
+    async share(){
+      const g = GM(); if(!g) return;
+      const text = `Imposter – Lobby ${g.code}`, url = location.origin + location.pathname + '#imp=' + g.code;
+      try{ if(navigator.share){ await navigator.share({ text, url }); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+      try{ await navigator.clipboard.writeText(text + '\n' + url); notify('Link kopiert'); }catch(e){ notify('Code: ' + g.code); }
+    },
+    open(){ show('scr-impm'); },
+    me(el){ const inp = $id('impm-name'); if(inp){ inp.value = el.dataset.n; S.me.name = el.dataset.n; persist(); renderSetup(); } },
+    async kick(el){
+      const pid = el.dataset.pid, d = D(); if(!d || !isHost() || !d.players[pid]) return;
+      if(!await dlg({ title: nameOf(d, pid) + ' entfernen?', text: '', buttons: [{ label: 'Entfernen', value: true, style: 'danger' }, { label: 'Abbrechen', value: false, cancel: true }] })) return;
+      mutate(dd => { const p = dd.players[pid]; if(p){ p.left = true; p.leftAt = now(); } });
+    },
+    cMinus(){ hostSet(m => { m.count = Math.max(1, m.count - 1); }); },
+    cPlus(){ hostSet(m => { m.count = Math.min(3, m.count + 1); }); },
+    mode(el){ hostSet(m => { m.mode = el.dataset.v; m.label = (m.mode === 'scenario' ? labelOf(impScenarioList(), m.scn) : labelOf(impCatList(), m.cat)); }); },
+    pick(el){ hostSet(m => { if(m.mode === 'scenario') m.scn = el.dataset.k; else m.cat = el.dataset.k; m.label = labelOf(m.mode === 'scenario' ? impScenarioList() : impCatList(), el.dataset.k); }); },
+    start(){ startRound(); },
+    peek(){ showRole = !showRole; render(); },
+    ok(){ const rid = D() && D().meta.rid; mutate(d => { const me = d.players[S.me.id]; if(me && rid) me.ok = rid; }); showRole = false; render(); },
+    go(){ if(isHost()) hostSet(m => { m.go = m.rid; }); },
+    caught(){ decide('caught'); },
+    won(){ decide('won'); },
+    undo(){
+      const d = D(); if(!d || !isHost() || !S.saved || S.saved.rid !== d.meta.rid) return;
+      if(G.games.some(x => x.id === S.saved.id)) removeItem('games', S.saved.id);
+      S.saved = null; persist();
+      hostSet(m => { m.status = 'round'; m.result = ''; m.guessed = 0; m.go = m.rid; });
+    },
+    lobby(){ hostSet(m => { m.status = 'lobby'; }); },
+    menu(){ menu(); },
+  };
+  const labelOf = (list, key) => { const c = key && list.find(x => x.key === key); return c ? (c.emoji || '🎲') + ' ' + c.name : '🎲 Zufällig'; };
+  document.addEventListener('click', ev => {
+    const el = ev.target.closest('[data-impm]'); if(!el || el.disabled) return;
+    const fn = act[el.dataset.impm]; if(fn) fn(el);
+  });
+  setInterval(() => {
+    if(!GM() || syncing || document.visibilityState !== 'visible') return;
+    if((CUR === 'scr-impm' && now() - lastSync > POLL) || now() - lastSync > 30000) sync();
+  }, 500);
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && GM()) sync(); });
+  function readHash(){
+    const mm = /[#&]imp=([A-Za-z0-9]{6})/.exec(location.hash || ''); if(!mm) return;
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+    const code = normCode(mm[1]);
+    if(GM()){ if(GM().code !== code) notify('Du bist noch in Lobby ' + GM().code); show('scr-impm'); return; }
+    uiSet('impDev', 'multi'); show('scr-imp-setup');
+    const inp = $id('impm-code'); if(inp) inp.value = code;
+    if(S.me.name) act.join(code); else { msg('Trag deinen Namen ein und tippe auf „Beitreten“.'); const n = $id('impm-name'); if(n) n.focus(); }
+  }
+  window.addEventListener('hashchange', readHash);
+  return {
+    active: () => !!GM(),
+    render, renderSetup,
+    runLabel(){ const g = GM(); if(!g) return ''; const m = g.data.meta; return m.status === 'lobby' ? 'Lobby ' + g.code : 'Runde ' + m.round + ' · ' + g.code; },
+    boot(){ readHash(); if(GM()) sync(); },
+  };
+})();
 
 /* ==================== PUNKTE-TRACKER ==================== */
 let tr = { mode:'punkte', start:0, step:1, players:[], log:[], view:'list' };
@@ -3706,7 +4226,9 @@ function recordGame(type, players, o){
 function pushText(g){
   if(g.type === 'imposter'){
     const m = g.meta || {}, n = m.imposter || '';
-    return m.result === 'imposter' ? (n ? n + ' gewinnt als Imposter' : 'Imposter hat gewonnen') : (n ? 'Imposter ' + n + ' entlarvt' : 'Imposter entlarvt');
+    const many = n.includes(' & ');
+    if(m.result === 'imposter' && +m.guessed) return (n ? n + (many ? ' erraten ' : ' errät ') : 'Imposter errät ') + (m.mode === 'scenario' ? 'den Ort' : 'das Wort') + (many ? ' und gewinnen' : ' und gewinnt');
+    return m.result === 'imposter' ? (n ? n + (many ? ' gewinnen als Imposter' : ' gewinnt als Imposter') : 'Imposter hat gewonnen') : (n ? 'Imposter ' + n + ' entlarvt' : 'Imposter entlarvt');
   }
   const w = g.winner || '';
   if(!w) return 'Neue Partie im Verlauf';
@@ -3818,9 +4340,25 @@ function impRenderResult(){
     return;
   }
   el.innerHTML = `<div class="imp-res"><div class="imp-res-t">Wie ging die Runde aus? <small>optional, für den Verlauf</small></div>
-    <div class="imp-res-btns"><button onclick="impSaveResult('caught')">Imposter entlarvt</button><button onclick="impSaveResult('imposter')">Imposter hat gewonnen</button></div></div>`;
+    <div class="imp-res-btns"><button onclick="impCaught()">Imposter entlarvt</button><button onclick="impSaveResult('imposter')">Imposter hat gewonnen</button></div></div>`;
 }
-function impSaveResult(result){
+/* Entlarvter Imposter hat einen Rateversuch (Wort bzw. Ort) – erraten heißt: Imposter gewinnt */
+function impGuessDlg(mode, k){
+  return dlg({ title: 'Imposter entlarvt!', text: (k > 1 ? 'Die Imposter haben' : 'Der Imposter hat') + ' jetzt einen Versuch, ' + (mode === 'scenario' ? 'den Ort' : 'das Wort') + ' zu erraten.',
+    buttons: [{ label: 'Nicht erraten', value: 'caught', style: 'primary' }, { label: 'Erraten – Imposter gewinnt', value: 'guessed' }, { label: 'Abbrechen', value: null, cancel: true }] });
+}
+async function impCaught(){
+  const v = await impGuessDlg(imp.mode, 1); if(!v) return;
+  impSaveResult(v === 'guessed' ? 'imposter' : 'caught', v === 'guessed');
+}
+/* Text für den Ausgang einer Imposter-Partie (Verlauf, Mitteilung) */
+function impOutcome(m){
+  m = m || {};
+  const many = String(m.imposter || '').includes(' & ');
+  if(m.result === 'imposter' && +m.guessed) return 'Entlarvt, aber ' + (m.mode === 'scenario' ? 'Ort' : 'Wort') + ' erraten';
+  return m.result === 'imposter' ? (many ? 'Imposter haben gewonnen' : 'Imposter hat gewonnen') : 'Imposter entlarvt';
+}
+function impSaveResult(result, guessed){
   const ii = imp.roles.indexOf('imposter');
   const impName = imp.players[ii];
   const ps = imp.players.map((n, i) => {
@@ -3830,13 +4368,13 @@ function impSaveResult(result){
     return o;
   }).sort((a, b) => a.place - b.place);
   const cat = imp.mode === 'word' ? impCatByKey(imp.category) : null;
-  const note = imp.mode === 'scenario' ? `Imposter: ${impName} · Szenario: ${imp.scenario}` : `Imposter: ${impName} · Wort: ${imp.word}${cat ? ' (' + cat.name + ')' : ''}`;
+  const note = (imp.mode === 'scenario' ? `Imposter: ${impName} · Szenario: ${imp.scenario}` : `Imposter: ${impName} · Wort: ${imp.word}${cat ? ' (' + cat.name + ')' : ''}`) + (guessed ? ' · ' + (imp.mode === 'scenario' ? 'Ort' : 'Wort') + ' erraten' : '');
   const winner = result === 'imposter' ? impName : ps.filter(p => p.place === 1).map(p => p.name).join(' & ');
   const g = recordGame('imposter', ps, { startedAt: imp.startedAt, winner, note,
-    meta: { result, imposter: impName, mode: imp.mode, word: imp.mode === 'word' ? imp.word : '', category: cat ? cat.name : '', scenario: imp.mode === 'scenario' ? imp.scenario : '' } });
+    meta: { result, imposter: impName, mode: imp.mode, word: imp.mode === 'word' ? imp.word : '', category: cat ? cat.name : '', scenario: imp.mode === 'scenario' ? imp.scenario : '', guessed: guessed ? 1 : 0 } });
   imp.savedId = g.id;
   impRenderResult();
-  notify(result === 'imposter' ? '😈 ' + impName + ' hat gewonnen – gespeichert' : '🕵️ Imposter entlarvt – gespeichert');
+  notify(result === 'imposter' ? '😈 ' + impName + (guessed ? ' hat erraten und gewinnt' : ' hat gewonnen') + ' – gespeichert' : '🕵️ Imposter entlarvt – gespeichert');
 }
 function impUndoResult(){
   if(imp.savedId && G.games.some(g => g.id === imp.savedId)) removeItem('games', imp.savedId);
@@ -4092,7 +4630,7 @@ function renderSpiele(){
     </button>`;
   $id('games-list').innerHTML =
     card('openFlip7()', 'var(--yellow)', '7', 'Flip7', 'Punktezähler · Erster bei 200 gewinnt', r.flip7)
-    + card('openImposter()', 'var(--coral)', '🕵️', 'Imposter', 'Einer kennt das Wort nicht · Findet ihn!', '')
+    + card('openImposter()', 'var(--coral)', '🕵️', 'Imposter', 'Einer kennt das Wort nicht · Findet ihn!', IMPM.runLabel())
     + card('openTracker()', 'var(--blue)', '🎯', 'Punkte-Tracker', 'Für alle Brett- &amp; Kartenspiele', r.tracker)
     + card('openUno()', 'var(--coral)', '🎴', 'Uno-Punktetracker', 'Rundenweise zählen bis zum Ziel', r.uno)
     + card('openPoker()', 'var(--violet)', '🃏', 'Poker-Assistent', 'Gewinnwahrscheinlichkeit live berechnen', r.poker)
@@ -4131,7 +4669,7 @@ function dayLabel(iso){
 function histRow(g){
   const I = GAME_INFO[g.type];
   const sub = g.type === 'imposter'
-    ? (g.meta.result === 'imposter' ? 'Imposter hat gewonnen' : 'Imposter entlarvt') + ' · ' + g.players.length + ' Spieler'
+    ? impOutcome(g.meta) + ' · ' + g.players.length + ' Spieler'
     : g.players.map(p => p.name + (p.score != null ? ' ' + p.score : '')).join(' · ');
   return `<button class="hist-row" onclick="openGame('${g.id}')">
     <span class="hi" style="background:${I.color}">${I.icon}</span>
@@ -4178,7 +4716,7 @@ function openGame(id){
   const extra = g.type === 'uno' ? `Ziel ${g.meta.goal || '?'} · ${g.meta.mode === 'own' ? 'Jeder eigene Karten' : 'Sieger sammelt'} · ${g.meta.rounds || 0} Runden`
     : g.type === 'flip7' ? `${g.meta.rounds || 0} Runden · Ziel ${g.meta.goal || 200}`
     : g.type === 'tracker' ? (g.meta.mode === 'leben' ? 'Leben' : 'Punkte') + ` · Start ${g.meta.start ?? 0}`
-    : (g.meta.result === 'imposter' ? '😈 Imposter hat gewonnen' : '🕵️ Imposter entlarvt');
+    : (g.meta.result === 'imposter' ? '😈 ' : '🕵️ ') + impOutcome(g.meta);
   const rows = g.players.map(p => `<div class="gd-row"><span class="rank-badge ${p.place === 1 ? 'r1' : p.place === 2 ? 'r2' : p.place === 3 ? 'r3' : ''}">${p.place || '–'}.</span>
     <span class="n">${e2(p.name)}${p.role === 'imposter' ? '<span class="gd-role">IMPOSTER</span>' : ''}</span>${p.score != null ? `<span class="s">${p.score}</span>` : ''}</div>`).join('');
   const body = `<div class="gd-meta">${d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}, ${fmtTime(g.finishedAt)} Uhr${dur}<br>${e2(extra)}</div>
@@ -4709,6 +5247,7 @@ Promise.all([loadState(), trLoad(), unoLoad(), pkLoad()]).then(() => {
   if(J){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} joinGroup(J.id, J.secret); }
   else syncAll();
   kontoStart();
+  IMPM.boot();
 });
 
 </script>
