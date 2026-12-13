@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Zeitgolf">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F8FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1626" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="manifest" href="zeitgolf.webmanifest">
+<title>Zeitgolf</title>
+<style>
+:root{
+  --bg:#F6F8FB; --card:#FFFFFF; --line:#D6DDE8; --text:#172033; --muted:#586477;
+  --acc:#A3285A; --acc-soft:#F8E3EC; --on-acc:#FFFFFF;
+  --ok:#2C7A3F; --ok-soft:#DDEFE1;
+  --warn:#B93A22; --warn-soft:#F8E7E3;
+  --field:#F0F4F9; --shadow:0 1px 0 rgba(23,32,51,.06);
+  --head:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0E1626; --card:#162136; --line:#2B3A57; --text:#EDF1F8; --muted:#A7B3C6;
+    --acc:#F58DB5; --acc-soft:#3A1D2D; --on-acc:#0E1626;
+    --ok:#7FD99A; --ok-soft:#17362A;
+    --warn:#FF8C74; --warn-soft:#3A2329;
+    --field:#1B2740; --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 var(--body);-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{padding-top:env(safe-area-inset-top,0px)}
+body.lock{overflow:hidden}
+button,a,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;font-family:var(--body)}
+.wrap{max-width:560px;margin:0 auto;padding:4px 16px calc(40px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;gap:4px;min-height:56px;margin:0 -8px 4px}
+.top .ttl{flex:1;min-width:0}
+.top h1{margin:0;font:700 20px/1.15 var(--head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .sub{display:block;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iconbtn{min-width:44px;height:44px;border:0;background:transparent;color:var(--acc);font:600 22px var(--body);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;text-decoration:none}
+.iconbtn:active{background:var(--line)}
+.iconbtn.back{font-size:36px;font-weight:400;line-height:1;padding:0 0 5px}
+.syncpill{font-size:12px;color:var(--muted);white-space:nowrap}
+.syncpill.err{color:var(--warn)}
+h1.title{font:800 34px/1.05 var(--head);letter-spacing:-.02em;margin:6px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 12px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px;font:700 17px/1.2 var(--head)}
+.btn{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 16px var(--body);padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn.danger{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.btn.block{display:flex;width:100%}
+.btn.block+.btn.block{margin-top:8px}
+.btn.big{min-height:60px;font-size:19px;border-radius:18px}
+.btn:disabled{opacity:.4}
+label.fl{display:block;font:600 13px var(--body);color:var(--muted);margin:10px 0 6px}
+label.fl:first-child{margin-top:0}
+.in{width:100%;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--text);font:16px var(--body);padding:0 12px;-webkit-appearance:none;appearance:none}
+.in:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.in.code{font:700 26px var(--head);letter-spacing:.22em;text-align:center;text-transform:uppercase}
+.or{text-align:center;color:var(--muted);font-size:14px;margin:14px 0}
+.muted{color:var(--muted)} .small{font-size:13px} .center{text-align:center}
+.codebig{font:800 40px/1 var(--head);letter-spacing:.16em;text-align:center;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:10px;min-height:52px;border:0;padding:6px 0;width:100%;background:none;color:inherit;font:inherit;text-align:left}
+.row+.row{border-top:1px solid var(--line)}
+.row .mid{flex:1;min-width:0}
+.row .mid b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .mid small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.dot{width:34px;height:34px;border-radius:50%;background:var(--c,#888);color:#fff;font:700 15px var(--body);display:flex;align-items:center;justify-content:center;flex:none}
+.ok{color:var(--ok);font-weight:800;font-size:20px;flex:none;width:36px;text-align:center}
+.wait{color:var(--muted);font-weight:800;font-size:20px;flex:none;width:36px;text-align:center}
+.chev{color:var(--muted);font-size:22px;flex:none}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field);flex:none}
+.stepper button{width:48px;height:44px;border:0;background:transparent;color:var(--acc);font:700 22px var(--body);line-height:1}
+.stepper button:active{background:var(--line)}
+.stepper .v{min-width:44px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.lbl2{font:600 13px var(--body);color:var(--muted);margin:12px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:1 1 0;min-width:0;min-height:44px;padding:0 6px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--text);font:600 14px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips.three .chip{flex:1 1 calc(33.3% - 8px);padding:0 3px;font-size:13px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.hero{text-align:center;padding:20px 14px}
+.hero .lbl{color:var(--muted);font-size:14px;font-weight:600}
+.hero .cd{font:800 52px/1.05 var(--head);font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin:4px 0}
+.hero.pre{padding:44px 14px}
+.hero.pre .cd{font-size:88px;color:var(--acc)}
+.note{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-weight:600;font-size:14px}
+/* Frage */
+.qcard{padding:16px}
+.qcat{font:700 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.qt{font:700 23px/1.22 var(--head);letter-spacing:-.01em;overflow-wrap:anywhere}
+.qt.sm{font-size:18px}
+.tmr{display:flex;align-items:center;gap:10px;margin-top:12px}
+.tmr .bar{flex:1;height:6px;border-radius:3px;background:var(--field);overflow:hidden}
+.tmr .bar i{display:block;height:100%;width:100%;background:var(--acc);border-radius:3px;transition:width .25s linear}
+.tmr span{font:700 15px var(--body);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+.tmr.low .bar i{background:var(--warn)}
+.tmr.low span{color:var(--warn)}
+.disp{display:flex;align-items:baseline;justify-content:center;gap:8px;min-height:70px;margin:2px 0 8px;font:800 54px/1.2 var(--head);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.disp .ph{color:var(--line);letter-spacing:0}
+.disp .era{font:700 18px var(--body);color:var(--acc);letter-spacing:0}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.k{min-height:56px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font:600 26px var(--body);font-variant-numeric:tabular-nums;padding:0}
+.k:active{background:var(--field)}
+.k.fn{font-size:16px;font-weight:700;color:var(--acc)}
+.k.fn.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+/* Auflösung */
+.ans{font:800 60px/1 var(--head);color:var(--acc);font-variant-numeric:tabular-nums;margin:12px 0 2px}
+.nl{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.nl-line{stroke:var(--line);stroke-width:3;stroke-linecap:round}
+.nl-pole{stroke:var(--acc);stroke-width:3;stroke-linecap:round}
+.nl-flag{fill:var(--acc)}
+.nl-t{fill:var(--muted);font:600 12px var(--body)}
+.nl-d{stroke:var(--card);stroke-width:2}
+.nl-i{fill:#fff;font:700 12px var(--body)}
+.sc{flex:none;display:flex;flex-direction:column;align-items:flex-end;min-width:64px;font-variant-numeric:tabular-nums}
+.sc b{font:800 18px var(--body)}
+.sc small{font-size:12px;color:var(--muted);white-space:nowrap}
+.sc.hio b{color:var(--ok)}
+.place{flex:none;width:26px;font:800 18px var(--head);color:var(--muted);text-align:center}
+.trophy{font-size:44px;line-height:1}
+.win .cd{font-size:34px;overflow-wrap:anywhere}
+.qrow{border-top:1px solid var(--line);padding:9px 0}
+.qrow:first-of-type{border-top:0}
+.qrow .qrt{font-size:15px}
+.qrow .qrt b{color:var(--acc);font-variant-numeric:tabular-nums;margin-right:4px}
+.qrow .qrs{font-size:13px;color:var(--muted);margin-top:2px}
+/* Blatt */
+.sheetwrap{position:fixed;inset:0;z-index:3000;display:flex;align-items:flex-end;justify-content:center}
+.sheetbg{position:absolute;inset:0;background:rgba(8,14,26,.5)}
+.sheetbox{position:relative;width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.sheetbox h2{margin:0 0 6px;font:700 20px/1.2 var(--head)}
+.sheetbox p{margin:0 0 12px;color:var(--muted)}
+#shBtns{margin-top:12px}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--acc);margin:14px auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:4000;display:flex;justify-content:center;pointer-events:none}
+#toast span{background:var(--text);color:var(--bg);font-weight:600;font-size:14px;padding:10px 16px;border-radius:14px;max-width:100%;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.grip{display:none}
+
+/* ---------- Android: Material-Optik ---------- */
+html.android{--head:Roboto,"Google Sans",system-ui,sans-serif;--body:Roboto,"Google Sans",system-ui,sans-serif;
+  --bg:#FFF8F9;--surf:#F6EAEE;--field:#EDDDE3;--outline:#D6C1C8;--line:#D6C1C8}
+@media (prefers-color-scheme: dark){html.android{--bg:#191113;--surf:#261C1F;--field:#33272B;--outline:#524347;--line:#524347;--card:#261C1F}}
+html.android body{font-family:var(--body)}
+html.android .top{min-height:64px;gap:8px}
+html.android .top h1{font:500 22px/1.2 var(--head)}
+html.android h1.title{font:400 36px/1.15 var(--head);letter-spacing:0}
+html.android .card{border:0;border-radius:16px;background:var(--surf);box-shadow:none}
+html.android .card h2{font:500 18px/1.3 var(--head)}
+html.android .sheetbox h2{font:400 24px/1.3 var(--head)}
+html.android .btn{border-radius:999px;border:0;background:var(--acc-soft);color:var(--acc);font-weight:500;letter-spacing:.01em}
+html.android .btn.primary{background:var(--acc);color:var(--on-acc);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+html.android .btn.danger{background:var(--warn-soft);color:var(--warn)}
+html.android .btn:active,html.android .chip:active,html.android .row:active,html.android .k:active{filter:brightness(.92)}
+html.android .in{border-radius:4px 4px 0 0;border:0;border-bottom:2px solid var(--outline);background:var(--field)}
+html.android .in:focus{outline:0;border-bottom-color:var(--acc)}
+html.android .chip{border-radius:8px;border:1px solid var(--outline);background:transparent;font-weight:500}
+html.android .chip.on{background:var(--acc-soft);color:var(--acc);border-color:transparent}
+html.android .k{border:0;border-radius:16px;background:var(--surf);font-weight:400}
+html.android .k.fn.on{background:var(--acc-soft);color:var(--acc)}
+html.android .qt,html.android .disp,html.android .ans,html.android .codebig,html.android .hero .cd{font-family:var(--head);font-weight:500}
+html.android .stepper{border-radius:999px;border-color:var(--outline);background:transparent}
+html.android .sheetbg{background:rgba(0,0,0,.32)}
+html.android .sheetbox{border-radius:28px 28px 0 0;background:var(--surf);padding-top:8px}
+html.android .grip{display:block;width:32px;height:4px;border-radius:2px;background:var(--outline);margin:6px auto 18px}
+html.android #toast{justify-content:flex-start;left:12px;right:12px}
+html.android #toast span{border-radius:4px;font-weight:400;padding:14px 16px;width:100%;background:#313033;color:#F4EFF4}
+@media (prefers-color-scheme: dark){html.android #toast span{background:#E6E1E5;color:#313033}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="iconbtn back" href="spiele.html" aria-label="Zurück zu Spiele">‹</a>
+    <div class="ttl"><h1 id="ttl"></h1><span class="sub" id="sub"></span></div>
+    <span class="syncpill" id="sync"></span>
+    <button class="iconbtn" id="menuBtn" data-act="menu" aria-label="Menü" hidden>•••</button>
+  </div>
+
+  <section id="v-start">
+    <h1 class="title">Zeitgolf</h1>
+    <div class="card">
+      <label class="fl" for="nameIn">Dein Name</label>
+      <input class="in" id="nameIn" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="z. B. Tim">
+    </div>
+    <div class="card">
+      <h2>Mitspielen</h2>
+      <label class="fl" for="codeIn">Spielcode</label>
+      <input class="in code" id="codeIn" maxlength="7" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABC234">
+      <button class="btn primary block" data-act="join" style="margin-top:10px">Beitreten</button>
+    </div>
+    <div class="or">oder</div>
+    <button class="btn block" data-act="create">Neues Spiel erstellen</button>
+    <div class="note" id="startMsg" style="margin-top:14px" hidden></div>
+  </section>
+
+  <section id="v-lobby" hidden></section>
+  <section id="v-pre" hidden></section>
+  <section id="v-ask" hidden></section>
+  <section id="v-reveal" hidden></section>
+  <section id="v-end" hidden></section>
+</div>
+
+<div id="sheet" class="sheetwrap" hidden>
+  <div class="sheetbg" data-act="sheetBg"></div>
+  <div class="sheetbox" role="dialog" aria-modal="true"><div class="grip"></div><h2 id="shT"></h2><div id="shB"></div><div id="shBtns"></div></div>
+</div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ==== Zeitgolf – Jahreszahlen raten mit mehreren Handys ====
+   Jede Frage ist ein Ereignis, alle tippen das Jahr. Punkte = Abstand in Jahren (wie beim Golf: wenig ist gut).
+   Ohne Tipp gibt es den schlechtesten Tipp der Runde + 10. Wer am Ende die wenigsten Punkte hat, gewinnt.
+   Ein Spiel ist ein Datensatz in „trips“ auf dem Pi (verschlüsselt, wie Verstecken). Der Spielcode ist das Geheimnis:
+   PBKDF2 (200.000 Runden, Salt „zeitgolf-v1“) → HKDF → Datensatz-ID, Zugangsnachweis (X-Trip-Auth), AES-GCM-Schlüssel.
+   Jedes Gerät führt seinen Stand mit dem Server zusammen: „meta“ schreibt nur die Spielleitung (neuester gewinnt),
+   Tipps werden je Spieler vereinigt. Auflösen ist abgeleitet: alle haben getippt, die Zeit ist um oder die Spielleitung
+   löst auf. Zeiten laufen über die Serveruhr (Abweichung aus den Antworten von PocketBase), damit alle gleich ticken. */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const te = t => new TextEncoder().encode(t);
+const b64e = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const b64d = str => { str = String(str).replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; const b = atob(str), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+const LS = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+};
+const ANDROID = /Android/i.test(navigator.userAgent);
+if (ANDROID) {
+  document.documentElement.classList.add('android');
+  document.getElementById('menuBtn').textContent = '⋮';
+  document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = /dark/.test(m.media) ? '#191113' : '#FFF8F9'; });
+}
+const rnd = n => b64e(crypto.getRandomValues(new Uint8Array(n)));
+const DEFAULT_SERVER = 'https://kostenpi.tail281e3e.ts.net';
+const server = () => LS.raw('zeitgolf-server') || DEFAULT_SERVER;
+const MAX_AGE = 24 * 3600e3, GRACE = 2000, PRE = 3000, LIMS = [0, 15, 30, 60];
+
+/* ---------- Fragen: Thema|Jahr|Ereignis (Jahre vor Christus negativ) ---------- */
+const FRAGEN = `
+ge|-753|Gründung Roms (der Sage nach)
+ge|-44|Ermordung von Julius Caesar
+ge|79|Vesuvausbruch – Untergang von Pompeji
+ge|476|Ende des Weströmischen Reiches
+ge|800|Kaiserkrönung Karls des Großen
+ge|1066|Schlacht bei Hastings
+ge|1095|Papst Urban II. ruft zum Ersten Kreuzzug auf
+ge|1215|Magna Carta
+ge|1347|Die Pest erreicht Europa
+ge|1453|Eroberung Konstantinopels durch die Osmanen
+ge|1492|Kolumbus erreicht Amerika
+ge|1498|Vasco da Gama erreicht Indien auf dem Seeweg
+ge|1519|Magellan bricht zur ersten Weltumsegelung auf
+ge|1588|Untergang der spanischen Armada
+ge|1666|Großer Brand von London
+ge|1776|Unabhängigkeitserklärung der USA
+ge|1789|Sturm auf die Bastille
+ge|1793|Hinrichtung von König Ludwig XVI.
+ge|1804|Napoleon krönt sich zum Kaiser
+ge|1814|Beginn des Wiener Kongresses
+ge|1815|Schlacht bei Waterloo
+ge|1861|Beginn des Amerikanischen Bürgerkriegs
+ge|1865|Abschaffung der Sklaverei in den USA
+ge|1869|Eröffnung des Suezkanals
+ge|1911|Amundsen erreicht als Erster den Südpol
+ge|1912|Untergang der Titanic
+ge|1914|Attentat von Sarajevo
+ge|1917|Oktoberrevolution in Russland
+ge|1918|Ende des Ersten Weltkriegs
+ge|1922|Entdeckung des Grabes von Tutanchamun
+ge|1929|Börsencrash an der Wall Street
+ge|1939|Beginn des Zweiten Weltkriegs
+ge|1941|Angriff auf Pearl Harbor
+ge|1944|D-Day – Landung der Alliierten in der Normandie
+ge|1945|Atombombe auf Hiroshima
+ge|1947|Unabhängigkeit Indiens
+ge|1948|Gründung des Staates Israel
+ge|1949|Gründung der NATO
+ge|1953|Erstbesteigung des Mount Everest
+ge|1957|Römische Verträge – Gründung der EWG
+ge|1962|Kubakrise
+ge|1963|Ermordung von John F. Kennedy
+ge|1966|Beginn der Kulturrevolution in China
+ge|1968|Niederschlagung des Prager Frühlings
+ge|1974|Rücktritt von US-Präsident Nixon (Watergate)
+ge|1975|Fall von Saigon – Ende des Vietnamkriegs
+ge|1979|Margaret Thatcher wird Premierministerin
+ge|1986|Reaktorkatastrophe von Tschernobyl
+ge|1990|Nelson Mandela wird aus der Haft entlassen
+ge|1991|Auflösung der Sowjetunion
+ge|1994|Nelson Mandela wird Präsident Südafrikas
+ge|2001|Anschläge vom 11. September
+ge|2009|Barack Obama wird US-Präsident
+ge|2011|Reaktorunfall von Fukushima
+ge|2016|Brexit-Referendum
+ge|2020|Die WHO erklärt Corona zur Pandemie
+ge|2022|Tod von Queen Elizabeth II.
+de|9|Varusschlacht im Teutoburger Wald
+de|962|Otto der Große wird zum Kaiser gekrönt
+de|1356|Goldene Bulle
+de|1517|Luthers Thesenanschlag in Wittenberg
+de|1525|Höhepunkt des Bauernkriegs
+de|1618|Prager Fenstersturz – Beginn des Dreißigjährigen Kriegs
+de|1648|Westfälischer Frieden
+de|1791|Fertigstellung des Brandenburger Tors
+de|1810|Erstes Oktoberfest
+de|1832|Hambacher Fest
+de|1834|Gründung des Deutschen Zollvereins
+de|1835|Erste deutsche Eisenbahn Nürnberg–Fürth
+de|1848|Nationalversammlung in der Frankfurter Paulskirche
+de|1862|Bismarck wird preußischer Ministerpräsident
+de|1869|Grundsteinlegung von Schloss Neuschwanstein
+de|1871|Gründung des Deutschen Kaiserreichs
+de|1880|Fertigstellung des Kölner Doms
+de|1890|Entlassung Bismarcks
+de|1918|Ausrufung der Republik in Berlin
+de|1919|Frauen dürfen in Deutschland erstmals wählen
+de|1923|Höhepunkt der Hyperinflation
+de|1932|Erste Autobahn Köln–Bonn eröffnet
+de|1933|Hitler wird Reichskanzler
+de|1938|Novemberpogrome
+de|1944|Stauffenberg-Attentat auf Hitler
+de|1945|Bedingungslose Kapitulation – Kriegsende in Europa
+de|1948|Währungsreform – Einführung der D-Mark
+de|1949|Inkrafttreten des Grundgesetzes
+de|1952|Erste Tagesschau
+de|1953|Volksaufstand in der DDR
+de|1955|Gründung der Bundeswehr
+de|1961|Bau der Berliner Mauer
+de|1962|Sturmflut in Hamburg
+de|1963|Kennedy: „Ich bin ein Berliner“
+de|1967|Start des Farbfernsehens in Deutschland
+de|1970|Kniefall von Willy Brandt in Warschau
+de|1972|Olympia-Attentat in München
+de|1977|Deutscher Herbst – Entführung von Hanns Martin Schleyer
+de|1980|Gründung der Partei Die Grünen
+de|1989|Fall der Berliner Mauer
+de|1990|Deutsche Wiedervereinigung
+de|1993|Einführung der fünfstelligen Postleitzahlen
+de|1999|Der Bundestag tagt erstmals im Reichstagsgebäude
+de|2002|Jahrhunderthochwasser an der Elbe
+de|2005|Angela Merkel wird Bundeskanzlerin
+de|2006|Eröffnung des Berliner Hauptbahnhofs
+de|2011|Aussetzung der Wehrpflicht
+de|2015|Einführung des gesetzlichen Mindestlohns
+de|2017|Eröffnung der Elbphilharmonie
+de|2020|Eröffnung des Flughafens BER
+de|2023|Die letzten deutschen Atomkraftwerke gehen vom Netz
+wt|1543|Kopernikus veröffentlicht das heliozentrische Weltbild
+wt|1687|Newtons „Principia“ erscheint
+wt|1769|James Watt erhält das Patent auf seine Dampfmaschine
+wt|1781|Entdeckung des Uranus
+wt|1796|Erste Pockenimpfung durch Edward Jenner
+wt|1825|Erste öffentliche Eisenbahn Stockton–Darlington
+wt|1844|Erstes Ferntelegramm von Samuel Morse
+wt|1846|Entdeckung des Neptun
+wt|1859|Darwins „Über die Entstehung der Arten“
+wt|1867|Alfred Nobel erhält das Patent auf Dynamit
+wt|1869|Mendelejew stellt das Periodensystem vor
+wt|1876|Bell meldet das Telefon zum Patent an
+wt|1879|Edison stellt seine Glühlampe vor
+wt|1886|Carl Benz meldet sein Automobil zum Patent an
+wt|1889|Eröffnung des Eiffelturms
+wt|1895|Röntgen entdeckt die Röntgenstrahlen
+wt|1900|Erster Flug eines Zeppelins
+wt|1903|Erster Motorflug der Brüder Wright
+wt|1905|Einsteins spezielle Relativitätstheorie
+wt|1914|Eröffnung des Panamakanals
+wt|1922|Erstmals Insulin bei einem Menschen eingesetzt
+wt|1928|Fleming entdeckt das Penicillin
+wt|1937|Absturz der „Hindenburg“ in Lakehurst
+wt|1938|Otto Hahn entdeckt die Kernspaltung
+wt|1941|Konrad Zuse stellt den Computer Z3 vor
+wt|1947|Erfindung des Transistors
+wt|1953|Watson und Crick: die DNA-Doppelhelix
+wt|1957|Sputnik – erster Satellit im All
+wt|1958|Gründung der NASA
+wt|1960|Erster funktionierender Laser
+wt|1961|Juri Gagarin – erster Mensch im All
+wt|1963|Walentina Tereschkowa – erste Frau im All
+wt|1967|Erste Herztransplantation
+wt|1969|Erste Mondlandung
+wt|1971|Erste E-Mail wird verschickt
+wt|1976|Die Concorde nimmt den Linienflug auf
+wt|1978|Geburt des ersten „Retortenbabys“
+wt|1986|Explosion der Raumfähre Challenger
+wt|1990|Start des Weltraumteleskops Hubble
+wt|1993|Das CERN gibt das World Wide Web für alle frei
+wt|1994|Eröffnung des Eurotunnels
+wt|1996|Geburt des Klonschafs Dolly
+wt|1998|Erstes Modul der Internationalen Raumstation im All
+wt|2001|Erster Weltraumtourist
+wt|2003|Letzter Flug der Concorde
+wt|2006|Pluto verliert den Planetenstatus
+wt|2012|Nachweis des Higgs-Teilchens
+wt|2014|Landung der Sonde Philae auf einem Kometen
+wt|2016|Eröffnung des Gotthard-Basistunnels
+wt|2019|Erstes Foto eines Schwarzen Lochs
+ku|1512|Michelangelo vollendet die Decke der Sixtinischen Kapelle
+ku|1605|Erster Teil von „Don Quijote“ erscheint
+ku|1616|Tod von William Shakespeare
+ku|1756|Geburt von Wolfgang Amadeus Mozart
+ku|1774|Goethes „Die Leiden des jungen Werthers“ erscheint
+ku|1782|Uraufführung von Schillers „Die Räuber“
+ku|1793|Der Louvre wird als Museum eröffnet
+ku|1808|Goethes „Faust I“ erscheint
+ku|1812|Erste Ausgabe der Grimmschen Märchen
+ku|1824|Uraufführung von Beethovens 9. Sinfonie
+ku|1876|Erste Bayreuther Festspiele
+ku|1880|Erster Duden erscheint
+ku|1882|Gründung der Berliner Philharmoniker
+ku|1886|Einweihung der Freiheitsstatue
+ku|1890|Tod von Vincent van Gogh
+ku|1927|„Der Jazzsänger“ – erster abendfüllender Tonfilm
+ku|1928|Erster Micky-Maus-Film „Steamboat Willie“
+ku|1929|Erste Oscar-Verleihung
+ku|1937|Picasso malt „Guernica“
+ku|1943|„Der kleine Prinz“ erscheint
+ku|1947|Das Tagebuch der Anne Frank erscheint
+ku|1951|Erste Berlinale
+ku|1955|Erste documenta in Kassel
+ku|1962|Erster James-Bond-Film im Kino
+ku|1969|Woodstock-Festival
+ku|1970|Trennung der Beatles
+ku|1971|Erste „Sendung mit der Maus“
+ku|1972|„Der Pate“ kommt ins Kino
+ku|1973|Eröffnung des Opernhauses in Sydney
+ku|1974|ABBA gewinnt den Eurovision Song Contest
+ku|1975|Queen veröffentlicht „Bohemian Rhapsody“
+ku|1977|Erster „Star Wars“-Film im Kino
+ku|1980|John Lennon wird erschossen
+ku|1981|Erste Sendung „Wetten, dass..?“
+ku|1982|Nicole gewinnt den ESC mit „Ein bisschen Frieden“
+ku|1985|Live-Aid-Konzerte in London und Philadelphia
+ku|1989|Die Simpsons starten als eigene Serie
+ku|1991|Tod von Freddie Mercury
+ku|1994|Tod von Kurt Cobain
+ku|1995|„Toy Story“ – erster komplett computeranimierter Kinofilm
+ku|1997|Der erste Harry-Potter-Band erscheint
+ku|2001|„Der Herr der Ringe: Die Gefährten“ im Kino
+ku|2009|Tod von Michael Jackson
+ku|2010|Lena gewinnt den ESC mit „Satellite“
+ku|2011|Erste Folge „Game of Thrones“
+ku|2016|Bob Dylan erhält den Literaturnobelpreis
+sp|1865|Erstbesteigung des Matterhorns
+sp|1877|Erstes Wimbledon-Turnier
+sp|1896|Erste Olympische Spiele der Neuzeit in Athen
+sp|1900|Gründung des FC Bayern München
+sp|1903|Erste Tour de France
+sp|1904|Gründung der FIFA
+sp|1909|Gründung von Borussia Dortmund
+sp|1924|Erste Olympische Winterspiele in Chamonix
+sp|1930|Erste Fußball-Weltmeisterschaft in Uruguay
+sp|1936|Olympische Spiele in Berlin
+sp|1950|Erste Formel-1-Weltmeisterschaft
+sp|1954|Das Wunder von Bern – Deutschland erstmals Weltmeister
+sp|1960|Erste Paralympics in Rom
+sp|1963|Erste Bundesliga-Saison
+sp|1967|Erster Super Bowl
+sp|1968|Bob Beamon springt 8,90 m weit
+sp|1972|Olympische Spiele in München
+sp|1974|Deutschland wird im eigenen Land Weltmeister
+sp|1978|Messner besteigt den Everest ohne Sauerstoff
+sp|1980|Deutschland wird in Italien Europameister
+sp|1985|Boris Becker gewinnt mit 17 Wimbledon
+sp|1986|Maradonas „Hand Gottes“
+sp|1988|Steffi Graf gewinnt den Golden Slam
+sp|1990|Deutschland wird in Italien Weltmeister
+sp|1994|Michael Schumachers erster WM-Titel
+sp|1996|Golden Goal von Bierhoff – Deutschland Europameister
+sp|1997|Jan Ullrich gewinnt die Tour de France
+sp|2003|Deutsche Fußballerinnen werden erstmals Weltmeister
+sp|2006|Sommermärchen – Fußball-WM in Deutschland
+sp|2008|Michael Phelps gewinnt achtmal Gold in Peking
+sp|2009|Usain Bolt läuft 100 m in 9,58 s
+sp|2010|Sebastian Vettels erster WM-Titel
+sp|2011|Dirk Nowitzki wird NBA-Meister
+sp|2013|FC Bayern gewinnt erstmals das Triple
+sp|2014|Deutschland wird in Brasilien Weltmeister
+sp|2019|Kipchoge läuft den Marathon unter zwei Stunden
+al|1873|Levi Strauss lässt die Jeans patentieren
+al|1886|Erfindung von Coca-Cola
+al|1889|Gründung von Nintendo
+al|1920|Gründung von Haribo
+al|1935|Monopoly kommt auf den Markt
+al|1943|Gründung von IKEA
+al|1949|Gründung von Adidas
+al|1956|Erste Ausgabe der „Bravo“
+al|1958|Patent auf den Lego-Stein
+al|1959|Die erste Barbie kommt auf den Markt
+al|1963|Vorstellung des Porsche 911
+al|1964|Nutella kommt auf den Markt
+al|1971|Erster McDonald’s in Deutschland
+al|1972|Gründung von SAP
+al|1973|Erstes Telefonat mit einem Handy
+al|1974|Der erste VW Golf
+al|1975|Gründung von Microsoft
+al|1976|Gründung von Apple
+al|1977|Erste Hörspielkassette „Benjamin Blümchen“
+al|1979|Der erste Sony Walkman
+al|1982|Die Audio-CD kommt auf den Markt
+al|1984|Tetris wird erfunden
+al|1985|„Super Mario Bros.“ erscheint
+al|1989|Der Game Boy erscheint
+al|1992|Die erste SMS wird verschickt
+al|1994|Die erste PlayStation erscheint in Japan
+al|1995|Windows 95 erscheint
+al|1996|Das Tamagotchi kommt auf den Markt
+al|1997|Gründung von Netflix
+al|1998|Gründung von Google
+al|2000|Das Nokia 3310 erscheint
+al|2001|Wikipedia geht online
+al|2002|Einführung des Euro-Bargelds
+al|2003|Der letzte VW Käfer läuft vom Band
+al|2004|Gründung von Facebook
+al|2005|YouTube geht online
+al|2006|Der erste Tweet wird verschickt
+al|2007|Apple stellt das erste iPhone vor
+al|2008|Spotify startet
+al|2009|Der erste Bitcoin-Block wird erzeugt
+al|2010|Instagram startet
+al|2011|Minecraft erscheint
+al|2017|Fortnite Battle Royale erscheint
+al|2022|ChatGPT wird veröffentlicht
+sp|1954|Roger Bannister läuft die Meile unter vier Minuten
+sp|1955|Erste Saison des Europapokals der Landesmeister
+sp|1966|Wembley-Tor im WM-Finale England gegen Deutschland
+sp|1970|„Jahrhundertspiel“ Italien gegen Deutschland 4:3
+sp|1974|„Rumble in the Jungle“: Ali gegen Foreman
+sp|1976|Nadia Comăneci turnt die erste 10,0
+sp|1992|Das „Dream Team“ der USA bei Olympia in Barcelona
+sp|1995|Bosman-Urteil
+sp|1998|Frankreich wird erstmals Fußball-Weltmeister
+sp|2000|Olympische Spiele in Sydney
+sp|2001|FC Bayern gewinnt die Champions League gegen Valencia
+sp|2004|Griechenland wird Europameister
+sp|2016|Leicester City wird englischer Meister
+sp|2018|Deutschland scheidet bei der WM in der Vorrunde aus
+sp|2021|Olympische Sommerspiele in Tokio ohne Zuschauer
+sp|2024|Fußball-EM in Deutschland
+`;
+const CATS = [['ge', 'Welt', 'Weltgeschichte'], ['de', 'Deutschland', 'Deutschland'], ['wt', 'Wissenschaft', 'Wissenschaft & Technik'], ['ku', 'Kultur', 'Kultur'], ['sp', 'Sport', 'Sport'], ['al', 'Alltag', 'Alltag & Marken']];
+const CAT_NAME = Object.fromEntries(CATS.map(c => [c[0], c[2]]));
+const QS = FRAGEN.trim().split('\n').map(l => { const p = l.split('|'); return { c: p[0].trim(), y: +p[1], t: p.slice(2).join('|').trim() }; }).filter(q => CAT_NAME[q.c] && q.t && Number.isInteger(q.y));
+const qKey = q => q.c + q.y + ':' + q.t.slice(0, 40);
+const yearText = y => y < 0 ? (-y) + ' v. Chr.' : String(y);
+
+let S = LS.get('zeitgolf-state') || {};
+if (!S.me || !S.me.id) S.me = { id: rnd(9), name: '' };
+if (!S.prefs) S.prefs = { n: 10, lim: 30, cats: CATS.map(c => c[0]) };
+if (!Array.isArray(S.used)) S.used = [];
+const persist = () => LS.set('zeitgolf-state', S);
+
+/* Serveruhr: Abweichung aus dem Zeitstempel „updated“ beim Schreiben */
+const now = () => Date.now() + (+S.off || 0);
+function clockSample(t0, t1, updated) {
+  const srv = Date.parse(String(updated || '').replace(' ', 'T')); if (!Number.isFinite(srv) || t1 - t0 > 2500) return;
+  const off = srv - (t0 + t1) / 2;
+  S.off = S.offN ? Math.round((S.off * 2 + off) / 3) : Math.round(off); S.offN = (S.offN || 0) + 1;
+}
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* bevorzugt Fragen, die auf diesem Gerät noch nicht vorkamen, und keine zwei mit demselben Jahr */
+function pickQuestions(n, cats) {
+  const pool = QS.filter(q => cats.includes(q.c)), used = new Set(S.used);
+  let order = shuffle(pool.filter(q => !used.has(qKey(q))));
+  if (order.length < n) {
+    const keys = new Set(pool.map(qKey));
+    S.used = S.used.filter(k => !keys.has(k)); persist();
+    order = order.concat(shuffle(pool.filter(q => used.has(qKey(q)))));
+  }
+  const out = [], years = new Set();
+  for (const q of order) { if (out.length >= n) break; if (!years.has(q.y)) { out.push(q); years.add(q.y); } }
+  for (const q of order) { if (out.length >= n) break; if (!out.includes(q)) out.push(q); }
+  return out.map(q => ({ c: q.c, y: q.y, t: q.t }));
+}
+function markUsed(q) { const k = qKey(q); if (!S.used.includes(k)) { S.used.push(k); if (S.used.length > 2000) S.used = S.used.slice(-2000); persist(); } }
+
+/* ---------- Schlüssel ---------- */
+const CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const normCode = s => String(s || '').toUpperCase().split('').filter(c => CODE_ABC.includes(c)).join('').slice(0, 6);
+const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => CODE_ABC[b % 32]).join('');
+const ID_ABC = 'abcdefghijklmnopqrstuvwxyz0123456789';
+const keyCache = new Map();
+function keysFor(code) {
+  if (!keyCache.has(code)) keyCache.set(code, (async () => {
+    const salt = te('zeitgolf-v1');
+    const pw = await crypto.subtle.importKey('raw', te(code), 'PBKDF2', false, ['deriveBits']);
+    const master = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 200000 }, pw, 256);
+    const base = await crypto.subtle.importKey('raw', master, 'HKDF', false, ['deriveKey', 'deriveBits']);
+    const bits = async info => new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info: te(info) }, base, 256));
+    const toId = u => { let s = ''; for (let i = 0; i < 15; i++) s += ID_ABC[u[i] % 36]; return s; };
+    const enc = await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt, info: te('enc') }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    return { enc, auth: b64e(await bits('auth')), id: toId(await bits('id')) };
+  })().catch(e => { keyCache.delete(code); throw e; }));
+  return keyCache.get(code);
+}
+async function encrypt(key, obj) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  return 'v1.' + b64e(iv) + '.' + b64e(new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, te(JSON.stringify(obj)))));
+}
+async function decrypt(key, str) {
+  const p = String(str || '').split('.'); if (p.length !== 3 || p[0] !== 'v1') throw new Error('Unbekanntes Datenformat');
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(p[1]) }, key, b64d(p[2]))));
+}
+async function api(method, path, auth, body) {
+  const h = {}; if (auth) h['X-Trip-Auth'] = auth; if (body) h['Content-Type'] = 'application/json';
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000), t0 = Date.now();
+  try {
+    const r = await fetch(server() + '/api/collections/trips/records' + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', signal: ctl.signal });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (r.ok && j && j.updated && (method === 'POST' || method === 'PATCH')) clockSample(t0, Date.now(), j.updated);
+    return { status: r.status, json: j };
+  } finally { clearTimeout(to); }
+}
+const errText = e => e && e.name === 'AbortError' ? 'Zeitüberschreitung' : (e && e.message && !/fetch|network|load failed/i.test(e.message) ? e.message : 'keine Verbindung');
+
+/* ---------- Spieldaten ---------- */
+const G = () => S.game;
+const meP = () => G() && G().data.players[S.me.id];
+const isHost = () => G() && G().data.meta.host === S.me.id;
+const clone = o => JSON.parse(JSON.stringify(o));
+function canon(o) { return JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((a, x) => { a[x] = v[x]; return a; }, {}) : v); }
+const int = (v, lo, hi, d) => { v = Math.round(+v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+function newPlayer(name, gid) { return { name, at: now(), left: false, leftAt: 0, gid: gid || 0, g: {} }; }
+function newMeta(host) { return { host, n: S.prefs.n, lim: S.prefs.lim, cats: S.prefs.cats.slice(), status: 'lobby', gid: 0, qs: [], q: 0, qStart: 0, forced: -1, at: now() }; }
+function sanitize(d) {
+  if (!d || typeof d !== 'object' || !d.meta || !d.players || typeof d.players !== 'object') return null;
+  const m = d.meta;
+  const qs = (Array.isArray(m.qs) ? m.qs : []).slice(0, 40).filter(q => q && typeof q.t === 'string' && Number.isFinite(+q.y))
+    .map(q => ({ c: String(q.c || '').slice(0, 4), y: int(q.y, -9999, 9999, 0), t: q.t.slice(0, 160) }));
+  let cats = (Array.isArray(m.cats) ? m.cats : []).filter(c => CAT_NAME[c]);
+  if (!cats.length) cats = CATS.map(c => c[0]);
+  const meta = { host: String(m.host || ''), n: int(m.n, 3, 30, 10), lim: LIMS.includes(+m.lim) ? +m.lim : 0, cats,
+    status: ['lobby', 'run', 'end'].includes(m.status) ? m.status : 'lobby', gid: +m.gid || 0, qs,
+    q: int(m.q, 0, qs.length, 0), qStart: +m.qStart || 0, forced: int(m.forced, -1, 40, -1), at: +m.at || 0 };
+  if (meta.status !== 'lobby' && !qs.length) meta.status = 'lobby';
+  if (meta.status === 'run' && meta.q >= qs.length) meta.status = 'end';
+  const out = { v: 1, meta, players: {} };
+  for (const [pid, p] of Object.entries(d.players).slice(0, 40)) {
+    if (!p || typeof p !== 'object' || !/^[\w-]{4,40}$/.test(pid)) continue;
+    const g = {};
+    if (+p.gid === meta.gid && p.g && typeof p.g === 'object') for (const [k, v] of Object.entries(p.g)) {
+      const i = +k; if (!(Number.isInteger(i) && i >= 0 && i < qs.length) || !Array.isArray(v)) continue;
+      g[i] = [int(v[0], -9999, 9999, 0), +v[1] || 0];
+    }
+    out.players[pid] = { name: String(p.name || '?').slice(0, 24), at: +p.at || 0, left: !!p.left, leftAt: +p.leftAt || 0, gid: meta.gid, g };
+  }
+  return out;
+}
+/* Zusammenführen: meta = neuester Stand, je Spieler Name/Austritt nach Zeitstempel, Tipps vereinigt (früherer gewinnt) */
+function mergeData(a, b) {
+  const meta = clone(b.meta.at > a.meta.at ? b.meta : a.meta), players = {};
+  for (const pid of new Set(Object.keys(a.players).concat(Object.keys(b.players)))) {
+    const x = a.players[pid], y = b.players[pid];
+    if (!x || !y) { players[pid] = clone(x || y); continue; }
+    const base = y.at > x.at ? y : x, lw = y.leftAt > x.leftAt ? y : x, g = {};
+    for (const src of [x, y]) if (src.gid === meta.gid) for (const [k, v] of Object.entries(src.g)) if (!g[k] || v[1] < g[k][1]) g[k] = v.slice();
+    players[pid] = { name: base.name, at: base.at, left: lw.left, leftAt: lw.leftAt, gid: meta.gid, g };
+  }
+  return sanitize({ v: 1, meta, players });
+}
+const lastActivity = d => Math.max(d.meta.at, ...Object.values(d.players).map(p => p.at));
+const active = d => Object.entries(d.players).filter(([, p]) => !p.left);
+const nameOf = (d, pid) => (d.players[pid] || {}).name || '?';
+const byName = d => (a, b) => nameOf(d, a[0]).localeCompare(nameOf(d, b[0]), 'de');
+
+/* ---------- Ablauf ---------- */
+const deadline = m => m.qStart + m.lim * 1000;
+const timeUp = m => !!m.lim && now() >= deadline(m);
+function isRevealed(d, i) {
+  const m = d.meta;
+  if (m.status === 'end' || i < m.q) return true;
+  if (i > m.q || m.status !== 'run') return false;
+  if (m.forced === i) return true;
+  const act = active(d);
+  if (act.length && act.every(([, p]) => p.g[i])) return true;
+  return !!m.lim && now() >= deadline(m) + GRACE;
+}
+function view() {
+  const g = G(); if (!g) return 'start';
+  const m = g.data.meta;
+  if (m.status === 'lobby') return 'lobby';
+  if (m.status === 'end') return 'end';
+  if (isRevealed(g.data, m.q)) return 'reveal';
+  return now() < m.qStart ? 'pre' : 'ask';
+}
+/* Punkte einer Frage: Abstand in Jahren; ohne Tipp = schlechtester Tipp der Runde + 10 */
+function roundScore(d, i) {
+  const ans = d.meta.qs[i].y, res = {}, act = active(d);
+  let worst = -1;
+  for (const [pid, p] of act) if (p.g[i]) { const pts = Math.abs(p.g[i][0] - ans); res[pid] = { y: p.g[i][0], pts }; worst = Math.max(worst, pts); }
+  for (const [pid] of act) if (!res[pid]) res[pid] = { y: null, pts: worst < 0 ? 0 : worst + 10 };
+  return res;
+}
+function totals(d, upto) {
+  const t = {}; active(d).forEach(([pid]) => { t[pid] = { pts: 0, hio: 0 }; });
+  for (let i = 0; i < upto; i++) { const r = roundScore(d, i); for (const pid in r) { t[pid].pts += r[pid].pts; if (r[pid].y !== null && !r[pid].pts) t[pid].hio++; } }
+  return t;
+}
+const counted = d => d.meta.status === 'end' ? d.meta.q : d.meta.status === 'run' ? d.meta.q + (isRevealed(d, d.meta.q) ? 1 : 0) : 0;
+
+/* ---------- Abgleich ---------- */
+let syncing = false, pendingSync = false, syncTimer = null, lastSync = 0;
+function scheduleSync(ms) { clearTimeout(syncTimer); syncTimer = setTimeout(sync, ms == null ? 300 : ms); }
+function mutate(fn) {
+  const g = G(); if (!g) return;
+  fn(g.data); g.data = sanitize(g.data) || g.data; g.dirty = true; persist(); render(); scheduleSync(80);
+}
+async function sync() {
+  const g = G(); if (!g) return;
+  if (syncing) { pendingSync = true; return; }
+  const same = () => S.game === g;
+  let changed = false;
+  syncing = true; lastSync = Date.now();
+  try {
+    const k = await keysFor(g.code);
+    for (let i = 0; i < 6; i++) {
+      const r = await api('GET', '/' + k.id, k.auth);
+      if (!same()) return;
+      if (r.status === 404) { gameGone(); return; }
+      if (r.status !== 200 || !r.json) throw new Error('Server antwortet mit ' + r.status);
+      const rec = r.json;
+      if (rec.updated === g.seen && !g.dirty) break;
+      const remote = sanitize(await decrypt(k.enc, rec.data));
+      if (!remote) throw new Error('Daten auf dem Server sind ungültig');
+      if (!same()) return;
+      g.dirty = false;
+      const local = sanitize(g.data), merged = mergeData(local, remote);
+      if (now() - lastActivity(merged) > MAX_AGE) { await api('DELETE', '/' + k.id, k.auth).catch(() => {}); gameGone('Das Spiel war länger als einen Tag ungenutzt und wurde gelöscht.'); return; }
+      if (canon(merged) !== canon(g.data)) { g.data = merged; persist(); changed = true; }
+      if (canon(merged) === canon(remote)) { g.seen = rec.updated; persist(); break; }
+      const u = await api('PATCH', '/' + k.id, k.auth, { data: await encrypt(k.enc, merged), rev: (+rec.rev || 0) + 1 });
+      if (!same()) return;
+      if (u.status === 404) { gameGone(); return; }
+      if (u.status !== 200 || !u.json) throw new Error('Server antwortet mit ' + u.status);
+      g.seen = u.json.updated; persist();
+    }
+    if (g.err) { g.err = ''; persist(); changed = true; }
+    const me = g.data.players[S.me.id];
+    if (!me || me.left) { leaveLocal('Du wurdest aus dem Spiel entfernt.'); return; }
+  } catch (e) {
+    if (same()) { g.dirty = true; if (!g.err) changed = true; g.err = errText(e); persist(); }
+  } finally {
+    syncing = false;
+    if (changed && same()) render();
+    if (pendingSync) { pendingSync = false; scheduleSync(150); }
+  }
+}
+function clearLocal() { S.game = null; S.draft = null; persist(); }
+function gameGone(msg) { if (!G()) return; clearLocal(); render(); sheet({ title: 'Spiel beendet', text: msg || 'Das Spiel wurde von der Spielleitung gelöscht.', buttons: [{ label: 'OK', value: true, style: 'primary' }] }); }
+function leaveLocal(msg) { clearLocal(); render(); if (msg) toast(msg); }
+
+/* ---------- Dialoge ---------- */
+let sheetRes = null, sheetBtns = [], sheetLock = false;
+const sheetOpen = () => !$('sheet').hidden;
+/* Zurück-Geste (v. a. Android): ein offener Dialog bekommt einen Verlaufseintrag, Zurück schließt ihn */
+let histSheet = false, histBack = false;
+const activated = () => !navigator.userActivation || navigator.userActivation.isActive;
+function armHist() {
+  if (histSheet || histBack || sheetLock || !activated()) return;
+  try { history.pushState({ zgSheet: 1 }, ''); histSheet = true; } catch (e) {}
+}
+function hideSheet(v) {
+  $('sheet').hidden = true; document.body.classList.remove('lock');
+  if (sheetRes) { const r = sheetRes; sheetRes = null; r(v); }
+}
+function sheet(o) {
+  hideSheet(null);
+  return new Promise(res => {
+    sheetRes = res; sheetBtns = o.buttons || []; sheetLock = !!o.lock;
+    $('shT').textContent = o.title || '';
+    $('shB').innerHTML = o.html || (o.text ? '<p>' + esc(o.text) + '</p>' : '');
+    $('shBtns').innerHTML = sheetBtns.map((b, i) => `<button class="btn block ${b.style || ''}" data-act="sheetBtn" data-i="${i}">${esc(b.label)}</button>`).join('');
+    $('sheet').hidden = false; document.body.classList.add('lock');
+    armHist();
+  });
+}
+function closeSheet(v) {
+  hideSheet(v);
+  if (histSheet && !sheetOpen()) { histSheet = false; histBack = true; history.back(); }
+}
+window.addEventListener('popstate', () => {
+  if (histBack) { histBack = false; if (sheetOpen()) armHist(); return; }
+  if (!histSheet) return;
+  histSheet = false;
+  if (sheetOpen() && !sheetLock) hideSheet(null);
+  else if (sheetOpen()) armHist();
+});
+function busy(text) { sheet({ title: text, html: '<div class="spin"></div>', lock: true }); }
+let toastT = null;
+function toast(msg) { $('toast').innerHTML = '<span>' + esc(msg) + '</span>'; clearTimeout(toastT); toastT = setTimeout(() => { $('toast').innerHTML = ''; }, 3200); }
+
+/* ---------- Anzeige ---------- */
+const COLORS = ['#D9473F', '#2F6FDB', '#E08A00', '#8E44C9', '#1C9A8A', '#C2377E', '#5B7A1E', '#7A5C3E', '#2B8FB8', '#B5651D'];
+const colorOf = pid => COLORS[Math.max(0, Object.keys(G().data.players).sort().indexOf(pid)) % COLORS.length];
+const initial = n => (Array.from(String(n || '?').trim())[0] || '?').toUpperCase();
+const limText = l => l ? l + ' s' : 'Ohne';
+function playerRow(pid, p, o) {
+  const tag = o.btn ? 'button' : 'div';
+  return `<${tag} class="row"${o.btn ? ` data-act="player" data-pid="${esc(pid)}"` : ''}>${o.lead || ''}
+    <span class="dot" style="--c:${colorOf(pid)}">${esc(initial(p.name))}</span>
+    <span class="mid"><b>${esc(p.name)}${pid === S.me.id ? ' (du)' : ''}${pid === G().data.meta.host ? ' ★' : ''}</b>${o.sub ? `<small>${o.sub}</small>` : ''}</span>
+    ${o.right || ''}${o.btn ? '<span class="chev">›</span>' : ''}</${tag}>`;
+}
+let curView = '', wake = null;
+async function wakeOn() {
+  try { if ('wakeLock' in navigator && !wake && document.visibilityState === 'visible') { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) { wake = null; }
+}
+function wakeOff() { if (wake) { wake.release().catch(() => {}); wake = null; } }
+function render() {
+  const v = view(), g = G();
+  if (v !== curView) { window.scrollTo(0, 0); curView = v; }
+  ['start', 'lobby', 'pre', 'ask', 'reveal', 'end'].forEach(n => { $('v-' + n).hidden = n !== v; });
+  $('menuBtn').hidden = !g;
+  const m = g && g.data.meta;
+  $('ttl').textContent = v === 'start' ? '' : v === 'lobby' ? 'Lobby' : v === 'end' ? 'Ergebnis' : `Frage ${m.q + 1} von ${m.qs.length}`;
+  $('sub').textContent = g ? 'Code ' + g.code : '';
+  if (v === 'start' && document.activeElement !== $('nameIn')) $('nameIn').value = S.me.name || '';
+  if (v === 'lobby') renderLobby();
+  if (v === 'pre') renderPre();
+  if (v === 'ask') renderAsk();
+  if (v === 'reveal') renderReveal();
+  if (v === 'end') renderEnd();
+  if (g && m.status === 'run') wakeOn(); else wakeOff();
+  syncUI();
+}
+function syncUI() {
+  const g = G(), el = $('sync');
+  el.textContent = g && g.err ? '⚠︎ offline' : ''; el.className = 'syncpill' + (g && g.err ? ' err' : '');
+}
+function renderLobby() {
+  const g = G(), d = g.data, m = d.meta, host = isHost(), act = active(d).sort(byName(d));
+  const settings = host ? `
+      <div class="row"><span class="mid"><b>Fragen</b></span><span class="stepper"><button data-act="nMinus" aria-label="Weniger">−</button><span class="v">${m.n}</span><button data-act="nPlus" aria-label="Mehr">+</button></span></div>
+      <div class="lbl2">Zeit je Frage</div>
+      <div class="chips">${LIMS.map(l => `<button class="chip${m.lim === l ? ' on' : ''}" data-act="lim" data-v="${l}">${limText(l)}</button>`).join('')}</div>
+      <div class="lbl2">Themen</div>
+      <div class="chips three">${CATS.map(([k, s]) => `<button class="chip${m.cats.includes(k) ? ' on' : ''}" data-act="cat" data-k="${k}">${s}</button>`).join('')}</div>`
+    : `<div class="row"><span class="mid"><b>Fragen</b></span><b>${m.n}</b></div>
+      <div class="row"><span class="mid"><b>Zeit je Frage</b></span><b>${limText(m.lim)}</b></div>
+      <div class="row"><span class="mid"><b>Themen</b><small>${esc(m.cats.length === CATS.length ? 'Alle' : CATS.filter(c => m.cats.includes(c[0])).map(c => c[1]).join(', '))}</small></span></div>`;
+  $('v-lobby').innerHTML = `
+    <div class="card"><div class="muted small center">Spielcode</div><div class="codebig">${esc(g.code)}</div>
+      <button class="btn block" data-act="share">Einladen</button></div>
+    <div class="card"><h2>Spieler · ${act.length}</h2>${act.map(([pid, p]) => playerRow(pid, p, { btn: host && pid !== S.me.id })).join('')}</div>
+    <div class="card">${settings}</div>
+    ${host ? '<button class="btn primary block big" data-act="start">Spiel starten</button>' : `<div class="or">${esc(nameOf(d, m.host))} startet das Spiel.</div>`}`;
+}
+function renderPre() {
+  const m = G().data.meta, q = m.qs[m.q];
+  $('v-pre').innerHTML = `<div class="card hero pre"><div class="lbl">Frage ${m.q + 1} von ${m.qs.length}</div><div class="cd" id="preN"></div><div class="lbl">${esc(CAT_NAME[q.c] || '')}</div></div>`;
+  tickPre();
+}
+function tickPre() { const el = $('preN'); if (el) el.textContent = Math.min(3, Math.max(1, Math.ceil((G().data.meta.qStart - now()) / 1000))); }
+
+let askSig = '';
+const padHtml = () => `<div class="disp" id="disp" aria-live="polite"></div>
+  <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<button class="k" data-act="key" data-k="${k}">${k}</button>`).join('')}<button class="k fn" id="bcBtn" data-act="bc" aria-pressed="false">v. Chr.</button><button class="k" data-act="key" data-k="0">0</button><button class="k fn" data-act="del" aria-label="Löschen">⌫</button></div>
+  <button class="btn primary block big" id="sendBtn" data-act="guess">Tipp abgeben</button>`;
+function waitHtml(d, i, mine, late) {
+  const act = active(d).sort(byName(d)), open = act.filter(([, p]) => !p.g[i]);
+  return `<div class="card hero"><div class="lbl">${late && !mine ? 'Zeit abgelaufen' : 'Dein Tipp'}</div><div class="cd">${mine ? esc(yearText(mine[0])) : '–'}</div></div>
+    <div class="card"><h2>${open.length ? 'Warten auf …' : 'Alle haben getippt'}</h2>${act.map(([pid, p]) => playerRow(pid, p, { right: p.g[i] ? '<span class="ok" aria-label="getippt">✓</span>' : '<span class="wait" aria-label="noch nicht">…</span>' })).join('')}</div>
+    ${isHost() && open.length ? `<button class="btn block" data-act="force" data-q="${i}">Nicht mehr warten</button>` : ''}`;
+}
+function renderAsk() {
+  const g = G(), d = g.data, m = d.meta, i = m.q, q = m.qs[i], me = meP(), key = m.gid + ':' + i, box = $('v-ask');
+  if (box.dataset.key !== key) {
+    box.dataset.key = key; askSig = '';
+    if (!S.draft || S.draft.key !== key) S.draft = { key, s: '', bc: false };
+    box.innerHTML = `<div class="card qcard"><div class="qcat">${esc(CAT_NAME[q.c] || '')}</div><div class="qt">${esc(q.t)}</div>
+      ${m.lim ? '<div class="tmr" id="tmr"><div class="bar"><i id="tbar"></i></div><span id="ttxt"></span></div>' : ''}</div><div id="askBody"></div>`;
+  }
+  const mine = me && me.g[i], late = timeUp(m);
+  const sig = !mine && !late ? 'input' : 'wait|' + late + '|' + (mine ? mine[0] : '') + '|' + isHost() + '|' + active(d).map(([pid, p]) => pid + (p.g[i] ? 1 : 0) + p.name).join(',');
+  if (sig !== askSig) { askSig = sig; $('askBody').innerHTML = sig === 'input' ? padHtml() : waitHtml(d, i, mine, late); }
+  if (sig === 'input') updDisp();
+  tickAsk();
+}
+function updDisp() {
+  const dr = S.draft, el = $('disp'); if (!el || !dr) return;
+  el.innerHTML = dr.s ? `<span>${esc(dr.s)}</span>${dr.bc ? '<span class="era">v. Chr.</span>' : ''}` : '<span class="ph">Jahr</span>';
+  $('bcBtn').classList.toggle('on', dr.bc); $('bcBtn').setAttribute('aria-pressed', String(dr.bc));
+  $('sendBtn').disabled = !dr.s;
+}
+function tickAsk() {
+  const m = G().data.meta, bar = $('tbar'); if (!m.lim || !bar) return;
+  const left = Math.min(m.lim * 1000, Math.max(0, deadline(m) - now()));
+  bar.style.width = (100 * left / (m.lim * 1000)).toFixed(1) + '%';
+  $('ttxt').textContent = Math.ceil(left / 1000) + ' s';
+  $('tmr').classList.toggle('low', left <= 5000);
+}
+function numLine(d, i, r) {
+  const ans = d.meta.qs[i].y, pts = Object.entries(r).filter(([, x]) => x.y !== null).map(([pid, x]) => ({ pid, y: x.y }));
+  const vals = pts.map(p => p.y).concat(ans);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (hi - lo < 10) { const c = (hi + lo) / 2; lo = Math.floor(c - 5); hi = lo + 10; }
+  const W = 340, L = 20, R = W - 20, X = v => L + (v - lo) / (hi - lo) * (R - L);
+  const ms = pts.map(p => Object.assign(p, { x: X(p.y) })).sort((a, b) => a.x - b.x), lanes = [];
+  ms.forEach(mk => { let l = 0; while (lanes[l] !== undefined && mk.x - lanes[l] < 25) l++; lanes[l] = mk.x; mk.l = l; });
+  const lineY = 50, H = lineY + Math.max(0, lanes.length - 1) * 25 + 34, ax = X(ans).toFixed(1);
+  let s = `<svg class="nl" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tipps auf dem Zeitstrahl">`
+    + `<line x1="${L}" y1="${lineY}" x2="${R}" y2="${lineY}" class="nl-line"/>`
+    + `<line x1="${ax}" y1="${lineY}" x2="${ax}" y2="${lineY - 42}" class="nl-pole"/><path d="M${ax} ${lineY - 42} l20 7 l-20 7z" class="nl-flag"/>`
+    + `<text x="${L - 6}" y="${H - 4}" class="nl-t" text-anchor="start">${esc(yearText(lo))}</text><text x="${R + 6}" y="${H - 4}" class="nl-t" text-anchor="end">${esc(yearText(hi))}</text>`;
+  ms.forEach(mk => { const y = lineY + mk.l * 25, x = mk.x.toFixed(1); s += `<circle cx="${x}" cy="${y}" r="11" fill="${colorOf(mk.pid)}" class="nl-d"/><text x="${x}" y="${y + 4.3}" class="nl-i" text-anchor="middle">${esc(initial(nameOf(d, mk.pid)))}</text>`; });
+  return s + '</svg>';
+}
+function renderReveal() {
+  const g = G(), d = g.data, m = d.meta, i = m.q, q = m.qs[i], host = isHost();
+  markUsed(q);
+  const r = roundScore(d, i), tot = totals(d, i + 1);
+  const ids = Object.keys(r).sort((a, b) => r[a].pts - r[b].pts || tot[a].pts - tot[b].pts || nameOf(d, a).localeCompare(nameOf(d, b), 'de'));
+  const last = i + 1 >= m.qs.length;
+  $('v-reveal').innerHTML = `
+    <div class="card hero"><div class="qcat">${esc(CAT_NAME[q.c] || '')}</div><div class="qt sm">${esc(q.t)}</div>
+      <div class="ans">${esc(yearText(q.y))}</div>${numLine(d, i, r)}</div>
+    <div class="card">${ids.map(pid => { const x = r[pid], hio = x.y !== null && !x.pts;
+      return playerRow(pid, d.players[pid], { sub: x.y === null ? 'kein Tipp' : 'Tipp ' + esc(yearText(x.y)) + (hio ? ' · Volltreffer!' : ''),
+        right: `<span class="sc${hio ? ' hio' : ''}"><b>+${x.pts}</b><small>${tot[pid].pts} gesamt</small></span>` }); }).join('')}</div>
+    ${host ? `<button class="btn primary block big" data-act="next" data-q="${i}">${last ? 'Zum Ergebnis' : 'Nächste Frage'}</button>` : `<div class="or">${esc(nameOf(d, m.host))} macht weiter.</div>`}`;
+}
+function renderEnd() {
+  const g = G(), d = g.data, m = d.meta, n = m.q, host = isHost(), tot = totals(d, n);
+  const ids = Object.keys(tot).sort((a, b) => tot[a].pts - tot[b].pts || nameOf(d, a).localeCompare(nameOf(d, b), 'de'));
+  const best = ids.length ? tot[ids[0]].pts : 0, win = ids.filter(id => tot[id].pts === best).map(id => nameOf(d, id));
+  let place = 0, prev = null;
+  const rows = ids.map((pid, k) => {
+    const t = tot[pid]; if (t.pts !== prev) { place = k + 1; prev = t.pts; }
+    const avg = n ? Math.round(t.pts / n) : 0;
+    return playerRow(pid, d.players[pid], { lead: `<span class="place">${place}.</span>`, sub: `Ø ${avg} pro Frage${t.hio ? ` · ${t.hio}× Volltreffer` : ''}`, right: `<span class="sc"><b>${t.pts}</b><small>Punkte</small></span>` });
+  }).join('');
+  const qlist = m.qs.slice(0, n).map((q, i) => { const r = roundScore(d, i);
+    return `<div class="qrow"><div class="qrt"><b>${esc(yearText(q.y))}</b>${esc(q.t)}</div><div class="qrs">${ids.map(pid => esc(nameOf(d, pid)) + ' ' + (r[pid] ? r[pid].pts : '–')).join(' · ')}</div></div>`; }).join('');
+  $('v-end').innerHTML = `
+    <div class="card hero win"><div class="trophy">🏆</div><div class="cd">${esc(win.join(' & ') || '–')}</div>
+      <div class="lbl">${n ? `${best} ${best === 1 ? 'Punkt' : 'Punkte'} nach ${n} ${n === 1 ? 'Frage' : 'Fragen'}` : 'Keine Frage gespielt'}</div></div>
+    <div class="card"><h2>Endstand</h2>${rows}</div>
+    ${host ? '<button class="btn primary block big" data-act="again">Nochmal spielen</button><button class="btn block" data-act="toLobby">Einstellungen ändern</button>' : `<div class="or">${esc(nameOf(d, m.host))} kann ein neues Spiel starten.</div>`}
+    ${n ? `<div class="card" style="margin-top:12px"><h2>Alle Fragen</h2>${qlist}</div>` : ''}`;
+}
+function tick() {
+  if (!G()) return;
+  const v = view();
+  if (v !== curView) { render(); return; }
+  if (v === 'pre') tickPre();
+  if (v === 'ask') { if (askSig === 'input' && timeUp(G().data.meta)) renderAsk(); else tickAsk(); }
+}
+
+/* ---------- Aktionen ---------- */
+function startMsg(t) { $('startMsg').textContent = t || ''; $('startMsg').hidden = !t; }
+function readName() {
+  const n = $('nameIn').value.trim().slice(0, 24);
+  if (!n) { startMsg('Bitte zuerst deinen Namen eintragen.'); $('nameIn').focus(); return ''; }
+  S.me.name = n; persist(); return n;
+}
+function enterGame(code, k, data, seen) {
+  const old = data.players[S.me.id];
+  if (old) { old.name = S.me.name; old.at = now(); if (old.left) { old.left = false; old.leftAt = now(); } }
+  else data.players[S.me.id] = newPlayer(S.me.name, data.meta.gid);
+  S.game = { code, data: sanitize(data), seen: seen || '', dirty: true, err: '' };
+  persist(); startMsg(''); render(); sync();
+}
+function savePrefs(m) { S.prefs = { n: m.n, lim: m.lim, cats: m.cats.slice() }; persist(); }
+function hostSet(fn) { if (!isHost()) return; mutate(d => { fn(d.meta); d.meta.at = now(); savePrefs(d.meta); }); }
+function startGame() {
+  const g = G(); if (!g || !isHost()) return;
+  const m = g.data.meta, qs = pickQuestions(m.n, m.cats);
+  if (!qs.length) { toast('Keine Fragen für diese Themen'); return; }
+  const t = now();
+  mutate(d => { Object.assign(d.meta, { status: 'run', gid: t, qs, q: 0, qStart: t + PRE, forced: -1, at: t }); });
+}
+function input(k) {
+  const dr = S.draft; if (!dr || curView !== 'ask' || askSig !== 'input') return;
+  if (k === 'del') dr.s = dr.s.slice(0, -1);
+  else if (k === 'bc') dr.bc = !dr.bc;
+  else if (/^\d$/.test(k) && dr.s.length < 4 && !(k === '0' && !dr.s)) dr.s += k;
+  updDisp();
+}
+const ACT = {
+  async create() {
+    const name = readName(); if (!name) return;
+    busy('Spiel wird angelegt …');
+    try {
+      for (let i = 0; i < 5; i++) {
+        const code = newCode(), k = await keysFor(code);
+        const data = { v: 1, meta: newMeta(S.me.id), players: {} };
+        data.players[S.me.id] = newPlayer(name, 0);
+        const r = await api('POST', '', null, { id: k.id, auth: k.auth, data: await encrypt(k.enc, data), rev: 1 });
+        if (r.status === 400) continue;   // Code schon vergeben
+        if (r.status !== 200 || !r.json) throw new Error('Server antwortet mit ' + r.status);
+        closeSheet(null); enterGame(code, k, data, r.json.updated); return;
+      }
+      throw new Error('kein freier Code gefunden');
+    } catch (e) { closeSheet(null); startMsg(`Spiel konnte nicht angelegt werden (${errText(e)}).`); }
+  },
+  async join() {
+    const name = readName(); if (!name) return;
+    const code = normCode($('codeIn').value);
+    if (code.length !== 6) { startMsg('Der Spielcode hat 6 Zeichen.'); $('codeIn').focus(); return; }
+    busy('Verbinde …');
+    try {
+      const k = await keysFor(code), r = await api('GET', '/' + k.id, k.auth);
+      if (r.status === 404) { closeSheet(null); startMsg('Kein Spiel mit diesem Code gefunden.'); return; }
+      if (r.status !== 200 || !r.json) throw new Error('Server antwortet mit ' + r.status);
+      const data = sanitize(await decrypt(k.enc, r.json.data)); if (!data) throw new Error('Daten ungültig');
+      closeSheet(null); $('codeIn').value = ''; enterGame(code, k, data, '');
+    } catch (e) { closeSheet(null); startMsg(`Beitreten nicht möglich (${errText(e)}).`); }
+  },
+  async share() {
+    const g = G(); if (!g) return;
+    const text = `Zeitgolf – Spielcode ${g.code}`, url = location.origin + location.pathname + '#code=' + g.code;
+    try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text + '\n' + url); toast('Link kopiert'); } catch (e) { toast('Code: ' + g.code); }
+  },
+  nMinus() { hostSet(m => { m.n = Math.max(3, m.n - 1); }); },
+  nPlus() { hostSet(m => { m.n = Math.min(30, m.n + 1); }); },
+  lim(el) { hostSet(m => { m.lim = +el.dataset.v; }); },
+  cat(el) {
+    const k = el.dataset.k, m = G().data.meta;
+    if (m.cats.includes(k) && m.cats.length === 1) { toast('Mindestens ein Thema'); return; }
+    hostSet(m => { m.cats = m.cats.includes(k) ? m.cats.filter(c => c !== k) : m.cats.concat(k); });
+  },
+  async player(el) {
+    const pid = el.dataset.pid, p = G().data.players[pid]; if (!p || !isHost()) return;
+    const v = await sheet({ title: p.name, buttons: [{ label: 'Aus dem Spiel entfernen', value: 'kick', style: 'danger' }, { label: 'Abbrechen', value: null }] });
+    if (v === 'kick') mutate(d => { const x = d.players[pid]; if (x) { x.left = true; x.leftAt = now(); } });
+  },
+  start() { if (curView === 'lobby') startGame(); },
+  again() { if (curView === 'end') startGame(); },
+  toLobby() { if (curView === 'end') hostSet(m => { m.status = 'lobby'; }); },
+  key(el) { input(el.dataset.k); },
+  del() { input('del'); },
+  bc() { input('bc'); },
+  guess() {
+    const g = G(), dr = S.draft; if (!g || !dr || !dr.s || curView !== 'ask' || askSig !== 'input' || timeUp(g.data.meta)) return;
+    const y = (dr.bc ? -1 : 1) * parseInt(dr.s, 10), i = g.data.meta.q;
+    mutate(d => { const me = d.players[S.me.id]; if (me && !me.g[i]) { me.gid = d.meta.gid; me.g[i] = [y, now()]; } });
+  },
+  force(el) { const m = G().data.meta; if (isHost() && m.q === +el.dataset.q) hostSet(m => { m.forced = m.q; }); },
+  next(el) {
+    const m0 = G().data.meta; if (!isHost() || m0.q !== +el.dataset.q || curView !== 'reveal') return;
+    hostSet(m => { if (m.q + 1 >= m.qs.length) { m.status = 'end'; m.q = m.qs.length; } else { m.q++; m.qStart = now() + PRE; m.forced = -1; } });
+  },
+  async menu() {
+    const g = G(); if (!g) return;
+    const d = g.data, m = d.meta, host = isHost(), b = [{ label: 'Einladen', value: 'share' }];
+    if (host && curView === 'ask') b.push({ label: 'Frage auflösen', value: 'force' });
+    if (host && m.status === 'run') b.push({ label: 'Spiel beenden', value: 'end' });
+    if (!host) b.push({ label: 'Spielleitung übernehmen', value: 'host' });
+    b.push(host ? { label: 'Spiel löschen', value: 'del', style: 'danger' } : { label: 'Spiel verlassen', value: 'leave', style: 'danger' }, { label: 'Schließen', value: null });
+    const v = await sheet({ title: 'Code ' + g.code, buttons: b });
+    if (S.game !== g) return;
+    if (v === 'share') ACT.share();
+    if (v === 'force' && curView === 'ask') hostSet(m => { m.forced = m.q; });
+    if (v === 'end') {
+      if (!await sheet({ title: 'Spiel beenden?', text: 'Gewertet werden die bisher aufgelösten Fragen.', buttons: [{ label: 'Beenden', value: true, style: 'danger' }, { label: 'Weiterspielen', value: false }] })) return;
+      hostSet(m => { m.q = counted(g.data); m.status = 'end'; });
+    }
+    if (v === 'host') {
+      if (!await sheet({ title: 'Spielleitung übernehmen?', text: `Dann startest du die Fragen statt ${nameOf(d, m.host)}.`, buttons: [{ label: 'Übernehmen', value: true, style: 'primary' }, { label: 'Abbrechen', value: false }] })) return;
+      mutate(d => { d.meta.host = S.me.id; d.meta.at = now(); });
+    }
+    if (v === 'del') {
+      if (!await sheet({ title: 'Spiel löschen?', text: 'Das Spiel wird für alle vom Server gelöscht.', buttons: [{ label: 'Löschen', value: true, style: 'danger' }, { label: 'Behalten', value: false }] })) return;
+      busy('Wird gelöscht …');
+      try { const k = await keysFor(g.code), r = await api('DELETE', '/' + k.id, k.auth); if (r.status !== 204 && r.status !== 404) throw new Error('Server antwortet mit ' + r.status); closeSheet(null); leaveLocal('Spiel gelöscht'); }
+      catch (e) { closeSheet(null); sheet({ title: 'Nicht gelöscht', text: `Der Server ist nicht erreichbar (${errText(e)}).`, buttons: [{ label: 'OK', value: true, style: 'primary' }] }); }
+    }
+    if (v === 'leave') {
+      if (!await sheet({ title: 'Spiel verlassen?', buttons: [{ label: 'Verlassen', value: true, style: 'danger' }, { label: 'Bleiben', value: false }] })) return;
+      busy('…');
+      try { const me = meP(); if (me) { me.left = true; me.leftAt = now(); g.dirty = true; } await sync(); } catch (e) {}
+      closeSheet(null); if (G()) leaveLocal('Spiel verlassen');
+    }
+  },
+  sheetBtn(el) { const b = sheetBtns[+el.dataset.i]; if (b) closeSheet(b.value); },
+  sheetBg() { if (!sheetLock) closeSheet(null); },
+};
+document.addEventListener('click', ev => {
+  const el = ev.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const fn = ACT[el.dataset.act]; if (fn) fn(el, ev);
+});
+document.addEventListener('keydown', ev => {
+  if (sheetOpen() || curView !== 'ask' || ev.metaKey || ev.ctrlKey || ev.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (/^\d$/.test(ev.key)) input(ev.key);
+  else if (ev.key === 'Backspace') input('del');
+  else if (ev.key === '-') input('bc');
+  else if (ev.key === 'Enter') ACT.guess();
+  else return;
+  ev.preventDefault();
+});
+$('codeIn').addEventListener('input', () => { const v = normCode($('codeIn').value); if ($('codeIn').value !== v) $('codeIn').value = v; });
+$('codeIn').addEventListener('keydown', ev => { if (ev.key === 'Enter') ACT.join(); });
+$('nameIn').addEventListener('change', () => { S.me.name = $('nameIn').value.trim().slice(0, 24); persist(); });
+
+/* ---------- Takt, Start ---------- */
+function readHash() {
+  const m = /code=([A-Za-z0-9]{6})/.exec(location.hash || '');
+  if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  if (!m) return;
+  const code = normCode(m[1]);
+  if (G()) { if (G().code !== code) toast('Du bist noch in Spiel ' + G().code); return; }
+  $('codeIn').value = code;
+  if (S.me.name) ACT.join(); else { startMsg('Trag deinen Namen ein und tippe auf „Beitreten“.'); $('nameIn').focus(); }
+}
+setInterval(() => {
+  if (!G()) return;
+  tick();
+  if (document.visibilityState !== 'visible' || syncing) return;
+  const ms = curView === 'lobby' || curView === 'end' ? 2000 : 1500;
+  if (Date.now() - lastSync > ms) sync();
+}, 250);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') { if (G()) { sync(); render(); } } else wakeOff();
+});
+window.addEventListener('hashchange', readHash);
+window.addEventListener('online', () => { if (G()) sync(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+render();
+readHash();
+if (G()) sync();
+</script>
+<script>
+/* ===== Neue Version (gemeinsam für alle Apps, Quelle: essensplanung-quellcode/sw-update.js) =====
+   Die App startet sofort aus dem Offline-Speicher; der Service Worker lädt im Hintergrund nach und
+   meldet {type:'sw-update'}, wenn eine neuere Fassung bereitliegt. Dann erscheint oben „Neue Version · Neu laden“. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var shown = false;
+  navigator.serviceWorker.addEventListener('message', function (ev) {
+    var d = ev.data;
+    if (!d || d.type !== 'sw-update' || shown) return;
+    var here = location.pathname.replace(/\/$/, '/index.html');
+    if (d.page && here.slice(-d.page.length) !== d.page) return;
+    shown = true;
+    var st = document.createElement('style');
+    st.textContent = '#sw-update{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:6px;min-height:44px;max-width:calc(100vw - 32px);padding:0 18px;border:0;border-radius:22px;font:600 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#fff;background:#1F2937;box-shadow:0 8px 28px rgba(0,0,0,.28);cursor:pointer;white-space:nowrap;animation:swup .25s ease-out}'
+      + '#sw-update b{font-weight:800}#sw-update:active{transform:translateX(-50%) scale(.97)}'
+      + '@keyframes swup{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}'
+      + '@media (prefers-color-scheme:dark){#sw-update{color:#111827;background:#F3F4F6}}';
+    document.head.appendChild(st);
+    var b = document.createElement('button');
+    b.id = 'sw-update'; b.type = 'button';
+    b.innerHTML = 'Neue Version <b>· Neu laden</b>';
+    b.onclick = function () { location.reload(); };
+    document.body.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
