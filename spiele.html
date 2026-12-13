@@ -4080,7 +4080,7 @@ function runInfo(){
     uno: uno.players.length && uno.rounds.length ? `${uno.rounds.length} ${uno.rounds.length === 1 ? 'Runde' : 'Runden'} gespielt` : '',
     tracker: tr.players.length && tr.log.length ? `${tr.players.length} Spieler` : '',
     poker: poker.hero.some(Boolean) || poker.board.some(Boolean) ? 'Karten liegen' : '',
-    zeitgolf: (() => { try { const z = JSON.parse(localStorage.getItem('zeitgolf-state') || 'null'); return z && z.game && z.game.code ? 'Spiel ' + z.game.code : ''; } catch(e){ return ''; } })(),
+    wannwars: (() => { try { const z = JSON.parse(localStorage.getItem('wannwars-state') || localStorage.getItem('zeitgolf-state') || 'null'); return z && z.game && z.game.code ? 'Spiel ' + z.game.code : ''; } catch(e){ return ''; } })(),
   };
 }
 function renderSpiele(){
@@ -4097,7 +4097,7 @@ function renderSpiele(){
     + card('openUno()', 'var(--coral)', '🎴', 'Uno-Punktetracker', 'Rundenweise zählen bis zum Ziel', r.uno)
     + card('openPoker()', 'var(--violet)', '🃏', 'Poker-Assistent', 'Gewinnwahrscheinlichkeit live berechnen', r.poker)
     + card("location.href='krieger.html'", 'var(--yellow)', '⚔️', 'Strichkrieger', 'Strategie · Missionen gegen den Computer', '')
-    + card("location.href='zeitgolf.html'", 'var(--mint)', '⛳', 'Zeitgolf', 'Jahreszahlen raten · jeder am eigenen Handy', r.zeitgolf);
+    + card("location.href='wannwars.html'", 'var(--mint)', '⏳', 'Wann war’s?', 'Jahreszahlen raten · jeder am eigenen Handy', r.wannwars);
   const recent = gamesSorted(G.games).slice(0, 3);
   $id('recent-box').innerHTML = recent.length ? `<div class="sect">Zuletzt gespielt</div>${recent.map(histRow).join('')}` : '';
 }

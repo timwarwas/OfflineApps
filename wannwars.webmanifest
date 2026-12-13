@@ -1,8 +1,8 @@
 {
-  "name": "Zeitgolf",
-  "short_name": "Zeitgolf",
-  "id": "./zeitgolf.html",
-  "start_url": "./zeitgolf.html",
+  "name": "Wann war’s?",
+  "short_name": "Wann war’s?",
+  "id": "./wannwars.html",
+  "start_url": "./wannwars.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
