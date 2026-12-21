@@ -249,7 +249,9 @@
    Schlachtfeld 1200 × 320, Spieler links (läuft nach rechts), Gegner rechts.
    „stark“ ist je Einheit festgelegt, „schwach“ wird daraus abgeleitet. Konter-Bonus: ×1,75 Schaden. */
 const W = 1200, H = 320, U = 1.4, LANE0 = 216, LANE1 = 302, BY = 272, PBX = 72, EBX = 1128, SIGHT = 230, BONUS = 1.75, STEP = 1 / 30;
-const EMINE_AT = [60, 180], CR_PLUS = .03;   // Gegner: Zeitpunkte der Minen, Zuschlag auf die Konter-Quote
+const EMINE_AT = [60, 180], CR_PLUS = .08;   // Gegner: Zeitpunkte der Minen, Zuschlag auf die Konter-Quote
+/* Gegner-Stärke: Leben seiner Einheiten wächst je Mission und mit deinen Schatzkammer-Stufen */
+const EPOW_MISSION = .04, EPOW_UPG = .03;
 const START_GOLD = 100, BASE_INC = 5, BOUNTY = .15, GUARD_CD = 7;
 const SPD = {'langsam':20, 'mittel':26, 'schnell':36, 'sehr schnell':44};
 const UNITS = {
@@ -341,6 +343,8 @@ const UPG = [
   {k:'heiler', name:'Heiler', max:1, cost:() => 150, eff:l => l ? 'Neue Einheit freigeschaltet' : 'Neue Einheit', ic:'plus', c:'#34C759'},
 ];
 const savePrg = () => lsSet(PKEY, PRG);
+const upLevels = up => Object.values(up || {}).reduce((a, v) => a + (+v || 0), 0);
+const ePow = (m, up) => 1 + EPOW_MISSION * m + EPOW_UPG * upLevels(up);
 /* Gespeichert wird nur der Fortschritt (Edelsteine, Schatzkammer, bestandene Missionen, Bestzeiten) – nicht der Stand einer Mission */
 lsSet(RKEY, null);
 let G = null;
@@ -349,7 +353,7 @@ const M = () => MISSIONS[G.m];
 
 function newRun(m) {
   const ms = MISSIONS[m], up = Object.assign({}, PRG.up), php = 100 + 25 * (up.hp || 0);
-  const g = {v:2, m, t:0, up, gems:0, seed:(Date.now() % 2147483646) + 1, gold:START_GOLD + 50 * (up.gold || 0), eg:START_GOLD, nid:1, units:[], queue:[], cons:{},
+  const g = {v:2, m, t:0, up, epow:ePow(m, up), gems:0, seed:(Date.now() % 2147483646) + 1, gold:START_GOLD + 50 * (up.gold || 0), eg:START_GOLD, nid:1, units:[], queue:[], cons:{},
     lv:{kaserne:0, bogner:0, stall:0, schmiede:0}, cnt:{mine:0, haus:0}, emine:0, econ:0, wave:0, eNext:null, eGap:0, paused:false, over:null, hold:false,
     base:{p:{hp:php, max:php, cd:1, gd:0}, e:{hp:ms.ehp, max:ms.ehp, cd:1, gd:0}}, kills:0, lost:0};
   if (up.bau) for (const k of BAU_START[up.bau - 1]) { if (BLD[k].max) g.cnt[k]++; else g.lv[k] = 1; }
@@ -390,7 +394,7 @@ function build(k) {
   G.gold -= n.cost; G.cons[k] = {t0:G.t, dur:n.time}; ui(true);
 }
 function spawn(t, s) {
-  const d = UNITS[t], arm = s === 1 && G.lv.schmiede >= 2 ? 1.2 : 1;
+  const d = UNITS[t], arm = s === 1 ? (G.lv.schmiede >= 2 ? 1.2 : 1) : (G.epow || 1);
   const u = {id:G.nid++, t, s, x:s === 1 ? baseFront('p') + 14 : baseFront('e') - 14, y:LANE0 + rnd() * (LANE1 - LANE0),
     hp:d.hp * arm, max:d.hp * arm, cd:rnd() * .4, at:-9, ph:rnd() * 6, mv:0};
   G.units.push(u); puff(u.x, u.y);
@@ -517,7 +521,7 @@ function ai(dt) {
   const mineDue = !G.econ && G.emine < EMINE_AT.length && G.t >= EMINE_AT[G.emine];
   if (mineDue && G.eg >= BLD.mine.cost) { G.eg -= BLD.mine.cost; G.econ = G.t + BLD.mine.time; }
   const held = G.units.filter(u => u.s === -1 && u.hold);
-  if (G.t >= 35 && held.length >= 3 + Math.floor(min)) for (const u of held) u.hold = false;
+  if (G.t >= 40 && held.length >= 3 + Math.floor(min)) for (const u of held) u.hold = false;
   if (G.t < m.first || mineDue) return;   // für fällige Mine sparen
   if (!G.eNext) G.eNext = aiPick();
   G.eGap -= dt;
@@ -1287,7 +1291,7 @@ function buy(k) {
 function brief(m) {
   const ms = MISSIONS[m];
   openSheet('<p class="lead" style="margin-bottom:0">Mission ' + (m + 1) + ' von ' + MISSIONS.length + ' · ' + ms.sub + '</p><div class="big" style="font-size:26px">' + ms.name + '</div><p class="lead">' + ms.goal + '</p>'
-    + '<div class="chips c"><span class="chip"><small>Gegner</small>' + BASES[ms.eb].name + ' · ' + ms.ehp + '</span><span class="chip"><small>Gegner-Gold</small>' + String(BASE_INC + (ms.einc || 0)).replace('.', ',') + '/s</span><span class="chip"><small>Dein Lager</small>' + (100 + 25 * (PRG.up.hp || 0)) + '</span></div>'
+    + '<div class="chips c"><span class="chip"><small>Gegner</small>' + BASES[ms.eb].name + ' · ' + ms.ehp + '</span><span class="chip"><small>Gegner-Gold</small>' + String(BASE_INC + (ms.einc || 0)).replace('.', ',') + '/s</span>' + (ePow(m, PRG.up) > 1 ? '<span class="chip"><small>Gegner-Stärke</small>+' + Math.round((ePow(m, PRG.up) - 1) * 100) + ' %</span>' : '') + '<span class="chip"><small>Dein Lager</small>' + (100 + 25 * (PRG.up.hp || 0)) + '</span></div>'
     + '<div class="ghead" style="text-align:center;margin-left:0">Gegner</div><div class="chips c">' + [...new Set(ms.pool.map(p => p[1]))].map(t => '<span class="chip">' + icon('u', t, -1, 28, 24) + UNITS[t].short + '</span>').join('') + '</div>'
     + '<button class="btn primary" data-act="start" data-m="' + m + '">Starten</button>', ms.name);
 }
