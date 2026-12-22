@@ -774,6 +774,19 @@ h2.printonly-h{display:none}
 .wbadge{font-weight:700;font-size:14px;color:var(--rim);background:var(--rim-soft);border-radius:99px;padding:4px 10px;font-variant-numeric:tabular-nums}
 .rcard .ctrl label{min-height:44px}
 .giswitch{cursor:pointer}
+/* Platzhalter (neues Gericht ohne Zutaten), 22.12.2026 */
+.psearch .newopt{margin-top:8px;border-style:dashed;border-color:var(--basil)}
+.psearch .newopt .oic{--tc:var(--basil)}
+.psearch .newopt .grow{color:var(--basil)}
+.daychoice{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px}
+.daychoice .btn{min-height:56px;font-size:17px;width:100%}
+.badge.noings{background:transparent;border:1.5px dashed var(--speckle);color:var(--speckle)}
+.emptybox{display:flex;flex-direction:column;gap:2px;margin-top:12px;padding:4px 12px}
+.emptyrow{display:flex;align-items:center;gap:10px;min-height:44px;width:100%;text-align:left;color:var(--tomato);font-size:14px}
+.emptyrow b{flex:none;color:var(--rim);font-size:14px}
+.emptyrow + .emptyrow{border-top:1px solid var(--line)}
+.toast.wrap{white-space:normal;line-height:1.3;width:max-content}
+.toast.wrap span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
 </style>
 </head>
@@ -2250,7 +2263,7 @@ const EP = (function () {
     const laneRank = { MAIN: 0, LUNCH: 1, CAKE: 2, EXTRA: 3, SIDE: 3 };
     const cooks = live(db.plan).filter(p => p.type === 'COOK' && p.date >= from && p.date <= to)
       .sort((a, b) => a.date.localeCompare(b.date) || laneRank[laneOf(a)] - laneRank[laneOf(b)]);
-    const names = [], warnings = [], units = [];
+    const names = [], warnings = [], units = [], empty = [];
     cooks.forEach(p => {
       const r = recipes.get(p.recipeId);
       if (!r) return;
@@ -2258,14 +2271,14 @@ const EP = (function () {
       const list = (r.ingredients || []).filter(x => ings.has(x.ingredientId));   // (Wasser zählt hier mit: Rezept hat Zutaten)
       if (!list.length) {
         const w = `Für „${r.name}“ sind keine Zutaten hinterlegt.`;
-        if (!warnings.includes(w)) warnings.push(w);
+        if (!warnings.includes(w)) { warnings.push(w); empty.push({ id: r.id, name: r.name }); }
       }
       const f = planFactor(p, r) * guestFactor(p, r, db.settings);   // Kuchen in anderer Backform, Gäste
       (r.ingredients || []).forEach((x, k) => {
         if (ings.has(x.ingredientId) && !neverShop(ings.get(x.ingredientId))) units.push({ key: p.id + '|' + k, pid: p.id, k, recipeId: p.recipeId, recipe: r.name, cooked: !!p.cookedAt, ingId: x.ingredientId, quantity: x.quantity == null || f === 1 ? x.quantity : roundScaled(x.quantity * f, x.unit), unit: x.unit, date: p.date });
       });
     });
-    return { names, warnings, units, ings };
+    return { names, warnings, units, ings, empty };
   }
   /* älteren Stand (ein Zeitraum mit checkedKeys/extraItems) übernehmen – gleiches Ergebnis auf jedem Gerät */
   function migrateShopping(old, db) {
@@ -2370,7 +2383,7 @@ const EP = (function () {
     const carry = from <= today && today <= to;
     // Übertrag nur aus den letzten 7 Tagen – und nie von vor dem Tag, an dem die Liste komplett geleert wurde
     const carryFrom = [addDays(today, -7), st.carryFrom || ''].sort().pop();
-    const main = shopUnits(db, from, to), ings = main.ings, names = main.names, warnings = main.warnings;
+    const main = shopUnits(db, from, to), ings = main.ings, names = main.names, warnings = main.warnings, empty = main.empty;
     let units = main.units.filter(u => !on('removed', u));
     if (carry && carryFrom < from) {
       units = units.concat(shopUnits(db, carryFrom, addDays(from, -1)).units
@@ -2458,7 +2471,7 @@ const EP = (function () {
     const pantry = rows.filter(r => r.source === 'VORRAT').sort((a, b) => cmpDe(a.name, b.name))
       .map(r => ({ key: r.key, ingId: r.ingId, units: r.units, name: r.name, checked: r.checked, carry: r.carry, dishes: r.dishes, parts: r.parts, extras: r.extras }));
     return { from, to, recipes: names, market, marketGroups, supermarket, drogerie, pantry, extraItems: extras, warnings,
-      removedCount: removedIngs.size, stores, marketToday, carried: rows.filter(r => r.carry && !r.checked).length };
+      removedCount: removedIngs.size, stores, marketToday, empty, carried: rows.filter(r => r.carry && !r.checked).length };
   }
   /* Text zum Teilen/Kopieren: nur die offenen Zutaten, eine pro Zeile – ohne Überschrift, Gerichte oder Kategorien
      (so lässt es sich z. B. direkt in die Erinnerungen einfügen). Vorrat und Hinweise bleiben weg. */
@@ -3801,6 +3814,23 @@ function newRecipe(name, kind) {
     servings: kind === 'CAKE' ? 12 : db.settings.portionsPerDay, daysOverride: null, sortOrder: max + 1, notes: '', instructions: '',
     prepTimeMinutes: null, tags: [], archivedAt: null, deleted: false, images: [], ingredients: [] });
 }
+/* Platzhalter: neues Gericht nur mit Namen direkt beim Einplanen. Ohne Zutaten bleibt es außerhalb der Rotation
+   („Füllen“ soll keine leeren Gerichte einplanen); beim ersten Speichern mit Zutaten kommt es dazu (saveEdit).
+   days: Hauptgericht für 1–3 Tage → Portionen = Tage × Portionen pro Tag. */
+let lastPlaceholder = null;   // { id, name, t } – für Hinweis und Rückgängig direkt nach dem Einplanen
+function newPlaceholder(name, kind, days) {
+  const r = newRecipe(name, kind);
+  r.inRotation = false; r.placeholder = true;
+  if (days && (kind === 'MAIN' || kind === 'SPECIAL')) r.servings = days * db.settings.portionsPerDay;
+  db.recipes.push(r);
+  lastPlaceholder = { id: r.id, name: r.name, t: Date.now() };
+  return r;
+}
+function takePlaceholder() {   // einmal abholen (nur unmittelbar nach dem Anlegen gültig)
+  const p = lastPlaceholder && Date.now() - lastPlaceholder.t < 5000 ? lastPlaceholder : null;
+  lastPlaceholder = null; return p;
+}
+const placeholderMsg = name => `„${name}“ eingeplant. Noch ohne Zutaten – es kommt nichts auf die Einkaufsliste.`;
 /* Schnellerfassung – liefert {added, restored, skipped} */
 function quickAdd(lines, kind) {
   const res = { added: 0, restored: 0, skipped: 0 };
@@ -4017,9 +4047,10 @@ let recipeFilter = { q: '', status: 'all', tag: '', kind: 'MAIN' };
 function notify(t, undo) {
   const el = $('#toast');
   el.innerHTML = `<span>${esc(t)}</span>${undo ? '<button class="undo" type="button">Rückgängig</button>' : ''}`;
-  el.classList.toggle('act', !!undo); el.classList.add('on');
+  const long = t.length > 44;   // längere Hinweise umbrechen statt abschneiden
+  el.classList.toggle('act', !!undo); el.classList.toggle('wrap', long); el.classList.add('on');
   if (undo) $('.undo', el).onclick = () => { el.classList.remove('on', 'act'); clearTimeout(el._t); undo(); };
-  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on', 'act'), undo ? 6000 : 2400);
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on', 'act'), (undo ? 6000 : 2400) + (long ? 2000 : 0));
 }
 function daysLabel(n) { return n + ' ' + (n === 1 ? 'Tag' : 'Tage'); }
 function rangeLabel(dates) {
@@ -4249,23 +4280,53 @@ function recipePickSheet(title, onPick, kind, opts) {
   const pickHtml = () => {
     const rot = EP.ROTATES(cur), all = !rot || !!LS.get('ep_showPaused');
     const every = liveRecipes().filter(r => EP.laneOf(r) === cur);
-    const list = every.filter(r => all || r.inRotation).sort((a, b) => (!!b.favorite - !!a.favorite) || (rot ? b.inRotation - a.inRotation : 0) || a.name.localeCompare(b.name, 'de'));
+    const list = every.filter(r => all || r.inRotation || r.placeholder).sort((a, b) => (!!b.favorite - !!a.favorite) || (rot ? b.inRotation - a.inRotation : 0) || a.name.localeCompare(b.name, 'de'));
     const rows = list.map(r => `<button class="opt" data-id="${r.id}"><span class="grow"><span class="serif" style="font-size:17px">${r.favorite ? '<span class="favstar" aria-label="Favorit">★</span> ' : ''}${esc(r.name)}</span>
-      <small>${[recipeInfo(r, opts), cur === 'MAIN' ? daysLabel(daysOf(r)) : ''].filter(Boolean).join(' · ')}${EP.inSeason(r, m) ? '' : ' · außerhalb der Saison (' + EP.seasonLabel(r) + ')'}</small></span></button>`).join('');
-    const empty = !every.length ? `Noch keine ${esc(LANE_LABEL[cur])}-Rezepte angelegt.`
+      <small>${[recipeInfo(r, opts), cur === 'MAIN' ? daysLabel(daysOf(r)) : '', r.ingredients.length ? '' : 'ohne Zutaten'].filter(Boolean).join(' · ')}${EP.inSeason(r, m) ? '' : ' · außerhalb der Saison (' + EP.seasonLabel(r) + ')'}</small></span></button>`).join('');
+    const empty = !every.length ? `Noch keine ${esc(LANE_LABEL[cur])}-Rezepte – Namen oben eintippen.`
       : `Keine ${esc(LANE_LABEL[cur])}-Rezepte in der Rotation – Schalter oben einschalten, um die übrigen zu sehen.`;
-    return rows || `<p class="empty">${empty}</p>`;
+    return rows || `<p class="empty" id="pempty">${empty}</p>`;
   };
   const toggleHtml = () => EP.ROTATES(cur) ? `<label class="row pausetog"><span class="grow">Auch Rezepte außerhalb der Rotation</span>
       <span class="switch"><input type="checkbox" id="pt" ${LS.get('ep_showPaused') ? 'checked' : ''} aria-label="Auch Rezepte außerhalb der Rotation anzeigen"><i></i></span></label>` : '';
   openSheet(`<h2>${esc(title)}</h2>
     ${kinds ? `<div class="seg ${kinds.length > 4 ? 'seg5' : 'seg4'} kind-seg" id="pk">${kinds.map(k => `<button data-k="${k}" aria-pressed="${k === cur}">${segLbl(DISH_LABEL[k])}</button>`).join('')}</div>` : ''}
     <div id="ptw">${toggleHtml()}</div>
-    <div class="psearch"><input class="in" id="ps" type="search" placeholder="Rezept suchen" autocomplete="off" enterkeyhint="search"></div>
+    <div class="psearch"><input class="in" id="ps" type="search" placeholder="Suchen oder neues Gericht" autocomplete="off" enterkeyhint="done">
+      <button class="opt newopt hidden" id="pnew" type="button"><span class="oic">${ICON.oplus || '+'}</span><span class="grow"><span id="pnew-t"></span><small>Neu · noch ohne Zutaten</small></span></button></div>
     <div class="pick" id="pl">${pickHtml()}</div>`, el => {
     // Suchfeld beim Tippen oben im Blatt, Treffer direkt darunter (über der Tastatur)
     const toTop = () => setTimeout(() => { const ps = $('#ps', el), g = $('.grab', el); if (ps) el.scrollTop = Math.max(0, ps.parentNode.offsetTop - (g ? g.offsetHeight : 0)); }, 60);
-    const filter = () => { const q = $('#ps', el).value.toLowerCase(); $$('#pl .opt', el).forEach(b => b.classList.toggle('hidden', !b.textContent.toLowerCase().includes(q))); toTop(); };
+    const norm = t => String(t).trim().toLowerCase().replace(/\s+/g, ' ');
+    const filter = () => {
+      const q = $('#ps', el).value.toLowerCase(); $$('#pl .opt', el).forEach(b => b.classList.toggle('hidden', !b.textContent.toLowerCase().includes(q)));
+      // Name noch nicht vorhanden → als neues Gericht (Platzhalter) anbieten
+      const name = $('#ps', el).value.trim().replace(/\s+/g, ' '), nb = $('#pnew', el);
+      const exact = name && liveRecipes().some(r => EP.laneOf(r) === cur && norm(r.name) === norm(name));
+      nb.classList.toggle('hidden', name.length < 2 || exact);
+      const pe = $('#pempty', el); if (pe) pe.classList.toggle('hidden', !nb.classList.contains('hidden'));
+      $('#pnew-t', el).textContent = `„${name}“ neu einplanen`;
+      toTop();
+    };
+    $('#pnew', el).onclick = () => {
+      const name = $('#ps', el).value.trim().replace(/\s+/g, ' ').slice(0, 120); if (name.length < 2) return;
+      if (kinds) opts.onKind && opts.onKind(cur);
+      const ex = findRecipeByName(name);
+      if (ex && !ex.archivedAt) {   // gibt es schon (z. B. außerhalb der Rotation)
+        if (EP.laneOf(ex) !== cur) return notify(`„${ex.name}“ gibt es schon bei ${DISH_LABEL[EP.laneOf(ex)]}.`);
+        closeSheet(); return onPick(ex.id);
+      }
+      const done = days => {
+        closeSheet();
+        if (ex) { ex.archivedAt = null; EP.touch(ex); lastPlaceholder = null; return onPick(ex.id); }   // gelöschtes Rezept zurückholen
+        const r = newPlaceholder(name, cur, days);
+        onPick(r.id);
+        const ph = takePlaceholder(); if (ph) { persist(); notify(placeholderMsg(ph.name)); }   // ohne Rückgängig-Pfad (z. B. Entwurf)
+      };
+      if (cur !== 'MAIN' || ex) return done(null);
+      placeholderDaysSheet(name, done);
+    };
+    $('#ps', el).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const nb = $('#pnew', el); if (!nb.classList.contains('hidden')) nb.click(); } };
     $('#ps', el).onfocus = () => { toTop(); setTimeout(toTop, 400); };
     const bindList = () => { $$('#pl .opt', el).forEach(b => b.onclick = () => { if (kinds) opts.onKind && opts.onKind(cur); closeSheet(); onPick(b.dataset.id); }); filter(); };
     const bindToggle = () => { const t = $('#pt', el); if (t) t.onchange = () => { LS.set('ep_showPaused', t.checked); $('#pl', el).innerHTML = pickHtml(); bindList(); }; };
@@ -4279,9 +4340,17 @@ function recipePickSheet(title, onPick, kind, opts) {
     bindToggle(); bindList();
   });
 }
+/* Platzhalter: für wie viele Tage? (Hauptgericht) */
+function placeholderDaysSheet(name, then) {
+  const def = 2;
+  openSheet(`<h2>„${esc(name)}“</h2><p class="sub" style="margin-top:6px">Für wie viele Tage?</p>
+    <div class="daychoice">${[1, 2, 3].map(n => `<button class="btn${n === def ? ' primary' : ''}" data-n="${n}">${daysLabel(n)}</button>`).join('')}</div>`, el => {
+    $$('[data-n]', el).forEach(b => b.onclick = () => then(+b.dataset.n));
+  });
+}
 /* Aussehen der Menüpunkte: Symbol, Farbe und Gruppe (Reihenfolge) – aus dem Text abgeleitet, per o.icon/o.tone überschreibbar */
 const OPT_STYLE = [
-  [/^Kochansicht/, 'pot', 'rim', 0], [/^Backform/, 'cake', 'mustard', 0], [/^Als (gekocht|gebacken)/, 'check', 'basil', 0],
+  [/^Kochansicht/, 'pot', 'rim', 0], [/^Zutaten ergänzen/, 'pencil', 'basil', 0], [/^Backform/, 'cake', 'mustard', 0], [/^Als (gekocht|gebacken)/, 'check', 'basil', 0],
   [/^Tauschen/, 'swap', 'rim', 1], [/^Nächstes aus/, 'dice', 'rim', 1], [/^(Selbst wählen|Anderes Gericht)/, 'search', 'rim', 1],
   [/^Früher/, 'up', 'rim', 1, 1], [/^Später/, 'down', 'rim', 1, 1], [/verschieben$|^Verschieben/i, 'move', 'rim', 1],
   [/^Fixierung lösen/, 'unpin', 'rim', 1, 1], [/^Fixieren/, 'pin', 'rim', 1, 1], [/^Notiz/, 'pencil', 'rim', 1, 1],
@@ -4335,7 +4404,9 @@ function optionsSheet(title, sub, opts, chip) {
    Wiederhergestellte Einträge werden neu gestempelt, damit der Abgleich sie nicht überschreibt. */
 function undoable(fn) {
   const snap = draft ? null : { plan: deep(db.plan), rotation: deep(db.rotation) }; // im Entwurf kein Rückgängig
-  const msg = fn();
+  let msg = fn();
+  const ph = takePlaceholder();   // gerade als Platzhalter angelegt: eigener Hinweis, Rückgängig entfernt auch das Rezept
+  if (ph) { msg = placeholderMsg(ph.name); if (snap) snap.newRecipe = ph.id; }
   return change(msg, snap);
 }
 function restoreSnap(snap) {
@@ -4349,6 +4420,8 @@ function restoreSnap(snap) {
     });
     db[k].forEach(x => { if (!ids.has(x.id) && !x.deleted) EP.tomb(x); });
   });
+  const r = snap.newRecipe && recipeById(snap.newRecipe);
+  if (r && r.placeholder && !r.ingredients.length) EP.tomb(r);
 }
 
 /* ---------- Navigation ---------- */
@@ -4582,7 +4655,7 @@ function weekBlock(ws, today, showLane) {
         .some(x => x.type === 'COOK' && x.date < ws);
       const b = p.type === 'COOK' ? `<span class="badge cook">Kochtag${p.dayCount > 1 ? ` 1/${p.dayCount}` : ''}</span>`
         : `<span class="badge rest">Reste ${p.dayIndex}/${p.dayCount}</span>`;
-      body = `<div class="nm">${esc(r ? r.name : 'Gelöschtes Rezept')}</div><div class="tags">${b}${r && EP.laneOf(r) === 'SPECIAL' ? `<span class="badge special">${esc(DISH_LABEL.SPECIAL)}</span>` : ''}${p.portions && p.type === 'COOK' ? `<span class="badge guests">${p.portions} Port.</span>` : ''}${p.guests && p.type === 'COOK' ? `<span class="badge guests">👥 ${p.guests}</span>` : ''}${carry ? '<span class="badge">Übertrag</span>' : ''}
+      body = `<div class="nm">${esc(r ? r.name : 'Gelöschtes Rezept')}</div><div class="tags">${b}${r && EP.laneOf(r) === 'SPECIAL' ? `<span class="badge special">${esc(DISH_LABEL.SPECIAL)}</span>` : ''}${p.type === 'COOK' && r && !r.ingredients.length && d >= today ? '<span class="badge noings">Ohne Zutaten</span>' : ''}${p.portions && p.type === 'COOK' ? `<span class="badge guests">${p.portions} Port.</span>` : ''}${p.guests && p.type === 'COOK' ? `<span class="badge guests">👥 ${p.guests}</span>` : ''}${carry ? '<span class="badge">Übertrag</span>' : ''}
         ${p.status === 'DONE' && p.type === 'COOK' ? '<span class="badge done">Gekocht</span>' : ''}</div>`;
     }
     const laneLines = ['LUNCH', 'CAKE'].map(l => {
@@ -4790,6 +4863,7 @@ function dayActions(d) {
     const r = recipeById(p.recipeId);
     if (p.status !== 'DONE') opts.push({ label: 'Als gekocht markieren', run: () => undoable(() => { markCooked(p.blockId); return 'Als gekocht markiert.'; }) });
     if (r && (r.instructions || r.ingredients.length)) opts.push({ label: 'Kochansicht öffnen', run: () => openCook(r.id) });
+    if (r && !r.ingredients.length) opts.push({ label: 'Zutaten ergänzen', run: () => openEdit(r.id) });
     if (r && p.type === 'COOK' && d >= today) { opts.push(portionOpt(p)); opts.push(guestOpt(p)); }
     else if (r && p.type === 'LEFTOVER' && d >= today) { const c = blockEntries(p.blockId).find(x => x.type === 'COOK'); if (c && c.date >= today) opts.push(portionOpt(c)); }
     if (d >= today) {
@@ -4979,7 +5053,8 @@ function vShop() {
     <p class="sub shopfor">${!list.recipes.length ? 'In diesem Zeitraum ist nichts gekocht geplant.' : 'Für: ' + esc(list.recipes.join(', '))}</p>
 
 `,
-    list: `    ${list.warnings.length ? `<ul class="box warnbox" style="margin-top:12px">${list.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
+    list: `    ${(list.empty || []).length ? `<div class="box warnbox emptybox noprint">${list.empty.map(x => `<button class="emptyrow" data-act="edit" data-arg="${x.id}"><span class="grow">„${esc(x.name)}“ hat noch keine Zutaten</span><b>Ergänzen ›</b></button>`).join('')}</div>`
+      : list.warnings.length ? `<ul class="box warnbox" style="margin-top:12px">${list.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
     <div class="shopcols">
     ${list.market.length ? `<section class="shopsec box">${head('MARKT', 'Markt', list.market.length)}${marketHtml}</section>` : ''}
     ${list.supermarket.length ? `<section class="shopsec box">${head('SUPERMARKT', 'Supermarkt')}${groups(list.supermarket)}</section>` : ''}
@@ -5114,14 +5189,14 @@ function vRecipes() {
     ${tags.length ? `<div class="chips">${tags.map(t => `<button class="chip" data-act="rtag" data-arg="${esc(t)}" aria-pressed="${recipeFilter.tag === t}">${esc(t)}</button>`).join('')}</div>` : ''}` : ''}
     <div class="rlist">${list.map(r => {
       const n = daysOf(r), ck = coverKey(r);
-      return `<div class="rcard ${r.inRotation || !rot ? '' : 'paused'}">
+      return `<div class="rcard ${r.inRotation || !rot || r.placeholder ? '' : 'paused'}">
         <div class="rtop"><button class="head" data-act="edit" data-arg="${r.id}">
           ${ck ? `<img class="thumb" data-img="${ck}" data-thumb="1" alt="">` : ''}
           <span class="grow"><span class="nm" style="display:block">${esc(r.name)}</span>
-          <span class="meta" style="display:block">${kind === 'MAIN' ? `${r.servings} Portionen = ${daysLabel(n)}${r.daysOverride ? ' (fest)' : ''}` : `${r.servings} ${kind === 'CAKE' ? 'Stücke' : 'Portionen'}`}${r.ingredients.length ? `, ${r.ingredients.length} ${r.ingredients.length === 1 ? 'Zutat' : 'Zutaten'}` : ''}${EP.seasonLabel(r) ? `<br>Saison: ${EP.seasonLabel(r)}` : ''}${sortMeta(r, mode, stats)}</span></span>
+          <span class="meta" style="display:block">${kind === 'MAIN' ? `${r.servings} Portionen = ${daysLabel(n)}${r.daysOverride ? ' (fest)' : ''}` : `${r.servings} ${kind === 'CAKE' ? 'Stücke' : 'Portionen'}`}${r.ingredients.length ? `, ${r.ingredients.length} ${r.ingredients.length === 1 ? 'Zutat' : 'Zutaten'}` : ', noch ohne Zutaten'}${EP.seasonLabel(r) ? `<br>Saison: ${EP.seasonLabel(r)}` : ''}${sortMeta(r, mode, stats)}</span></span>
         </button>${favBtn(r)}</div>
         ${rot ? `<div class="ctrl">
-          <label><span class="switch"><input type="checkbox" data-rot="${r.id}" ${r.inRotation ? 'checked' : ''} aria-label="In Rotation"><i></i></span>${r.inRotation ? 'In Rotation' : 'Pausiert'}</label>
+          <label><span class="switch"><input type="checkbox" data-rot="${r.id}" ${r.inRotation ? 'checked' : ''} aria-label="In Rotation"><i></i></span>${r.inRotation ? 'In Rotation' : r.placeholder ? 'Platzhalter' : 'Pausiert'}</label>
           ${r.weight > 1 ? `<span class="wbadge" title="Häufigkeit in der Rotation">×${r.weight}</span>` : ''}
         </div>` : ''}</div>`;
     }).join('') || (all.length ? '<p class="empty">Keine Treffer.</p>' : `<div class="empty"><p class="serif">${{ MAIN: 'Dein Fundus ist leer', LUNCH: 'Noch keine Mittagsgerichte', CAKE: 'Noch keine Kuchen', SIDE: 'Noch keine Beilagen', SPECIAL: 'Noch nichts Besonderes' }[kind]}</p>
@@ -5475,11 +5550,16 @@ function saveEdit() {
   const old = recipeById(r.id);
   if (old) Object.assign(old, r); else db.recipes.push(r);
   const target = old || r;
+  let joined = false;
+  if (target.placeholder && target.ingredients.length) {   // Platzhalter ist jetzt ein richtiges Rezept
+    delete target.placeholder;
+    if (EP.ROTATES(EP.laneOf(target)) && !target.inRotation && !e.rotTouched) { target.inRotation = true; joined = true; }
+  }
   EP.touch(target);
   EP.syncRecipeIntoCycles(db, target, rng);
   editState = null;
   route = stack.pop() || { name: 'recipes' };
-  change('Gespeichert.');
+  change(joined ? 'Gespeichert · jetzt in der Rotation.' : 'Gespeichert.');
 }
 
 /* ---------- Kochansicht (Phase 3) ---------- */
@@ -7163,6 +7243,7 @@ const BIND = {
   },
   edit: m => {
     $$('input,textarea,select', m).forEach(el => el.addEventListener('input', () => { if (editState) editState.dirty = true; }));
+    const rot = $('#e-rot', m); if (rot) rot.addEventListener('change', () => { if (editState) editState.rotTouched = true; });
     growSteps();
     const refreshRow = el => {
       const rowEl = el.closest('[data-row]');
