@@ -4635,7 +4635,8 @@ function renderSpiele(){
     + card('openUno()', 'var(--coral)', '🎴', 'Uno-Punktetracker', 'Rundenweise zählen bis zum Ziel', r.uno)
     + card('openPoker()', 'var(--violet)', '🃏', 'Poker-Assistent', 'Gewinnwahrscheinlichkeit live berechnen', r.poker)
     + card("location.href='krieger.html'", 'var(--yellow)', '⚔️', 'Strichkrieger', 'Strategie · Missionen gegen den Computer', '')
-    + card("location.href='wannwars.html'", 'var(--mint)', '⏳', 'Wann war’s?', 'Jahreszahlen raten · jeder am eigenen Handy', r.wannwars);
+    + card("location.href='wannwars.html'", 'var(--mint)', '⏳', 'Wann war’s?', 'Jahreszahlen raten · jeder am eigenen Handy', r.wannwars)
+    + card("location.href='factorygame.html'", 'var(--blue)', '🏭', 'factorygame', 'Fabriken bauen · Bänder, Strom, Forschung', '');
   const recent = gamesSorted(G.games).slice(0, 3);
   $id('recent-box').innerHTML = recent.length ? `<div class="sect">Zuletzt gespielt</div>${recent.map(histRow).join('')}` : '';
 }
