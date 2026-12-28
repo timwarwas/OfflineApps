@@ -787,6 +787,15 @@ h2.printonly-h{display:none}
 .emptyrow + .emptyrow{border-top:1px solid var(--line)}
 .toast.wrap{white-space:normal;line-height:1.3;width:max-content}
 .toast.wrap span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* Kaufrhythmus (Vorschläge bearbeiten), 28.12.2026 */
+.rhythm{display:flex;flex-direction:column;margin-top:4px}
+.rhrow{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 0}
+.rhrow + .rhrow{border-top:1px solid var(--line)}
+.rhrow .grow{min-width:0}
+.rhrow b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rhrow small{display:block;color:var(--speckle);font-size:13px;margin-top:2px}
+.rhrow.due b{color:var(--basil)}
+.rhrow .xdel{flex:none;min-width:44px;min-height:44px}
 
 </style>
 </head>
@@ -2171,38 +2180,83 @@ const EP = (function () {
     return out.map(k => k.startsWith('S:') ? { key: k, label: secs.get(k.slice(2)).name, section: true, id: k.slice(2) } : { key: k, label: CAT[k].label, section: false });
   }
 
-  /* ---------- Vorschläge für zusätzliche Artikel: häufig gekauft und „wieder fällig“ ----------
-     stats = { <normierter Name>: { t: Anzeigename, d: [ISO-Daten, je Tag einmal, max. 12], hidden?: true } } */
-  function recordExtra(stats, text, date) {
+  /* ---------- Vorschläge für zusätzliche Artikel: Kaufrhythmus je Produkt ----------
+     stats = { <normierter Name>: { t: Anzeigename, d: [Kauftage ISO, je Tag einmal, max. 24], a?: zuletzt eingetragen, hidden?: true } }
+     Kauftag = Tag, an dem der Artikel abgehakt wurde (seit 28.12.2026; ältere Einträge: Tag des Eintragens). */
+  const STAT_MAX = 24;
+  const putStat = (stats, text, fn, rename) => {   // rename: Anzeigename übernehmen (beim Eintragen)
     const n = normExtra(text); if (!n) return stats;
     const o = Object.assign({}, stats), e = Object.assign({ d: [] }, o[n]);
-    e.t = String(text).trim(); delete e.hidden;
-    if (!e.d.includes(date)) e.d = e.d.concat(date).sort().slice(-12);
-    o[n] = e; return o;
+    if (!e.t || rename) e.t = String(text).trim();
+    fn(e); o[n] = e; return o;
+  };
+  /* älteres Format: Tag zählt als Kauf (Übernahme vorhandener Einträge) */
+  function recordExtra(stats, text, date) {
+    return putStat(stats, text, e => { delete e.hidden; if (!e.d.includes(date)) e.d = e.d.concat(date).sort().slice(-STAT_MAX); }, true);
   }
-  /* Tippfehler korrigiert: Kauftag vom alten Begriff auf den neuen übertragen */
+  /* eingetragen: Name merken, wieder einblenden – ein Kauf ist es erst beim Abhaken */
+  function noteExtra(stats, text, date) {
+    return putStat(stats, text, e => { delete e.hidden; e.a = date; }, true);
+  }
+  /* abgehakt (on) bzw. wieder aufgehakt (Kauf von heute zurücknehmen) */
+  function buyExtra(stats, text, date, on) {
+    if (on === false) {
+      const n = normExtra(text), e = stats && stats[n];
+      if (!e || !(e.d || []).includes(date)) return stats;
+      const o = Object.assign({}, stats); o[n] = Object.assign({}, e, { d: e.d.filter(x => x !== date) }); return o;
+    }
+    return putStat(stats, text, e => { if (!e.d.includes(date)) e.d = e.d.concat(date).sort().slice(-STAT_MAX); });
+  }
+  /* Tippfehler korrigiert: Eintrag auf den neuen Begriff übertragen */
   function renameExtra(stats, oldText, newText, date) {
     const o = Object.assign({}, stats), n = normExtra(oldText);
     if (n && n !== normExtra(newText) && o[n]) {
       const e = Object.assign({}, o[n]); e.d = (e.d || []).filter(x => x !== date);
-      if (e.d.length) o[n] = e; else delete o[n];
+      if (e.d.length) { if (e.a === date) delete e.a; o[n] = e; } else delete o[n];
     }
-    return recordExtra(o, newText, date);
+    return noteExtra(o, newText, date);
   }
   const dayDiff = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 864e5);
-  /* liefert [{ text, n, due, every }] – fällige zuerst (nach Überfälligkeit), dann die häufigsten */
+  const median = a => { const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  /* Kaufrhythmus eines Produkts: Median der letzten 8 Abstände (ein ausgelassener oder doppelter Einkauf verzieht nichts).
+     due: nächster Kauf bis heute + Vorlauf (20 % des Intervalls, max. 3 Tage); stale: seit über 3 Intervallen (mind. +3 Wochen) nicht gekauft. */
+  function extraRhythm(e, today) {
+    const d = [...new Set((e && e.d) || [])].filter(x => x <= today).sort(), n = d.length;
+    const last = n ? d[n - 1] : null, since = last ? dayDiff(last, today) : null;
+    const gaps = []; for (let i = 1; i < n; i++) { const g = dayDiff(d[i - 1], d[i]); if (g >= 1) gaps.push(g); }
+    const every = gaps.length ? Math.max(1, median(gaps.slice(-8))) : null;
+    const lead = every ? Math.min(3, Math.round(every * 0.2)) : 0;
+    const stale = !!(every && since > Math.max(every * 3, every + 21));
+    const due = !!(every && !stale && since >= every - lead);
+    const next = every ? addDays(last, Math.round(every)) : null;
+    return { n, last, since, every, gaps: gaps.length, next, due, stale, ratio: every ? since / every : 0 };
+  }
+  /* liefert [{ text, n, due, every, since, next, last, added }]:
+     1. fällig (nach Überfälligkeit im Verhältnis zum Intervall), 2. als Nächstes fällig, 3. einmal gekauft bzw. kürzlich
+     eingetragen (neueste zuerst), 4. lange nicht mehr gekauft */
   function extraSuggestions(stats, today, exclude, max) {
     const out = [];
     Object.entries(stats || {}).forEach(([k, e]) => {
-      if (!e || e.hidden || !e.d || !e.d.length || (exclude && exclude.has(k))) return;
-      const d = e.d.slice().sort(), n = d.length, last = d[n - 1], since = dayDiff(last, today);
-      const every = n >= 2 ? dayDiff(d[0], last) / (n - 1) : null;
-      const due = !!(every && every >= 1 && since >= every * 0.8);
-      const ratio = every ? since / every : 0;
-      const score = (due ? 1000 + Math.min(ratio, 3) * 100 : 0) + n * 10 - Math.min(since, 120) / 12;
-      out.push({ text: e.t || k, n, due, every: every ? Math.round(every) : null, score });
+      if (!e || e.hidden || (exclude && exclude.has(k))) return;
+      const r = extraRhythm(e, today), added = e.a && e.a <= today ? e.a : null;
+      const seen = [r.last, added].filter(Boolean).sort().pop();
+      if (!seen || (!r.every && dayDiff(seen, today) > 60)) return;   // nie gekauft und lange nicht eingetragen
+      const score = r.due ? 4e6 + Math.min(r.ratio, 9) * 1e5
+        : r.every && !r.stale ? 3e6 - dayDiff(today, r.next) * 100 + r.n
+        : !r.stale ? 2e6 - dayDiff(seen, today) * 100 + r.n
+        : 1e6 - r.since;
+      out.push({ text: e.t || k, n: r.n, due: r.due, every: r.every ? Math.round(r.every) : null, since: r.since, next: r.next, last: r.last, added, stale: r.stale, score });
     });
-    return out.sort((a, b) => b.score - a.score).slice(0, max || 8);
+    return out.sort((a, b) => b.score - a.score || a.text.localeCompare(b.text, 'de')).slice(0, max || 8);
+  }
+  /* „alle 5 Tage“, „alle 2 Wochen“, „jeden Monat“ */
+  function everyLabel(days) {
+    if (!days) return '';
+    if (days === 1) return 'täglich';
+    if (days === 7) return 'jede Woche';
+    if (days < 14) return `alle ${days} Tage`;
+    if (days < 56) { const w = Math.round(days / 7); return w === 1 ? 'jede Woche' : `alle ${w} Wochen`; }
+    const m = Math.round(days / 30); return m === 1 ? 'jeden Monat' : `alle ${m} Monate`;
   }
 
   /* ---------- Backformen (Kuchen) ----------
@@ -2746,7 +2800,7 @@ const EP = (function () {
     manualPickEntry, resetRotation, syncRecipeIntoCycles, cycleProgress,
     nextFreeDates, layoutDraft, fillWeek,
     UNITS, UNIT_ORDER, dimOf, fmtNum, sumAmounts,
-    CATEGORIES, CAT, neverShop, prepPhrases, prepClauses, prepAssign, categorySource, extraCategory, STORE_KINDS, liveStores, storeById, storeFor, storeOrder, normExtra, sourceOf, guessCategory, buildShoppingList, shoppingText, recordExtra, renameExtra, parseExtra, extraParts, extraAmount, extraEditText, extraSuggestions, PAN_SHAPES, PAN_PRESETS, cleanPan, panArea, panFactor, panLabel, samePan, planFactor, roundScaled, shopUnits, migrateShopping, ensureShopping, shopMark, mergeShopping, pruneShopping,
+    CATEGORIES, CAT, neverShop, prepPhrases, prepClauses, prepAssign, categorySource, extraCategory, STORE_KINDS, liveStores, storeById, storeFor, storeOrder, normExtra, sourceOf, guessCategory, buildShoppingList, shoppingText, recordExtra, noteExtra, buyExtra, renameExtra, extraRhythm, everyLabel, parseExtra, extraParts, extraAmount, extraEditText, extraSuggestions, PAN_SHAPES, PAN_PRESETS, cleanPan, panArea, panFactor, panLabel, samePan, planFactor, roundScaled, shopUnits, migrateShopping, ensureShopping, shopMark, mergeShopping, pruneShopping,
     mergeDb, cleanRotation, releaseOrphans, normalizePlan, pruneTombstones, buildRecipeExport,
     parseAmount, parseRecipeImport, parseTimers, fmtClock, nameSimilar, similarRecipes,
   };
@@ -5026,8 +5080,12 @@ function vShop() {
       <span class="amt">${esc(q.amount || '')}</span>${q.extra ? `<button class="btn quiet small xdel" data-act="delextra" data-arg="${q.extra}" aria-label="Selbst hinzugefügt: ${esc(r.name)} löschen">✕</button>` : '<span class="xsp"></span>'}</div>`).join('')}</div>` : ''}`;
     })();
   const groups = gs => gs.map(g => `<p class="cat">${esc(g.label)}</p>${g.items.map(r => item(r, true)).join('')}`).join('');
-  const onList = new Set(list.extraItems.map(x => EP.normExtra(x.text)));
-  const sugg = EP.extraSuggestions(extraStats(), EP.todayISO(), onList, 8), recent = sugg.map(x => x.text);
+  // was schon auf der Liste steht (auch als Rezept-Zutat), wird nicht vorgeschlagen
+  const onList = new Set(list.extraItems.map(x => EP.normExtra(x.text)).concat(shopRows(list).map(r => EP.normExtra(r.name))));
+  const sugg = EP.extraSuggestions(extraStats(), EP.todayISO(), onList, recentEdit ? 40 : 8), recent = sugg.map(x => x.text);
+  // Kaufrhythmus je Produkt (Bearbeiten-Ansicht)
+  const rhythm = x => x.every ? `${EP.everyLabel(x.every)} · zuletzt ${agoLabel(x.last)}`
+    : x.last ? `einmal gekauft · ${agoLabel(x.last)}` : 'noch nicht abgehakt';
   const empty = !list.recipes.length && !list.extraItems.length;
   const anyStore = k => EP.liveStores(db.settings).some(x => x.kind === k);
   const storeChip = (k, lbl) => `<button class="storechip noprint" data-act="storepick" data-arg="${k}" aria-label="Geschäft für ${lbl} wählen">${list.stores[k] ? esc(list.stores[k].name) : anyStore(k) ? 'Ohne Geschäft' : 'Geschäft wählen'} ▾</button>`;
@@ -5068,12 +5126,13 @@ function vShop() {
       <div class="quick" style="margin-top:8px"><input class="in" id="extra" placeholder="z. B. 2 Packungen Feta" enterkeyhint="done" autocomplete="off"><button class="btn primary" data-act="addextra" aria-label="Hinzufügen">+</button></div>
     </section>
 `,
-    sugg: recent.length ? `<section class="shopsec box noprint suggbox${suggFolded() ? ' folded' : ''}">${recent.length ? `<div class="recenthead"><span class="hint">${suggFolded() ? `Vorschläge (${recent.length})` : recentEdit ? 'Antippen zum Entfernen' : 'Vorschläge'}</span>
+    sugg: recent.length ? `<section class="shopsec box noprint suggbox${suggFolded() ? ' folded' : ''}">${recent.length ? `<div class="recenthead"><span class="hint">${suggFolded() ? `Vorschläge (${recent.length})` : recentEdit ? 'Kaufrhythmus' : 'Vorschläge'}</span>
         ${suggFolded() ? '' : `<button class="btn quiet small" data-act="recentedit">${recentEdit ? 'Fertig' : 'Bearbeiten'}</button>`}
         <button class="foldbtn" data-act="suggfold" aria-expanded="${!suggFolded()}" aria-label="Vorschläge ${suggFolded() ? 'aufklappen' : 'einklappen'}">${suggFolded() ? '+' : '−'}</button></div>
-      ${suggFolded() ? '' : `<div class="chips recentx${recentEdit ? ' editing' : ''}">${recent.map(t => recentEdit
-        ? `<button class="chip" data-act="recentdel" data-arg="${esc(t)}" aria-label="${esc(t)} aus den Vorschlägen entfernen">✕ ${esc(t)}</button>`
-        : (x => `<button class="chip${x.due ? ' due' : ''}" data-act="recentx" data-arg="${esc(t)}" aria-label="${esc(t)} hinzufügen${x.due ? `, wieder fällig (etwa alle ${x.every} Tage)` : x.n > 1 ? `, ${x.n}-mal gekauft` : ''}">${x.due ? '↻' : '+'} ${esc(t)}</button>`)(sugg.find(y => y.text === t))).join('')}</div>`}` : ''}</section>` : '',
+      ${suggFolded() ? '' : recentEdit
+        ? `<div class="rhythm recentx editing">${sugg.map(x => `<div class="rhrow${x.due ? ' due' : ''}"><span class="grow"><b>${x.due ? '↻ ' : ''}${esc(x.text)}</b><small>${esc(rhythm(x))}</small></span>
+          <button class="btn quiet small xdel" data-act="recentdel" data-arg="${esc(x.text)}" aria-label="${esc(x.text)} aus den Vorschlägen entfernen">✕</button></div>`).join('')}</div>`
+        : `<div class="chips recentx">${sugg.map(x => `<button class="chip${x.due ? ' due' : ''}" data-act="recentx" data-arg="${esc(x.text)}" aria-label="${esc(x.text)} hinzufügen, ${esc(x.due ? 'wieder fällig, ' + rhythm(x) : rhythm(x))}">${x.due ? '↻' : '+'} ${esc(x.text)}</button>`).join('')}</div>`}` : ''}</section>` : '',
     pantry: `    ${list.pantry.length ? `<details class="shopsec box"><summary>Vorrat prüfen (${list.pantry.length})</summary>${list.pantry.map(r => item(r, false)).join('')}</details>` : ''}
 `,
     actions: `    <div class="btns noprint">
@@ -6448,6 +6507,13 @@ function setExtraSource(name, src) {
 const xsrcSeg = name => `<div class="seg srcseg xsrcseg">${XSRC.map(([k, l]) => `<button data-act="xsrc" data-arg="${esc(EP.normExtra(name) + '|' + k)}" data-name="${esc(name)}" aria-pressed="${extraSourceOf(name) === k}">${l}</button>`).join('')}</div>`;
 /* ---------- Zusätzliche Artikel auf der Einkaufsliste ---------- */
 /* Verlauf der zusätzlichen Artikel; beim ersten Mal aus vorhandenen Einträgen und „zuletzt verwendet“ aufbauen */
+/* Abhaken = gekauft: Kauftag für den Kaufrhythmus merken (Aufhaken am selben Tag nimmt ihn zurück).
+   Rezept-Zutaten zählen nur bei Produkten, die auch selbst eingetragen werden (z. B. Milch). */
+function recordBuy(name, on, own) {
+  const st = extraStats(), n = EP.normExtra(name);
+  if (!n || (!own && !st[n])) return;
+  db.settings.extraStats = EP.buyExtra(st, name, EP.todayISO(), on); EP.touch(db.settings);
+}
 function extraStats() {
   if (db.settings.extraStats) return db.settings.extraStats;
   let st = {};
@@ -6477,7 +6543,7 @@ function addExtraItem(t) {
   }
   const rec = (db.settings.recentExtras || []).filter(x => EP.normExtra(x) !== n);
   db.settings.recentExtras = [p.name].concat(rec).slice(0, 12);   // ältere App-Fassungen lesen noch diese Liste
-  db.settings.extraStats = EP.recordExtra(extraStats(), p.name, today); EP.touch(db.settings);
+  db.settings.extraStats = EP.noteExtra(extraStats(), p.name, today); EP.touch(db.settings);   // Kauf zählt erst beim Abhaken
   Notes.extraAdded(res.amount ? `${res.name} (${res.amount})` : res.name);
   return res;
 }
@@ -7215,12 +7281,13 @@ const BIND = {
       const row = shopRows(curShopList()).find(r => r.key === c.dataset.check); if (!row) return;
       EP.shopMark(db, 'bought', row.units, c.checked);
       if (row.extras && row.extras.length) { const st = shopState(); st.extras.filter(x => row.extras.includes(x.id)).forEach(x => { x.checked = c.checked; EP.touch(x); }); EP.touch(st); }
+      recordBuy(row.name, c.checked, !!(row.extras && row.extras.length));
       persist(); strikeRow(c.closest('.item'), c.checked); updClean();
       if (shopOpen.has(row.key)) { const y = scrollY; rerender(); scrollTo(0, y); }
     });
     $$('[data-extra]', m).forEach(c => c.onchange = () => {
       const st = shopState(), x = st.extras.find(e => e.id === c.dataset.extra); if (!x) return;
-      x.checked = c.checked; EP.touch(x); EP.touch(st); persist(); strikeRow(c.closest('.item'), c.checked); updClean();
+      x.checked = c.checked; EP.touch(x); EP.touch(st); recordBuy(EP.extraParts(x).name, c.checked, true); persist(); strikeRow(c.closest('.item'), c.checked); updClean();
     });
     const ex = $('#extra', m); if (ex) ex.onkeydown = e => { if (e.key === 'Enter') ACT.addextra(); };
   },
