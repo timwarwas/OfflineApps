@@ -796,6 +796,10 @@ h2.printonly-h{display:none}
 .rhrow small{display:block;color:var(--speckle);font-size:13px;margin-top:2px}
 .rhrow.due b{color:var(--basil)}
 .rhrow .xdel{flex:none;min-width:44px;min-height:44px}
+/* Kochansicht direkt aus der Rezeptliste, 29.12.2026 */
+.rcookbtn{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;color:var(--rim);margin-top:-6px;border-radius:12px}
+.rcookbtn svg{width:24px;height:24px}
+.rcookbtn:active{background:var(--rim-soft)}
 
 </style>
 </head>
@@ -5173,6 +5177,10 @@ let favPinned = null;
 function favBtn(r) {
   return `<button class="favbtn" data-act="fav" data-arg="${r.id}" aria-pressed="${!!r.favorite}" aria-label="${r.favorite ? 'Kein Favorit mehr' : 'Als Favorit markieren'}">${r.favorite ? ICON.starOn : ICON.star}</button>`;
 }
+/* Direkt in die Kochansicht – auch für nicht eingeplante Rezepte (nur mit Inhalt) */
+function recipeCookBtn(r) {
+  return r.instructions || r.ingredients.length ? `<button class="rcookbtn" data-act="cook" data-arg="${r.id}" aria-label="${esc(r.name)} kochen – Kochansicht öffnen">${ICON.pot}</button>` : '';
+}
 /* Sortierung der Rezeptliste – Wahl gilt auf diesem Gerät */
 const SORT_MODES = {
   name: { label: 'Name (A–Z)', short: 'A–Z', sub: 'Favoriten oben' },
@@ -5253,7 +5261,7 @@ function vRecipes() {
           ${ck ? `<img class="thumb" data-img="${ck}" data-thumb="1" alt="">` : ''}
           <span class="grow"><span class="nm" style="display:block">${esc(r.name)}</span>
           <span class="meta" style="display:block">${kind === 'MAIN' ? `${r.servings} Portionen = ${daysLabel(n)}${r.daysOverride ? ' (fest)' : ''}` : `${r.servings} ${kind === 'CAKE' ? 'Stücke' : 'Portionen'}`}${r.ingredients.length ? `, ${r.ingredients.length} ${r.ingredients.length === 1 ? 'Zutat' : 'Zutaten'}` : ', noch ohne Zutaten'}${EP.seasonLabel(r) ? `<br>Saison: ${EP.seasonLabel(r)}` : ''}${sortMeta(r, mode, stats)}</span></span>
-        </button>${favBtn(r)}</div>
+        </button>${recipeCookBtn(r)}${favBtn(r)}</div>
         ${rot ? `<div class="ctrl">
           <label><span class="switch"><input type="checkbox" data-rot="${r.id}" ${r.inRotation ? 'checked' : ''} aria-label="In Rotation"><i></i></span>${r.inRotation ? 'In Rotation' : r.placeholder ? 'Platzhalter' : 'Pausiert'}</label>
           ${r.weight > 1 ? `<span class="wbadge" title="Häufigkeit in der Rotation">×${r.weight}</span>` : ''}
