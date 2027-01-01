@@ -937,6 +937,13 @@
   .gd-role.vil{color:var(--speckle)}
   .fchips button{min-width:44px}
   .st-wins small{font-size:12px}
+  /* Flip7: Punkteziel einstellbar (01.01.2027) */
+  button.f7-goalbtn{width:100%;font:inherit;color:inherit;text-align:left;min-height:52px;cursor:pointer}
+  button.f7-goalbtn:active{background:var(--rim-soft)}
+  .f7-goalv{display:flex;align-items:baseline;gap:10px}
+  .f7-goal-edit{font-size:14px;font-weight:600;color:var(--rim)}
+  .imp-count{margin-top:4px}
+  .impm-step button:disabled{opacity:.35}
   /* Spielerliste bearbeiten (01.01.2027) */
   .hdr-txt{flex-shrink:0;min-height:44px;min-width:44px;padding:0 10px;margin-right:-10px;background:none;border:0;color:var(--rim);font:600 16px var(--sans)}
   .hdr-txt.on{font-weight:700}
@@ -1259,6 +1266,14 @@
       <div class="sub">Wer spielt mit?</div>
     </div>
   </header>
+  <div class="field">
+    <label>Punkteziel <span class="tap-hint">– auf die Zahl tippen zum Eingeben</span></label>
+    <div class="stepper">
+      <button onclick="f7AdjustGoal(-50)" aria-label="Ziel 50 weniger">−</button>
+      <button class="val tapval" onclick="f7GoalPad()" aria-label="Punkteziel eingeben"><span id="f7-goal">200</span></button>
+      <button onclick="f7AdjustGoal(50)" aria-label="Ziel 50 mehr">+</button>
+    </div>
+  </div>
   <div class="player-input">
     <input id="name-input" type="text" placeholder="Name eingeben" autocomplete="off" enterkeyhint="done">
     <button class="add-btn" onclick="addPlayer()" aria-label="Spieler hinzufügen">+</button>
@@ -1278,10 +1293,10 @@
     </div>
   </header>
 
-  <div class="goalbar">
+  <button class="goalbar f7-goalbtn" onclick="f7GoalPad()" aria-label="Punkteziel ändern">
     <small>Ziel</small>
-    <b>200 Punkte</b>
-  </div>
+    <span class="f7-goalv"><b id="f7-goal-show">200 Punkte</b><span class="f7-goal-edit">Ändern</span></span>
+  </button>
 
   <div id="f7-banner"></div>
 
@@ -1322,6 +1337,7 @@
   </div>
   <div class="pchips" id="imp-setup-chips"></div>
   <div class="plist" id="imp-setup-list"></div>
+  <div class="impm-card imp-count"><div class="impm-row"><b>Imposter</b><span class="impm-step"><button onclick="impSetCount(-1)" id="imp-cnt-minus" aria-label="Weniger Imposter">−</button><span class="v" id="imp-cnt">1</span><button onclick="impSetCount(1)" id="imp-cnt-plus" aria-label="Mehr Imposter">+</button></span></div></div>
   <button class="primary" id="imp-next-btn" onclick="show('scr-imp-cat')" disabled>Weiter zur Kategorie</button>
   </div>
 </div>
@@ -2391,7 +2407,15 @@ const Push = (() => {
 })();
 </script>
 <script>
-const GOAL = 200;
+/* Flip7-Punkteziel: Einstellung im Spielstand (state.goal), Standard 200 */
+const F7_GOAL_DEF = 200, F7_GOAL_MIN = 50, F7_GOAL_MAX = 2000;
+function f7Goal(){ const g = Math.round(+(state && state.goal)); return g >= F7_GOAL_MIN && g <= F7_GOAL_MAX ? g : F7_GOAL_DEF; }
+function f7SetGoal(v){
+  state.goal = Math.min(F7_GOAL_MAX, Math.max(F7_GOAL_MIN, Math.round(v)));
+  saveState(); renderSetup(); if(CUR === 'scr-game') renderGame();
+}
+function f7AdjustGoal(d){ f7SetGoal(f7Goal() + d); }
+function f7GoalPad(){ openCfgPad('Punkteziel', f7Goal(), F7_GOAL_MIN, F7_GOAL_MAX, v => f7SetGoal(v)); }
 const COLORS_DARK  = ['#FFD447','#5B8DEF','#43DFA0','#FF6B7A','#A78BFA','#4FD1E8','#F49D5C','#E86BC6'];
 const COLORS_LIGHT = ['#9A7000','#2451B8','#067A52','#C52B41','#5E32C4','#0A7D96','#B35A12','#B0247F'];
 const lightMode = window.matchMedia('(prefers-color-scheme: light)');
@@ -2487,6 +2511,7 @@ function renderSetup(){
       </div>`).join('');
   }
   document.getElementById('start-btn').disabled = state.players.length < 1;
+  const gv = document.getElementById('f7-goal'); if(gv) gv.textContent = f7Goal();
   renderChips('setup-chips', state.players, 'f7Chip');
 }
 function startGame(){ show('scr-game'); }
@@ -2549,8 +2574,10 @@ function renderGame(){
   document.getElementById('round-info').textContent =
     rounds ? `Runde ${rounds}` : 'Noch keine Punkte eingetragen';
 
-  // Gewinner: bei mehreren über 200 gewinnt die höchste Punktzahl
-  const over = state.players.filter(p=>total(p)>=GOAL);
+  // Gewinner: bei mehreren über dem Ziel gewinnt die höchste Punktzahl
+  const G = f7Goal();
+  const goalShow = document.getElementById('f7-goal-show'); if(goalShow) goalShow.textContent = G + ' Punkte';
+  const over = state.players.filter(p=>total(p)>=f7Goal());
   const maxOver = over.length ? Math.max(...over.map(p=>total(p))) : null;
 
   /* Listenansicht – sortiert nach Punkten, mit Platz und Rückstand zum Vordermann */
@@ -2558,10 +2585,10 @@ function renderGame(){
   document.getElementById('view-list').innerHTML = ranked.map((p,idx)=>{
     const i = state.players.indexOf(p);
     const t = total(p);
-    const missing = Math.max(0, GOAL - t);
-    const pct = Math.min(100, t/GOAL*100);
+    const missing = Math.max(0, f7Goal() - t);
+    const pct = Math.min(100, t/f7Goal()*100);
     const color = COLORS[i%COLORS.length];
-    const reached = t >= GOAL;
+    const reached = t >= f7Goal();
     const won = reached && t === maxOver;
     const rankCls = idx===0?'r1':idx===1?'r2':idx===2?'r3':'';
     // Rückstand zum Platz davor
@@ -2575,12 +2602,12 @@ function renderGame(){
         <span class="rank-badge ${rankCls}">${idx+1}.</span>
         <span class="name">${esc(p.name)}</span>
         ${won ? '<span class="winner-tag">🏆 Gewonnen!</span>' :
-          reached ? '<span class="winner-tag" style="background:var(--surface2);color:var(--muted)">🎯 200 erreicht</span>' : ''}
+          reached ? `<span class="winner-tag" style="background:var(--surface2);color:var(--muted)">🎯 ${G} erreicht</span>` : ''}
         <span class="total" style="color:${color}">${t}</span>
       </div>
       <div class="sc-meta">
         ${gapTxt}
-        <span class="miss">${won ? 'Höchste Punktzahl – Sieg!' : reached ? 'jemand hat mehr' : `noch <b>${missing}</b> bis 200`}</span>
+        <span class="miss">${won ? 'Höchste Punktzahl – Sieg!' : reached ? 'jemand hat mehr' : `noch <b>${missing}</b> bis ${G}`}</span>
       </div>
       <div class="track"><i style="width:${pct}%;background:${color}"></i></div>
       <div class="sc-actions">
@@ -2596,17 +2623,17 @@ function renderGame(){
   const sorted = [...state.players].sort((a,b)=>total(b)-total(a));
   const bars = sorted.map((p,idx)=>{
     const t = total(p);
-    const pct = Math.min(100, t/GOAL*100);
+    const pct = Math.min(100, t/f7Goal()*100);
     const i = state.players.indexOf(p);
     const rankCls = idx===0?'r1':idx===1?'r2':idx===2?'r3':'';
-    const won = t >= GOAL && t === maxOver;
+    const won = t >= f7Goal() && t === maxOver;
     const gapAhead = idx>0 ? total(sorted[idx-1]) - t : 0;
     const gapTxt = idx>0 ? ` · <span class="gap">−${gapAhead}</span>` : '';
     return `
     <div class="bar-row">
       <div class="rank ${rankCls}">${idx+1}.</div>
       <div class="bar-info">
-        <div class="bar-label"><b>${won?'🏆 ':''}${esc(p.name)}</b><span>${t} / ${GOAL}${gapTxt}</span></div>
+        <div class="bar-label"><b>${won?'🏆 ':''}${esc(p.name)}</b><span>${t} / ${f7Goal()}${gapTxt}</span></div>
         <div class="bar-bg">
           <div class="bar-fill" style="width:${pct}%;background:${COLORS[i%COLORS.length]}"></div>
           <div class="goal-line"></div>
@@ -2754,6 +2781,10 @@ const SCENARIOS = [
 let imp = { players: [], mode:'word', category: null, scenario:null, scenarioEmoji:'', assign:[], roles: [], word: null, revealIndex: 0, starter: null };
 
 function openImposter(){ show(IMPM.active() ? 'scr-impm' : 'scr-imp-setup'); }
+/* Ein Handy: 1–3 Imposter (wie bei mehreren Handys mind. 2·n+1 Spieler); die Imposter kennen einander nicht */
+const impMax = n => Math.max(1, Math.min(3, Math.floor((n - 1) / 2)));
+const impCount = () => { const c = Math.round(+UI.impCount); return c >= 1 && c <= 3 ? c : 1; };
+function impSetCount(d){ uiSet('impCount', Math.max(1, Math.min(3, impCount() + d))); impRenderSetup(); }
 /* Ein Handy (weitergeben) oder mehrere Handys (Lobby über den Pi) */
 function impDev(m){ uiSet('impDev', m); impRenderDev(); }
 function impRenderDev(){
@@ -2787,7 +2818,13 @@ function impRenderSetup(){
         <button class="del" onclick="impRemovePlayer(${i})">✕</button>
       </div>`).join('');
   }
-  document.getElementById('imp-next-btn').disabled = imp.players.length < 3;
+  const n = imp.players.length, k = impCount(), short = n >= 3 && k > impMax(n);
+  const nb = document.getElementById('imp-next-btn');
+  nb.disabled = n < 3 || short;
+  nb.textContent = short ? `Für ${k} Imposter mind. ${k * 2 + 1} Spieler` : 'Weiter zur Kategorie';
+  $id('imp-cnt').textContent = k;
+  $id('imp-cnt-minus').disabled = k <= 1;
+  $id('imp-cnt-plus').disabled = k >= 3;
   renderChips('imp-setup-chips', imp.players.map(n=>({name:n})), 'impChip');
   uiSet('impPlayers', imp.players);
   try{ impRenderDev(); }catch(e){}
@@ -2819,9 +2856,9 @@ function impStartScenario(){
 }
 // Imposter + Startspieler bestimmen (für beide Modi gleich)
 function impPrepareRoles(){
-  const n = imp.players.length;
-  const imposterIdx = Math.floor(Math.random()*n);
-  imp.roles = imp.players.map((_,i)=> i===imposterIdx ? 'imposter' : 'innocent');
+  const n = imp.players.length, k = Math.min(impCount(), impMax(n));
+  const idx = imp.players.map((_, i) => i).sort(() => Math.random() - 0.5).slice(0, k);
+  imp.roles = imp.players.map((_,i)=> idx.includes(i) ? 'imposter' : 'innocent');
   // Startspieler gewichtet: Unschuldige Gewicht 4, Imposter Gewicht 1
   const weights = imp.roles.map(r => r==='imposter' ? 1 : 4);
   const sum = weights.reduce((a,b)=>a+b,0);
@@ -2859,6 +2896,7 @@ function impShowPass(){
 function impShowRole(){
   const i = imp.revealIndex;
   const role = imp.roles[i];
+  const k = imp.roles.filter(r => r === 'imposter').length, more = k > 1 ? `<br>Ihr seid ${k} Imposter.` : '';
   document.getElementById('imp-role-playername').textContent = imp.players[i];
   const card = document.getElementById('imp-role-card');
   if(imp.mode==='scenario'){
@@ -2874,7 +2912,7 @@ function impShowRole(){
       card.innerHTML = `
         <div class="role-label">Deine Rolle</div>
         <div class="role-name">Imposter</div>
-        <p>Du kennst <b>weder den Ort noch deine Rolle</b>.<br>Hör gut zu, tu so als gehörst du dazu – und flieg nicht auf!</p>`;
+        <p>Du kennst <b>weder den Ort noch deine Rolle</b>.${more}<br>Hör gut zu, tu so als gehörst du dazu – und flieg nicht auf!</p>`;
     }
   }else if(role==='innocent'){
     card.className = 'role-card innocent';
@@ -2888,7 +2926,7 @@ function impShowRole(){
     card.innerHTML = `
       <div class="role-label">Deine Rolle</div>
       <div class="role-name">Imposter</div>
-      <p>Du kennst das Wort <b>nicht</b>.<br>Bluffe dich durch und flieg nicht auf!</p>`;
+      <p>Du kennst das Wort <b>nicht</b>.${more}<br>Bluffe dich durch und flieg nicht auf!</p>`;
   }
   show('scr-imp-role');
 }
@@ -5039,9 +5077,9 @@ function savedToast(g, restore){
 function f7Save(){
   const snap = JSON.stringify(state);
   const ps = withPlaces(state.players.map(p => ({ playerId: pidFor(p.name, p.pid), name: p.name, score: total(p) })), true);
-  const over = state.players.filter(p => total(p) >= GOAL);
+  const over = state.players.filter(p => total(p) >= f7Goal());
   const rounds = Math.max(0, ...state.players.map(p => p.scores.length));
-  const g = recordGame('flip7', ps, { startedAt: state.startedAt, meta: { goal: GOAL, rounds, reached: over.length ? 1 : 0 } });
+  const g = recordGame('flip7', ps, { startedAt: state.startedAt, meta: { goal: f7Goal(), rounds, reached: over.length ? 1 : 0 } });
   f7Clear();
   savedToast(g, () => { state = JSON.parse(snap); saveState(); if(CUR === 'scr-game') renderGame(); });
   return g;
@@ -5053,7 +5091,7 @@ function f7Finish(){
 }
 function f7Banner(){
   const el = $id('f7-banner'); if(!el) return;
-  const over = state.players.filter(p => total(p) >= GOAL);
+  const over = state.players.filter(p => total(p) >= f7Goal());
   if(!over.length){ el.innerHTML = ''; return; }
   const max = Math.max(...over.map(total)), w = over.filter(p => total(p) === max);
   el.innerHTML = `<div class="win-banner"><div class="wb-t">🏆 ${w.map(p => e2(p.name)).join(' &amp; ')} ${w.length > 1 ? 'gewinnen' : 'gewinnt'}!</div>
@@ -5124,7 +5162,7 @@ function impRenderResult(){
     return;
   }
   el.innerHTML = `<div class="imp-res"><div class="imp-res-t">Wie ging die Runde aus? <small>optional, für den Verlauf</small></div>
-    <div class="imp-res-btns"><button onclick="impCaught()">Imposter entlarvt</button><button onclick="impSaveResult('imposter')">Imposter hat gewonnen</button></div></div>`;
+    <div class="imp-res-btns"><button onclick="impCaught()">Imposter entlarvt</button><button onclick="impSaveResult('imposter')">${imp.roles.filter(r => r === 'imposter').length > 1 ? 'Imposter haben gewonnen' : 'Imposter hat gewonnen'}</button></div></div>`;
 }
 /* Entlarvter Imposter hat einen Rateversuch (Wort bzw. Ort) – erraten heißt: Imposter gewinnt */
 function impGuessDlg(mode, k){
@@ -5132,7 +5170,7 @@ function impGuessDlg(mode, k){
     buttons: [{ label: 'Nicht erraten', value: 'caught', style: 'primary' }, { label: 'Erraten – Imposter gewinnt', value: 'guessed' }, { label: 'Abbrechen', value: null, cancel: true }] });
 }
 async function impCaught(){
-  const v = await impGuessDlg(imp.mode, 1); if(!v) return;
+  const v = await impGuessDlg(imp.mode, imp.roles.filter(r => r === 'imposter').length); if(!v) return;
   impSaveResult(v === 'guessed' ? 'imposter' : 'caught', v === 'guessed');
 }
 /* Text für den Ausgang einer Imposter-Partie (Verlauf, Mitteilung) */
@@ -5143,22 +5181,22 @@ function impOutcome(m){
   return m.result === 'imposter' ? (many ? 'Imposter haben gewonnen' : 'Imposter hat gewonnen') : 'Imposter entlarvt';
 }
 function impSaveResult(result, guessed){
-  const ii = imp.roles.indexOf('imposter');
-  const impName = imp.players[ii];
+  const impIdx = imp.roles.map((r, i) => r === 'imposter' ? i : -1).filter(i => i >= 0);
+  const impName = impIdx.map(i => imp.players[i]).join(' & '), many = impIdx.length > 1;
   const ps = imp.players.map((n, i) => {
-    const isImp = i === ii;
+    const isImp = impIdx.includes(i);
     const o = { playerId: pidFor(n), name: n, score: null, place: isImp ? (result === 'imposter' ? 1 : 2) : (result === 'caught' ? 1 : 2) };
     if(isImp) o.role = 'imposter';
     return o;
   }).sort((a, b) => a.place - b.place);
   const cat = imp.mode === 'word' ? impCatByKey(imp.category) : null;
   const note = (imp.mode === 'scenario' ? `Imposter: ${impName} · Szenario: ${imp.scenario}` : `Imposter: ${impName} · Wort: ${imp.word}${cat ? ' (' + cat.name + ')' : ''}`) + (guessed ? ' · ' + (imp.mode === 'scenario' ? 'Ort' : 'Wort') + ' erraten' : '');
-  const winner = result === 'imposter' ? impName : ps.filter(p => p.place === 1).map(p => p.name).join(' & ');
+  const winner = ps.filter(p => p.place === 1).map(p => p.name).join(' & ');
   const g = recordGame('imposter', ps, { startedAt: imp.startedAt, winner, note,
     meta: { result, imposter: impName, mode: imp.mode, word: imp.mode === 'word' ? imp.word : '', category: cat ? cat.name : '', scenario: imp.mode === 'scenario' ? imp.scenario : '', guessed: guessed ? 1 : 0 } });
   imp.savedId = g.id;
   impRenderResult();
-  notify(result === 'imposter' ? '😈 ' + impName + (guessed ? ' hat erraten und gewinnt' : ' hat gewonnen') + ' – gespeichert' : '🕵️ Imposter entlarvt – gespeichert');
+  notify(result === 'imposter' ? '😈 ' + impName + (guessed ? (many ? ' haben erraten und gewinnen' : ' hat erraten und gewinnt') : (many ? ' haben gewonnen' : ' hat gewonnen')) + ' – gespeichert' : '🕵️ Imposter entlarvt – gespeichert');
 }
 function impUndoResult(){
   if(imp.savedId && G.games.some(g => g.id === imp.savedId)) removeItem('games', imp.savedId);
@@ -5415,7 +5453,7 @@ function renderSpiele(){
       <div class="gc-body"><h2>${name}</h2><p>${desc}</p>${run ? `<div class="run">▶ Weiterspielen · ${e2(run)}</div>` : ''}</div>
     </button>`;
   $id('games-list').innerHTML =
-    card('openFlip7()', 'var(--yellow)', '7', 'Flip7', 'Punktezähler · Erster bei 200 gewinnt', r.flip7)
+    card('openFlip7()', 'var(--yellow)', '7', 'Flip7', `Punktezähler · Erster bei ${f7Goal()} gewinnt`, r.flip7)
     + card('openImposter()', 'var(--coral)', '🕵️', 'Imposter', 'Einer kennt das Wort nicht · Findet ihn!', IMPM.runLabel())
     + card('openWerwolf()', 'var(--violet)', '🐺', 'Werwolf', 'Rollen wählen · Spielleitung Schritt für Schritt', WW.runLabel())
     + card('openTracker()', 'var(--blue)', '🎯', 'Punkte-Tracker', 'Für alle Brett- &amp; Kartenspiele', r.tracker)
