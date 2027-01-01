@@ -937,6 +937,16 @@
   .gd-role.vil{color:var(--speckle)}
   .fchips button{min-width:44px}
   .st-wins small{font-size:12px}
+  /* Spielerliste bearbeiten (01.01.2027) */
+  .hdr-txt{flex-shrink:0;min-height:44px;min-width:44px;padding:0 10px;margin-right:-10px;background:none;border:0;color:var(--rim);font:600 16px var(--sans)}
+  .hdr-txt.on{font-weight:700}
+  .hdr-txt:active{opacity:.6}
+  .pl-editing .player-input{display:none}
+  .pl-row.editing{cursor:default}
+  .pl-row.editing:active{background:var(--plate)}
+  .pl-del{flex-shrink:0;width:44px;height:44px;margin:-6px -8px -6px 0;border-radius:12px;display:grid;place-items:center;background:none;border:0;color:var(--tomato)}
+  .pl-del svg{width:22px;height:22px}
+  .pl-del:active{background:color-mix(in srgb,var(--tomato) 14%,transparent)}
   /* ==== Werwolf (01.01.2027) ==== */
   .ww-help{width:44px;height:44px;min-width:44px;flex-shrink:0;border-radius:12px;background:none;border:1.5px solid var(--line);color:var(--rim);font:600 20px var(--serif)}
   .ww-help:active{background:var(--rim-soft)}
@@ -1066,6 +1076,7 @@
       <div class="sub">Einmal anlegen, in jedem Spiel antippen</div>
     </div>
     <span class="syncpill"></span>
+    <button class="hdr-txt" id="pl-edit" onclick="plEdit()" hidden>Bearbeiten</button>
   </header>
   <div class="player-input">
     <input id="pl-name" type="text" placeholder="Neuer Name" autocomplete="off" enterkeyhint="done" maxlength="40">
@@ -5263,6 +5274,7 @@ function undoToast(msg, fn){
 const TAB_SCREENS = ['scr-spiele', 'scr-verlauf', 'scr-spieler', 'scr-mehr'];
 let CUR = 'scr-spiele';
 function show(id){
+  if(id !== 'scr-spieler') plEditing = false;   // Bearbeiten endet beim Verlassen der Spielerliste
   if(!$id(id)) id = 'scr-spiele';
   const changed = id !== CUR;
   CUR = id;
@@ -5440,15 +5452,29 @@ async function deleteGame(id){
 /* ----- Reiter „Spieler“ ----- */
 const AV_COLORS = ['#0A7AE8', '#D97300', '#248A3D', '#9D45C9', '#E0322A', '#5856D6', '#1F8FA6', '#E0244D'];
 function avColor(id){ let h = 0; for(const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return AV_COLORS[h % AV_COLORS.length]; }
+/* Spielerliste; „Bearbeiten“ zeigt je Zeile einen Löschknopf (sofort gelöscht, mit Rückgängig) */
+var plEditing = false;
+function plEdit(){ plEditing = !plEditing; renderSpieler(); }
 function renderSpieler(){
   const list = sortedPlayers(), st = computeStats(G.games), byKey = {};
   st.forEach(s => byKey[s.key] = s);
+  if(!list.length) plEditing = false;
+  const eb = $id('pl-edit');
+  if(eb){ eb.hidden = !list.length; eb.textContent = plEditing ? 'Fertig' : 'Bearbeiten'; eb.classList.toggle('on', plEditing); }
+  $id('scr-spieler').classList.toggle('pl-editing', plEditing);
   $id('pl-list').innerHTML = list.length ? list.map(p => {
     const s = byKey[p.id];
-    return `<button class="pl-row" onclick="playerMenu('${p.id}')"><span class="pl-av" style="background:${avColor(p.id)}">${e2(p.name.slice(0, 1).toUpperCase())}</span>
-      <span style="flex:1;min-width:0"><div class="pl-n">${e2(p.name)}</div><div class="pl-s">${s ? `${s.wins} ${s.wins === 1 ? 'Sieg' : 'Siege'} · ${s.played} ${s.played === 1 ? 'Partie' : 'Partien'}` : 'Noch keine Partie'}</div></span>
-      <span class="pl-more">⋯</span></button>`;
-  }).join('') : '<div class="empty">Noch keine Spieler.<br>Lege oben eure Namen an – in Flip7, Uno, Punkte-Tracker und Imposter reicht dann ein Antippen.</div>';
+    const inner = `<span class="pl-av" style="background:${avColor(p.id)}">${e2(p.name.slice(0, 1).toUpperCase())}</span>
+      <span style="flex:1;min-width:0"><div class="pl-n">${e2(p.name)}</div><div class="pl-s">${s ? `${s.wins} ${s.wins === 1 ? 'Sieg' : 'Siege'} · ${s.played} ${s.played === 1 ? 'Partie' : 'Partien'}` : 'Noch keine Partie'}</div></span>`;
+    return plEditing
+      ? `<div class="pl-row editing">${inner}<button class="pl-del" onclick="plDel('${p.id}')" aria-label="${e2(p.name)} löschen">${SI.trash}</button></div>`
+      : `<button class="pl-row" onclick="playerMenu('${p.id}')">${inner}<span class="pl-more">⋯</span></button>`;
+  }).join('') : '<div class="empty">Noch keine Spieler.<br>Lege oben eure Namen an – in jedem Spiel reicht dann ein Antippen.</div>';
+}
+function plDel(id){
+  const p = G.players.find(x => x.id === id); if(!p) return;
+  const item = removeItem('players', id); renderActive();
+  undoToast('„' + p.name + '“ gelöscht', () => { restoreItem('players', item); renderActive(); });
 }
 function plAdd(){
   const inp = $id('pl-name'), name = inp.value.trim();
