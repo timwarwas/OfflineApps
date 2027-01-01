@@ -3,7 +3,10 @@
    Strategie (seit 23.11.2026): sofort die gespeicherte Version zeigen und im Hintergrund nachladen.
    Ist die geladene Fassung neuer, bekommt die geöffnete Seite die Nachricht {type: 'sw-update'} und
    zeigt „Neue Version · Neu laden“. Vorher wurde bei jedem Start erst die ganze Seite aus dem Netz
-   geladen – bei schwachem Empfang dauerte der Start dadurch mehrere Sekunden. */
+   geladen – bei schwachem Empfang dauerte der Start dadurch mehrere Sekunden.
+   Seit 01.01.2027: Der Hintergrund-Abgleich prüft auch alle anderen schon gespeicherten Apps und lädt neue
+   Fassungen gleich mit – erst danach kommt der Hinweis. So reicht ein einziges „Neu laden“; die anderen Apps
+   starten danach schon in der neuen Fassung. Ohne Neuigkeit auf der geöffneten Seite höchstens alle 30 Minuten. */
 const CACHE = 'essensplanung-v1';   // Name beibehalten, damit der bestehende Offline-Stand erhalten bleibt
 const PAGES = ['/index.html', '/essensplanung.html', '/kosten.html', '/workout.html', '/cocktails.html', '/spiele.html', '/verstecken.html', '/krieger.html', '/wannwars.html', '/factorygame.html'];
 self.addEventListener('install', e => self.skipWaiting());
@@ -13,6 +16,26 @@ const stamp = r => r && (r.headers.get('etag') || r.headers.get('last-modified')
 async function isNewer(cached, fresh) {
   if (stamp(cached) && stamp(fresh)) return stamp(cached) !== stamp(fresh);
   try { return (await cached.clone().text()) !== (await fresh.clone().text()); } catch (e) { return false; }
+}
+const CHECK_KEY = '__sw-check', CHECK_EVERY = 30 * 60 * 1000;
+let othersRun = null;
+async function refreshOthers(cache, except, force) {   // andere gespeicherte Apps nachladen (Neues → Speicher)
+  if (othersRun) return othersRun;
+  othersRun = (async () => {
+    const last = await cache.match(CHECK_KEY).then(r => r ? r.text() : '0').then(Number).catch(() => 0);
+    if (!force && Date.now() - last < CHECK_EVERY) return 0;
+    await cache.put(CHECK_KEY, new Response(String(Date.now())));
+    const paths = (await cache.keys()).map(k => new URL(k.url).pathname).filter(p => p !== except && PAGES.some(x => p.endsWith(x)));
+    const done = await Promise.all(paths.map(async p => {
+      try {
+        const old = await cache.match(p), fresh = await fetch(p, { cache: 'no-cache' });
+        if (old && fresh.ok && await isNewer(old, fresh)) { await cache.put(p, fresh); return 1; }
+      } catch (e) {}
+      return 0;
+    }));
+    return done.reduce((a, b) => a + b, 0);
+  })().finally(() => { othersRun = null; });
+  return othersRun;
 }
 async function tell(clientId, page) {   // die gerade geöffnete Seite benachrichtigen (sie lädt evtl. noch)
   for (let i = 0; i < 20; i++) {
@@ -30,17 +53,17 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const cached = await cache.match(url.pathname);
-    const update = fetch(e.request).then(async res => {
-      if (res.ok) {
-        const newer = cached && await isNewer(cached, res);
-        await cache.put(url.pathname, res.clone());
-        if (newer) await tell(e.resultingClientId || e.clientId, page);
-      }
-      return res;
-    });
-    update.catch(() => {}).then(finish);
+    const net = fetch(e.request);
+    net.then(async res => {
+      if (!res.ok) return;
+      const copy = res.clone();   // sofort, bevor die Antwort anderweitig gelesen wird
+      const newer = !!cached && await isNewer(cached, copy);
+      await cache.put(url.pathname, copy);
+      await refreshOthers(cache, url.pathname, newer).catch(() => {});   // andere Apps gleich mit – vor dem Hinweis
+      if (newer) await tell(e.resultingClientId || e.clientId, page);
+    }).catch(() => {}).then(finish);
     if (cached) return cached.clone();   // sofort starten (Kopie: das Original wird danach mit der neuen Fassung verglichen)
-    return update.catch(() => caches.match(e.request, { ignoreSearch: true }));   // erster Start: Netz
+    return net.catch(() => caches.match(e.request, { ignoreSearch: true }));   // erster Start: Netz
   })().catch(err => { finish(); throw err; }));
 });
 
