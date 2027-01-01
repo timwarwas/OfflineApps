@@ -1026,6 +1026,14 @@
   .ww-card.village .role-name{color:var(--basil)} .ww-card.wolf .role-name{color:var(--tomato)}
   .ww-card .ww-team{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--surface2);color:var(--speckle)}
   .ww-card p{color:var(--ink)}
+  .ww-sum.ok{border-color:var(--basil)} .ww-sum.ok b{color:var(--basil)}
+  .ww-assign{display:grid;gap:8px;margin-top:12px}
+  .ww-as{display:flex;align-items:center;gap:10px;min-height:60px;padding:6px 8px 6px 12px;border-radius:16px;background:var(--plate);border:1.5px solid var(--line)}
+  .ww-as.set{border-color:var(--rim);background:color-mix(in srgb,var(--rim) 6%,var(--plate))}
+  .ww-as .ri{font-size:24px;width:30px;text-align:center;flex-shrink:0;line-height:1}
+  .ww-as .nm{flex:1;min-width:0;font-weight:700;font-size:16px;overflow-wrap:anywhere}
+  .ww-sel{flex:0 1 auto;width:auto;max-width:56%;min-height:44px;padding:0 32px 0 12px;font-size:16px;font-weight:600;color:var(--ink);
+    background:var(--plate) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center/18px}
   .ww-steps{list-style:none;counter-reset:s;display:grid;gap:12px;margin:12px 0 4px}
   .ww-steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:15px;line-height:1.45;color:var(--speckle)}
   .ww-steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--rim);color:var(--rim-ink);display:grid;place-items:center;font:600 15px var(--serif)}
@@ -1474,6 +1482,19 @@
     <div class="role-card ww-card" id="ww-role-card"></div>
   </div>
   <button class="primary" id="ww-role-next" onclick="WW.nextDeal()">Verstanden – weitergeben</button>
+</div>
+
+<!-- ========== WERWOLF: ROLLEN EINTRAGEN (selbst gezogen) / KORRIGIEREN ========== -->
+<div class="screen" id="scr-ww-assign">
+  <header>
+    <button class="back" onclick="WW.assignBack()" aria-label="Zurück">‹</button>
+    <div>
+      <h1 id="ww-assign-title">Rollen eintragen</h1>
+      <div class="sub" id="ww-assign-sub"></div>
+    </div>
+    <button class="ww-help" onclick="WW.guide()" aria-label="So geht Werwolf">?</button>
+  </header>
+  <div id="ww-assign-body"></div>
 </div>
 
 <!-- ========== WERWOLF: SPIELLEITUNG ========== -->
@@ -4258,6 +4279,7 @@ const WW = (() => {
   S.players = Array.isArray(S.players) ? S.players.filter(n => typeof n === 'string' && n.trim()) : [];
   S.cfg = S.cfg && typeof S.cfg === 'object' && S.cfg.roles ? S.cfg : null;
   S.game = S.game && typeof S.game === 'object' && Array.isArray(S.game.ps) && Array.isArray(S.game.steps) ? S.game : null;
+  S.assign = S.assign && typeof S.assign === 'object' ? S.assign : {};   // selbst gezogen: Name → Rolle
   const save = () => lsSet(KEY, S);
 
   const R = k => ROLES[k] || ROLES.villager;
@@ -4335,6 +4357,7 @@ const WW = (() => {
       <div class="ww-roles"><button class="ww-role" aria-pressed="${!!c.captain}" onclick="WW.toggleCaptain()"><span class="ri">🎖️</span>
         <span class="rb"><b>Hauptmann wählen</b><small>Am ersten Tag gewählt, seine Stimme zählt doppelt.</small></span><span class="rc"></span></button></div>
       <div class="ww-actions"><button class="primary" id="ww-deal-btn" onclick="WW.deal()" ${err ? 'disabled' : ''}>Rollen verteilen</button>
+        <button class="ghost" id="ww-assign-btn" onclick="WW.openAssign()" ${err ? 'disabled' : ''}>Selbst gezogen – Rollen eintragen</button>
         <button class="ghost" onclick="WW.suggestNow()">Vorschlag für ${n} Spieler</button></div>`;
   }
   function toggleRole(k){ const c = cfg(); c.auto = false; c.roles[k] = !c.roles[k]; save(); renderRoles(); }
@@ -4347,12 +4370,69 @@ const WW = (() => {
   function deal(){
     const { n, c, sp, vil, err } = counts(); if(err || n < MIN) return;
     const bag = shuffle(Array(c.wolves).fill('wolf').concat(sp, Array(Math.max(0, vil)).fill('villager')));
-    S.game = { v: 1, startedAt: nowISO(), stage: 'deal', deal: 0, captainRule: !!c.captain,
-      ps: S.players.map((name, i) => ({ name, pid: pidFor(name), role: bag[i], alive: true, cause: null, when: '' })),
+    S.game = newGame(bag, false);
+    save(); showPass();
+  }
+  function newGame(roles, manual){
+    return { v: 1, startedAt: nowISO(), stage: 'deal', deal: 0, manual: !!manual, captainRule: !!cfg().captain,
+      ps: S.players.map((name, i) => ({ name, pid: pidFor(name), role: roles[i], alive: true, cause: null, when: '' })),
       phase: { t: 'night', n: 1 }, steps: [], done: [], sel: [],
       lovers: null, prot: null, lastProt: null, victim: null, white: null, poison: null, healed: false,
       potions: { heal: true, poison: true }, elder: 1, fool: false, captain: null, winner: null, savedId: null, hist: [] };
-    save(); showPass();
+  }
+
+  /* ---------- Selbst gezogen (Zettel): Spielleitung trägt ein, wer was hat – auch zum Korrigieren im Spiel ---------- */
+  let AM = 'new', FIX = [];
+  const rl = (k, n) => k === 'wolf' ? (n === 1 ? 'Werwolf' : `${n} Werwölfe`) : n > 1 ? `${n}× ${R(k).name}` : R(k).name;
+  function assignModel(){
+    const g = S.game;
+    if(AM === 'fix' && g){ const need = {}; g.ps.forEach(p => need[p.role] = (need[p.role] || 0) + 1);
+      return { fix: true, names: g.ps.map(p => p.name), roles: FIX, need }; }
+    const { c, sp, vil } = counts(), need = { wolf: c.wolves, villager: Math.max(0, vil) };
+    sp.forEach(k => need[k] = 1);
+    S.players.forEach(n => { if(!need[S.assign[n]]) S.assign[n] = 'villager'; });
+    Object.keys(S.assign).forEach(n => { if(!S.players.includes(n)) delete S.assign[n]; });
+    return { fix: false, names: S.players.slice(), roles: S.players.map(n => S.assign[n]), need };
+  }
+  /* was noch fehlt bzw. zu viel ist (Dorfbewohner ergeben sich von selbst) */
+  function assignCheck(m){
+    const have = {}, open = [], over = [];
+    m.roles.forEach(r => have[r] = (have[r] || 0) + 1);
+    ['wolf'].concat(SPECIAL).forEach(k => { const d = (m.need[k] || 0) - (have[k] || 0); if(d > 0) open.push(rl(k, d)); if(d < 0) over.push(rl(k, -d)); });
+    return { open, over, ok: !open.length && !over.length };
+  }
+  function openAssign(){ if(counts().err || S.players.length < MIN) return; AM = 'new'; renderAssign(); show('scr-ww-assign'); }
+  function openFix(){ const g = S.game; if(!g) return; AM = 'fix'; FIX = g.ps.map(p => p.role); renderAssign(); show('scr-ww-assign'); }
+  function assignBack(){ if(AM === 'fix' && running(S.game)) openGame(); else openRoles(); }
+  function renderAssign(){
+    const m = assignModel(), ck = assignCheck(m);
+    const opts = ['villager', 'wolf'].concat(SPECIAL.filter(k => m.need[k]));
+    $id('ww-assign-title').textContent = m.fix ? 'Rollen korrigieren' : 'Rollen eintragen';
+    $id('ww-assign-sub').textContent = m.fix ? 'Nur für die Spielleitung' : 'Wer hat welche Rolle gezogen?';
+    $id('ww-assign-body').innerHTML = `
+      <div class="ww-sum${ck.ok ? ' ok' : ''}"><b>${ck.ok ? '✓ Alle Rollen vergeben' : ck.open.length ? 'Noch offen: ' + ck.open.join(' · ') : 'Zu viele: ' + ck.over.join(' · ')}</b>
+        ${!ck.ok && ck.open.length && ck.over.length ? `<p>Zu viele: ${ck.over.join(' · ')}</p>` : ''}</div>
+      <div class="ww-assign">${m.names.map((nmx, i) => `<label class="ww-as${m.roles[i] !== 'villager' ? ' set' : ''}"><span class="ri">${icon(m.roles[i])}</span><span class="nm">${e2(nmx)}</span>
+        <select class="edit-select ww-sel" onchange="WW.setAssign(${i}, this.value)" aria-label="Rolle von ${e2(nmx)}">${opts.map(k => `<option value="${k}"${m.roles[i] === k ? ' selected' : ''}>${R(k).name}</option>`).join('')}</select></label>`).join('')}</div>
+      <div class="ww-actions"><button class="primary" id="ww-assign-go" onclick="WW.assignDone()" ${ck.ok ? '' : 'disabled'}>${m.fix ? 'Übernehmen' : 'Spiel starten'}</button></div>`;
+  }
+  function setAssign(i, v){
+    if(!ROLES[v]) return;
+    if(AM === 'fix') FIX[i] = v; else { S.assign[S.players[i]] = v; save(); }
+    renderAssign();
+  }
+  function assignDone(){
+    const m = assignModel(); if(!assignCheck(m).ok) return;
+    if(m.fix){
+      const g = S.game; if(!g) return;
+      const changed = g.ps.filter((p, i) => p.role !== FIX[i]).length;
+      if(changed){ pushHist(g); g.ps.forEach((p, i) => p.role = FIX[i]); save(); }
+      AM = 'new'; openGame(); if(changed) notify('Rollen korrigiert');
+      return;
+    }
+    S.game = newGame(m.roles, true);
+    const g = S.game; g.stage = 'play'; g.phase = { t: 'night', n: 1 }; g.done = []; g.steps = nightSteps(g);
+    save(); openGame();
   }
   function showPass(){
     const g = S.game, p = g.ps[g.deal];
@@ -4642,12 +4722,18 @@ const WW = (() => {
       <button class="ghost" onclick="WW.openRoles()">Rollen ändern</button>
       <button class="ghost" onclick="show('scr-spiele')">Zurück zu Spiele</button>`;
   }
-  function again(){ S.game = null; save(); if(counts().err){ openRoles(); return; } deal(); }
+  function again(){
+    const manual = !!(S.game && S.game.manual);
+    S.game = null; save();
+    if(counts().err){ openRoles(); return; }
+    if(manual){ S.assign = {}; save(); openAssign(); } else deal();
+  }
 
   /* ---------- Menü, Status, Anleitung ---------- */
   function menu(){
     const g = S.game, opts = [];
     if(g && g.stage === 'play') opts.push({ label: 'Rollen und Status', sub: 'Nur für die Spielleitung', tone: 'blue', icon: 'people', run: status });
+    if(running(g)) opts.push({ label: 'Rollen korrigieren', sub: 'Falsch eingetragen oder Zettel vertauscht', tone: 'blue', icon: 'pencil', run: openFix });
     opts.push({ label: 'So geht Werwolf', tone: 'blue', icon: 'note', run: guide });
     if(running(g)) opts.push({ label: 'Spiel beenden', tone: 'red', icon: 'stop', run: endManual });
     optionsSheet('Werwolf', g && g.stage === 'play' ? phaseLabel(g) : '', opts);
@@ -4676,7 +4762,7 @@ const WW = (() => {
       <ol class="ww-steps">
         <li><span><b>Spielleitung bestimmen</b>Eine Person leitet das Spiel. Sie spielt nicht mit und hält das Handy.</span></li>
         <li><span><b>Spieler und Rollen wählen</b>Alle Mitspieler eintragen, dann die Rollen aussuchen. Wer keine Sonderrolle bekommt, ist Dorfbewohner.</span></li>
-        <li><span><b>Rollen verteilen</b>Das Handy geht reihum. Jeder schaut sich seine Rolle geheim an und gibt weiter. Zum Schluss bekommt die Spielleitung das Handy.</span></li>
+        <li><span><b>Rollen verteilen</b>Das Handy geht reihum. Jeder schaut sich seine Rolle geheim an und gibt weiter. Zum Schluss bekommt die Spielleitung das Handy. Habt ihr Zettel gezogen, trägt die Spielleitung stattdessen ein, wer was hat.</span></li>
         <li><span><b>Nacht</b>Alle schließen die Augen. Die Spielleitung weckt die Rollen nacheinander. Die App zeigt bei jedem Schritt, was vorzulesen ist, und merkt sich, auf wen gezeigt wird.</span></li>
         <li><span><b>Morgen</b>Alle öffnen die Augen. Die Spielleitung sagt, wer gestorben ist. Tote zeigen ihre Rolle und sprechen ab jetzt nicht mehr.</span></li>
         <li><span><b>Tag</b>Das Dorf diskutiert, wer ein Werwolf sein könnte, und stimmt ab. Wer die meisten Stimmen hat, wird hingerichtet.</span></li>
@@ -4702,6 +4788,7 @@ const WW = (() => {
 
   return { open, openSetup, openRoles, addPlayer, removePlayer, chip, renderSetup, toggleRole, toggleCaptain, wolves, suggestNow,
     deal, showRole, nextDeal, quitDeal, pick, heal, next, back, again, menu, guide, runLabel, outcome,
+    openAssign, assignBack, setAssign, assignDone,
     ROLES, get state(){ return S; } };
 })();
 function openWerwolf(){ WW.open(); }
