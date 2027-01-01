@@ -655,7 +655,7 @@
   .back::before{content:'';width:24px;height:24px;background:currentColor;
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center/24px no-repeat;
     mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center/24px no-repeat}
-  .back[onclick^="impQuit"]::before{
+  .back[onclick^="impQuit"]::before,.back.ww-x::before{
     -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E");
     mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E")}
   .back:active{background:var(--rim-soft)}
@@ -933,6 +933,98 @@
   .impm-imps{font-size:18px;font-weight:700;margin-top:6px;overflow-wrap:anywhere}
   .impm-saved{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:14px;margin:-4px 0 12px}
   .impm-saved button{min-height:44px;border:0;background:none;color:var(--rim);font-weight:700;font-size:14px}
+
+  .gd-role.vil{color:var(--speckle)}
+  .fchips button{min-width:44px}
+  .st-wins small{font-size:12px}
+  /* ==== Werwolf (01.01.2027) ==== */
+  .ww-help{width:44px;height:44px;min-width:44px;flex-shrink:0;border-radius:12px;background:none;border:1.5px solid var(--line);color:var(--rim);font:600 20px var(--serif)}
+  .ww-help:active{background:var(--rim-soft)}
+  .ww-white{filter:grayscale(1) brightness(2.1) contrast(.85) drop-shadow(0 0 1px #586477) drop-shadow(0 0 .5px #586477)}
+  .ww-sum{background:var(--plate);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+  .ww-sum b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.25}
+  .ww-sum p{color:var(--speckle);font-size:14px;margin-top:4px;line-height:1.4}
+  .ww-sum.bad{border-color:var(--tomato)} .ww-sum.bad p{color:var(--tomato);font-weight:600}
+  .ww-roles{display:grid;gap:8px}
+  .ww-role{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 12px 8px 14px;text-align:left;background:var(--plate);border:1.5px solid var(--line);border-radius:16px;color:var(--ink)}
+  .ww-role .ri{font-size:26px;width:34px;text-align:center;flex-shrink:0;line-height:1}
+  .ww-role .rb{flex:1;min-width:0}
+  .ww-role .rb b{display:block;font-weight:700;font-size:16px}
+  .ww-role .rb small{display:block;color:var(--speckle);font-size:13px;line-height:1.35;margin-top:1px}
+  .ww-role .rc{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;display:grid;place-items:center;font-size:15px;font-weight:800;color:var(--rim-ink)}
+  .ww-role[aria-pressed="true"]{border-color:var(--rim);background:color-mix(in srgb,var(--rim) 7%,var(--plate))}
+  .ww-role[aria-pressed="true"] .rc{background:var(--rim);border-color:var(--rim)}
+  .ww-role[aria-pressed="true"] .rc::after{content:'✓'}
+  button.ww-role:active{background:var(--rim-soft)}
+  .ww-step{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .ww-step button{width:44px;height:44px;border-radius:12px;background:var(--plate);border:1.5px solid var(--line);color:var(--rim);font-size:22px;font-weight:600}
+  .ww-step button:disabled{opacity:.35}
+  .ww-step b{min-width:22px;text-align:center;font-family:var(--serif);font-size:21px;font-weight:600}
+  .ww-actions{margin-top:16px}
+  .ww-prog{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .ww-prog span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--surface2);color:var(--speckle)}
+  .ww-prog span.done{opacity:.6}
+  .ww-prog span.cur{background:var(--rim);color:var(--rim-ink)}
+  .ww-card-step{border-radius:20px;padding:18px 16px 16px;border:1px solid var(--line);background:var(--plate);box-shadow:var(--shadow)}
+  .ww-card-step.night{background:linear-gradient(170deg,color-mix(in srgb,var(--rim) 16%,var(--plate)),var(--plate) 75%)}
+  .ww-card-step.day{background:linear-gradient(170deg,color-mix(in srgb,var(--mustard) 16%,var(--plate)),var(--plate) 75%)}
+  .ww-card-step h2{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2;display:flex;align-items:center;gap:10px}
+  .ww-card-step h2 .si{font-size:28px;line-height:1}
+  .ww-say{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--plate);border:1px solid var(--line);font-family:var(--serif);font-size:19px;line-height:1.45}
+  .ww-say .lbl{display:block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rim);margin-bottom:6px}
+  .ww-say p + p{margin-top:8px}
+  .ww-say .pause{color:var(--speckle);font-family:var(--sans);font-size:14px}
+  .ww-hint{margin-top:12px;font-size:14px;line-height:1.45;color:var(--speckle)}
+  .ww-hint b{color:var(--ink)}
+  .ww-lbl{margin:16px 0 0;font-size:13px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--speckle)}
+  .ww-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
+  .ww-p{min-height:48px;padding:8px 12px;border-radius:14px;background:var(--plate);border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:16px;text-align:left;overflow-wrap:anywhere}
+  .ww-p small{display:block;font-size:12px;font-weight:600;color:var(--speckle)}
+  .ww-p[aria-pressed="true"]{border-color:var(--rim);background:var(--rim);color:var(--rim-ink)}
+  .ww-p[aria-pressed="true"] small{color:inherit;opacity:.85}
+  .ww-p:disabled{opacity:.4}
+  .ww-p.none{grid-column:1/-1;text-align:center;border-style:dashed;color:var(--speckle)}
+  .ww-p.none[aria-pressed="true"]{color:var(--rim-ink);border-style:solid}
+  .ww-seg{display:flex;gap:8px;margin-top:8px}
+  .ww-seg .ww-p{flex:1;text-align:center}
+  .ww-reveal{margin-top:14px;padding:16px;border-radius:16px;text-align:center;border:2px solid var(--basil);background:var(--plate)}
+  .ww-reveal .ri{font-size:44px;display:block;line-height:1.1}
+  .ww-reveal b{display:block;font-family:var(--serif);font-size:28px;font-weight:600;margin-top:4px;color:var(--basil)}
+  .ww-reveal small{display:block;color:var(--speckle);font-size:13px;margin-top:2px}
+  .ww-reveal.wolf{border-color:var(--tomato)} .ww-reveal.wolf b{color:var(--tomato)}
+  .ww-nav{display:flex;gap:10px;margin-top:16px}
+  .ww-nav .ghost{margin-top:0;width:auto;flex:0 0 auto;padding:0 18px;min-height:52px}
+  .ww-nav .primary{flex:1;width:auto}
+  .ww-win{text-align:center;padding:22px 16px;border-radius:20px;border:1px solid var(--line);background:var(--plate);box-shadow:var(--shadow)}
+  .ww-win .wi{font-size:54px;line-height:1.1}
+  .ww-win h2{font-family:var(--serif);font-size:28px;font-weight:600;margin-top:6px;line-height:1.2}
+  .ww-win p{color:var(--speckle);font-size:14px;margin-top:4px}
+  .ww-saved{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:10px;color:var(--basil);font-weight:700;font-size:14px}
+  .ww-list{margin-top:12px;display:grid;gap:6px}
+  .ww-row{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px;border-radius:14px;background:var(--plate);border:1px solid var(--line)}
+  .ww-row .ri{font-size:22px;width:30px;text-align:center;flex-shrink:0;line-height:1}
+  .ww-row .rb{flex:1;min-width:0}
+  .ww-row .rb b{display:block;font-weight:700;overflow-wrap:anywhere}
+  .ww-row .rb small{display:block;color:var(--speckle);font-size:13px;line-height:1.35}
+  .ww-row.dead .rb b{text-decoration:line-through;color:var(--speckle)}
+  .ww-row.win{border-color:color-mix(in srgb,var(--gold-text) 55%,var(--line))}
+  .ww-row .tag{flex-shrink:0;font-size:13px;font-weight:700;color:var(--gold-text)}
+  .ww-card{padding:30px 22px}
+  .ww-card .ww-ci{font-size:64px;line-height:1.1}
+  .ww-card.village{background:linear-gradient(160deg,color-mix(in srgb,var(--basil) 14%,var(--plate)),var(--plate));border:1px solid color-mix(in srgb,var(--basil) 60%,var(--line))}
+  .ww-card.wolf{background:linear-gradient(160deg,color-mix(in srgb,var(--tomato) 14%,var(--plate)),var(--plate));border:1px solid color-mix(in srgb,var(--tomato) 60%,var(--line))}
+  .ww-card.village .role-name{color:var(--basil)} .ww-card.wolf .role-name{color:var(--tomato)}
+  .ww-card .ww-team{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--surface2);color:var(--speckle)}
+  .ww-card p{color:var(--ink)}
+  .ww-steps{list-style:none;counter-reset:s;display:grid;gap:12px;margin:12px 0 4px}
+  .ww-steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:15px;line-height:1.45;color:var(--speckle)}
+  .ww-steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--rim);color:var(--rim-ink);display:grid;place-items:center;font:600 15px var(--serif)}
+  .ww-steps b{display:block;font-size:16px;color:var(--ink)}
+  .ww-guide-roles{display:grid;gap:8px;margin-top:6px}
+  .ww-guide-roles div{display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:14px;line-height:1.4;color:var(--speckle)}
+  .ww-guide-roles .ri{font-size:24px;text-align:center}
+  .ww-guide-roles b{display:block;color:var(--ink);font-size:15px}
+  .ww-guide h3{font-size:13px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--speckle);margin:18px 0 0}
 </style>
 </head>
 <body>
@@ -1306,6 +1398,84 @@
   <button class="primary" onclick="impStartRound()">Neue Runde (gleiche Gruppe)</button>
   <button class="ghost" onclick="show('scr-imp-cat')">Modus / Kategorie ändern</button>
   <button class="ghost" onclick="show('scr-spiele')">Zurück zu Spiele</button>
+</div>
+
+<!-- ========== WERWOLF: SPIELER ========== -->
+<div class="screen" id="scr-ww-setup">
+  <header>
+    <button class="back" onclick="show('scr-spiele')" aria-label="Zurück">‹</button>
+    <div>
+      <h1>Werwolf · Spieler</h1>
+      <div class="sub" id="ww-setup-sub">Ohne Spielleitung · mindestens 5</div>
+    </div>
+    <button class="ww-help" onclick="WW.guide()" aria-label="So geht Werwolf">?</button>
+  </header>
+  <div class="player-input">
+    <input id="ww-name-input" type="text" placeholder="Name eingeben" autocomplete="off" enterkeyhint="done" maxlength="40">
+    <button class="add-btn" onclick="WW.addPlayer()" aria-label="Spieler hinzufügen">+</button>
+  </div>
+  <div class="pchips" id="ww-setup-chips"></div>
+  <div class="plist" id="ww-setup-list"></div>
+  <button class="primary" id="ww-next-btn" onclick="WW.openRoles()" disabled>Weiter zu den Rollen</button>
+  <button class="ghost" onclick="WW.guide()">So geht Werwolf</button>
+</div>
+
+<!-- ========== WERWOLF: ROLLEN ========== -->
+<div class="screen" id="scr-ww-roles">
+  <header>
+    <button class="back" onclick="WW.openSetup()" aria-label="Zurück">‹</button>
+    <div>
+      <h1>Werwolf · Rollen</h1>
+      <div class="sub" id="ww-roles-sub"></div>
+    </div>
+    <button class="ww-help" onclick="WW.guide()" aria-label="So geht Werwolf">?</button>
+  </header>
+  <div id="ww-roles-body"></div>
+</div>
+
+<!-- ========== WERWOLF: HANDY WEITERGEBEN ========== -->
+<div class="screen" id="scr-ww-pass">
+  <header>
+    <button class="back ww-x" onclick="WW.quitDeal()" aria-label="Verteilen abbrechen">✕</button>
+    <div>
+      <h1>Werwolf</h1>
+      <div class="sub" id="ww-pass-progress"></div>
+    </div>
+  </header>
+  <div class="center-stage">
+    <div class="hint">Gib das Handy an</div>
+    <div class="big-name" id="ww-pass-name"></div>
+    <div class="hint">Niemand sonst darf auf den Bildschirm schauen!</div>
+  </div>
+  <button class="primary" onclick="WW.showRole()">Rolle anzeigen</button>
+</div>
+
+<!-- ========== WERWOLF: ROLLE ========== -->
+<div class="screen" id="scr-ww-role">
+  <header>
+    <button class="back" style="visibility:hidden" aria-hidden="true" tabindex="-1">‹</button>
+    <div>
+      <h1 id="ww-role-player"></h1>
+      <div class="sub">Nur für deine Augen</div>
+    </div>
+  </header>
+  <div class="center-stage">
+    <div class="role-card ww-card" id="ww-role-card"></div>
+  </div>
+  <button class="primary" id="ww-role-next" onclick="WW.nextDeal()">Verstanden – weitergeben</button>
+</div>
+
+<!-- ========== WERWOLF: SPIELLEITUNG ========== -->
+<div class="screen" id="scr-ww-game">
+  <header>
+    <button class="back" onclick="show('scr-spiele')" aria-label="Zurück zu Spiele">‹</button>
+    <div>
+      <h1 id="ww-game-title">Werwolf</h1>
+      <div class="sub" id="ww-game-sub"></div>
+    </div>
+    <button class="impm-menu" onclick="WW.menu()" aria-label="Menü">•••</button>
+  </header>
+  <div id="ww-game-body"></div>
 </div>
 
 <!-- ========== TRACKER: SETUP ========== -->
@@ -4011,12 +4181,527 @@ const e2 = s => esc(String(s == null ? '' : s));
 /* ==================== Spielgruppe: Spieler, Verlauf, eigene Begriffe ==================== */
 const GKEY = 'spiele-gruppe', UIKEY = 'spiele-ui';
 const LISTS = ['players', 'games', 'cats', 'scns', 'extras'];
-const GAME_TYPES = ['flip7', 'uno', 'tracker', 'imposter'];
+/* ==================== WERWOLF ====================
+   Ein Handy, die Spielleitung spielt nicht mit. Ablauf: Spieler → Rollen wählen → Handy herumgeben (jeder sieht
+   geheim seine Rolle) → die Spielleitung wird Schritt für Schritt durch Nacht und Tag geführt: Vorlesetext,
+   Auswahl am Handy, Folgen (Liebespaar, Jäger, Hauptmann) und Siegprüfung rechnet die App.
+   Nur gewählte Rollen werden aufgerufen, tote Rollen entfallen (ihre Karte ist beim Tod aufgedeckt).
+   Zustand nur auf diesem Gerät (localStorage „ww-state“); jeder Schritt lässt sich mit „Zurück“ rückgängig machen. */
+const WW = (() => {
+  const KEY = 'ww-state', HMAX = 60, MIN = 5;
+  const ROLES = {
+    wolf:     { name: 'Werwolf', art: 'ein Werwolf', icon: '🐺', team: 'wolf',
+                short: 'Sucht sich nachts mit den anderen Werwölfen ein Opfer.',
+                card: 'Nachts wacht ihr Werwölfe gemeinsam auf und sucht euch ein Opfer aus. Tagsüber tust du so, als wärst du ein harmloser Dorfbewohner.' },
+    villager: { name: 'Dorfbewohner', art: 'ein Dorfbewohner', icon: '🧑‍🌾', team: 'village',
+                short: 'Keine Fähigkeit – findet tagsüber die Werwölfe.',
+                card: 'Du hast keine besondere Fähigkeit. Finde mit dem Dorf heraus, wer die Werwölfe sind, und stimme klug ab.' },
+    seer:     { name: 'Seherin', art: 'die Seherin', icon: '🔮', team: 'village',
+                short: 'Sieht jede Nacht die Rolle eines Spielers.',
+                card: 'Jede Nacht darfst du dir die Rolle eines Spielers ansehen. Nutze dein Wissen, ohne dich zu verraten.' },
+    witch:    { name: 'Hexe', art: 'die Hexe', icon: '🧪', team: 'village',
+                short: 'Hat einen Heiltrank und einen Gifttrank, je einmal.',
+                card: 'Du erfährst nachts das Opfer der Werwölfe. Einmal im Spiel kannst du es heilen, einmal kannst du jemanden vergiften.' },
+    hunter:   { name: 'Jäger', art: 'der Jäger', icon: '🏹', team: 'village',
+                short: 'Nimmt beim Sterben einen Spieler mit in den Tod.',
+                card: 'Wenn du stirbst, egal wie, darfst du sofort einen anderen Spieler erschießen.' },
+    cupid:    { name: 'Amor', art: 'Amor', icon: '💘', team: 'village',
+                short: 'Verliebt in der ersten Nacht zwei Spieler.',
+                card: 'In der ersten Nacht bestimmst du zwei Verliebte. Stirbt einer, stirbt der andere vor Kummer. Sind die beiden in verschiedenen Teams, gewinnen sie nur, wenn am Ende nur noch sie leben.' },
+    guard:    { name: 'Beschützer', art: 'der Beschützer', icon: '🛡️', team: 'village',
+                short: 'Schützt jede Nacht einen Spieler vor den Werwölfen.',
+                card: 'Jede Nacht beschützt du einen Spieler vor den Werwölfen, auch dich selbst – nur nicht zweimal hintereinander dieselbe Person.' },
+    girl:     { name: 'Kleines Mädchen', art: 'das kleine Mädchen', icon: '👧', team: 'village',
+                short: 'Darf nachts bei den Werwölfen heimlich blinzeln.',
+                card: 'Wenn die Werwölfe erwachen, darfst du heimlich blinzeln. Lass dich dabei bloß nicht erwischen.' },
+    elder:    { name: 'Dorfältester', art: 'der Dorfälteste', icon: '👴', team: 'village',
+                short: 'Überlebt den ersten Angriff der Werwölfe.',
+                card: 'Du bist zäh: Den ersten Angriff der Werwölfe überlebst du.' },
+    fool:     { name: 'Dorfdepp', art: 'der Dorfdepp', icon: '🤪', team: 'village',
+                short: 'Überlebt die erste Abstimmung gegen sich, darf danach nicht mehr abstimmen.',
+                card: 'Stimmt das Dorf dich raus, wirst du als Dorfdepp erkannt und bleibst am Leben. Danach darfst du aber nicht mehr abstimmen.' },
+    white:    { name: 'Weißer Werwolf', art: 'der weiße Werwolf', icon: '🐺', white: true, team: 'wolf',
+                short: 'Werwolf, der jede zweite Nacht einen Werwolf töten darf. Gewinnt nur allein.',
+                card: 'Du wachst mit den Werwölfen auf. Jede zweite Nacht darfst du zusätzlich allein einen Werwolf töten. Du gewinnst nur, wenn du als Letzter übrig bist.' },
+  };
+  const SPECIAL = ['seer', 'witch', 'hunter', 'cupid', 'guard', 'girl', 'elder', 'fool', 'white'];
+  const SUGGEST_FROM = { seer: 5, witch: 6, hunter: 7, cupid: 8, guard: 10, girl: 12 };   // Vorschlag: ab so vielen Spielern
+  const TITLES = { ready: 'Start', sleep: 'Einschlafen', cupid: 'Amor', lovers: 'Verliebte', guard: 'Beschützer', seer: 'Seherin',
+    wolves: 'Werwölfe', white: 'Weißer Werwolf', witch: 'Hexe', dawn: 'Morgen', captain: 'Hauptmann', vote: 'Abstimmung',
+    verdict: 'Urteil', hunter: 'Jäger', news: 'Schuss', successor: 'Nachfolger', end: 'Ende' };
+  const SICON = { ready: '🃏', sleep: '🌙', cupid: '💘', lovers: '💞', guard: '🛡️', seer: '🔮', wolves: '🐺', white: '<span class="ww-white">🐺</span>',
+    witch: '🧪', dawn: '🌅', captain: '🎖️', vote: '🗳️', verdict: '⚖️', hunter: '🏹', news: '🏹', successor: '🎖️', end: '🏁' };
+  const CAUSE = { wolves: 'von den Werwölfen gefressen', white: 'vom weißen Werwolf getötet', poison: 'von der Hexe vergiftet',
+    grief: 'vor Kummer gestorben', vote: 'vom Dorf hingerichtet', shot: 'vom Jäger erschossen' };
+  const WIN = {
+    village: ['🏡', 'Das Dorf gewinnt', 'Alle Werwölfe sind besiegt', 'Dorf'],
+    wolves:  ['🐺', 'Die Werwölfe gewinnen', 'Im Dorf leben nur noch Werwölfe', 'Werwölfe'],
+    lovers:  ['💞', 'Das Liebespaar gewinnt', 'Nur die beiden Verliebten sind übrig', 'Liebespaar'],
+    white:   ['🐺', 'Der weiße Werwolf gewinnt', 'Er ist als Letzter übrig', 'Weißer Werwolf'],
+    none:    ['🪦', 'Niemand gewinnt', 'Ohne Ergebnis beendet', ''],
+  };
+
+  /* ---------- Zustand ---------- */
+  let S = lsGet(KEY, null);
+  if(!S || typeof S !== 'object') S = {};
+  S.players = Array.isArray(S.players) ? S.players.filter(n => typeof n === 'string' && n.trim()) : [];
+  S.cfg = S.cfg && typeof S.cfg === 'object' && S.cfg.roles ? S.cfg : null;
+  S.game = S.game && typeof S.game === 'object' && Array.isArray(S.game.ps) && Array.isArray(S.game.steps) ? S.game : null;
+  const save = () => lsSet(KEY, S);
+
+  const R = k => ROLES[k] || ROLES.villager;
+  const icon = k => R(k).white ? `<span class="ww-white">${R(k).icon}</span>` : R(k).icon;
+  const has = (g, k) => g.ps.some(p => p.role === k);
+  const alive = (g, k) => g.ps.some(p => p.role === k && p.alive);
+  const idxOf = (g, k) => g.ps.findIndex(p => p.role === k);
+  const isWolf = (g, i) => R(g.ps[i].role).team === 'wolf';
+  const aliveIdx = g => g.ps.map((p, i) => p.alive ? i : -1).filter(i => i >= 0);
+  const nm = (g, i) => `<b>${e2(g.ps[i].name)}</b>`;
+  const listNames = (g, list) => { const a = list.map(i => nm(g, i)); return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1]; };
+  const phaseLabel = g => `${g.phase.t === 'night' ? 'Nacht' : 'Tag'} ${g.phase.n}`;
+  const running = g => !!(g && g.stage === 'play' && g.steps[0] && g.steps[0].k !== 'end');
+
+  /* ---------- Spieler ---------- */
+  function openSetup(){ renderSetup(); show('scr-ww-setup'); }
+  function addPlayer(){
+    const inp = $id('ww-name-input'), name = inp.value.trim().replace(/\s+/g, ' ').slice(0, 40);
+    if(!name) return;
+    if(S.players.some(n => lc(n) === lc(name))){ notify(`„${name}“ ist schon dabei.`); inp.select(); return; }
+    S.players.push(name); ensurePlayer(name);
+    inp.value = ''; inp.focus(); save(); renderSetup();
+  }
+  function removePlayer(i){ S.players.splice(i, 1); save(); renderSetup(); }
+  function chip(pid){
+    const p = G.players.find(x => x.id === pid); if(!p) return;
+    const i = S.players.findIndex(n => lc(n) === lc(p.name));
+    if(i >= 0) S.players.splice(i, 1); else S.players.push(p.name);
+    save(); renderSetup();
+  }
+  function renderSetup(){
+    const n = S.players.length;
+    $id('ww-setup-list').innerHTML = n ? S.players.map((nmx, i) => `<div class="prow"><span class="dot" style="background:${COLORS[i % COLORS.length]}"></span>
+      <span>${e2(nmx)}</span><button class="del" onclick="WW.removePlayer(${i})" aria-label="${e2(nmx)} entfernen">✕</button></div>`).join('')
+      : '<div class="empty">Noch keine Spieler.<br>Füge oben Namen hinzu.</div>';
+    $id('ww-setup-sub').textContent = n ? `${n} Spieler · ohne Spielleitung` : `Ohne Spielleitung · mindestens ${MIN}`;
+    const b = $id('ww-next-btn');
+    b.disabled = n < MIN;
+    b.textContent = n && n < MIN ? `Noch ${MIN - n} ${MIN - n === 1 ? 'Spieler' : 'Spieler'} nötig` : 'Weiter zu den Rollen';
+    renderChips('ww-setup-chips', S.players.map(x => ({ name: x })), 'WW.chip');
+  }
+
+  /* ---------- Rollen wählen ---------- */
+  function suggest(n){
+    const c = { auto: true, wolves: n <= 7 ? 1 : n <= 11 ? 2 : n <= 16 ? 3 : 4, roles: {}, captain: !!(S.cfg && S.cfg.captain) };
+    Object.keys(SUGGEST_FROM).forEach(k => { if(n >= SUGGEST_FROM[k]) c.roles[k] = true; });
+    return c;
+  }
+  function cfg(){ if(!S.cfg || S.cfg.auto) S.cfg = suggest(S.players.length); return S.cfg; }
+  function counts(){
+    const c = cfg(), n = S.players.length, sp = SPECIAL.filter(k => c.roles[k]);
+    const vil = n - c.wolves - sp.length, wolfTeam = c.wolves + (c.roles.white ? 1 : 0);
+    const err = vil < 0 ? `Zu viele Rollen für ${n} Spieler – nimm ${-vil === 1 ? 'eine Rolle' : -vil + ' Rollen'} weg.`
+      : wolfTeam * 2 >= n ? 'Zu viele Werwölfe – das Dorf hätte keine Chance.' : '';
+    return { n, c, sp, vil, err };
+  }
+  function openRoles(){ if(S.players.length < MIN){ openSetup(); return; } renderRoles(); show('scr-ww-roles'); }
+  function renderRoles(){
+    const { n, c, sp, vil, err } = counts();
+    $id('ww-roles-sub').textContent = `${n} Spieler · ohne Spielleitung`;
+    const parts = [`${c.wolves} ${c.wolves === 1 ? 'Werwolf' : 'Werwölfe'}`].concat(sp.map(k => R(k).name));
+    if(vil > 0) parts.push(`${vil} Dorfbewohner`);
+    const maxW = Math.max(1, Math.floor((n - 1) / 2));
+    const row = k => `<button class="ww-role" aria-pressed="${!!c.roles[k]}" onclick="WW.toggleRole('${k}')"><span class="ri">${icon(k)}</span>
+      <span class="rb"><b>${R(k).name}</b><small>${R(k).short}</small></span><span class="rc"></span></button>`;
+    $id('ww-roles-body').innerHTML = `
+      <div class="ww-sum${err ? ' bad' : ''}"><b>${parts.join(' · ')}</b>${err ? `<p>${err}</p>` : ''}</div>
+      <div class="uno-sect">Werwölfe</div>
+      <div class="ww-roles"><div class="ww-role"><span class="ri">${icon('wolf')}</span><span class="rb"><b>Werwölfe</b><small>${R('wolf').short}</small></span>
+        <span class="ww-step"><button onclick="WW.wolves(-1)" aria-label="Ein Werwolf weniger" ${c.wolves <= 1 ? 'disabled' : ''}>−</button><b>${c.wolves}</b>
+        <button onclick="WW.wolves(1)" aria-label="Ein Werwolf mehr" ${c.wolves >= maxW ? 'disabled' : ''}>+</button></span></div></div>
+      <div class="uno-sect">Sonderrollen</div>
+      <div class="ww-roles">${SPECIAL.map(row).join('')}</div>
+      <div class="uno-sect">Regel</div>
+      <div class="ww-roles"><button class="ww-role" aria-pressed="${!!c.captain}" onclick="WW.toggleCaptain()"><span class="ri">🎖️</span>
+        <span class="rb"><b>Hauptmann wählen</b><small>Am ersten Tag gewählt, seine Stimme zählt doppelt.</small></span><span class="rc"></span></button></div>
+      <div class="ww-actions"><button class="primary" id="ww-deal-btn" onclick="WW.deal()" ${err ? 'disabled' : ''}>Rollen verteilen</button>
+        <button class="ghost" onclick="WW.suggestNow()">Vorschlag für ${n} Spieler</button></div>`;
+  }
+  function toggleRole(k){ const c = cfg(); c.auto = false; c.roles[k] = !c.roles[k]; save(); renderRoles(); }
+  function toggleCaptain(){ const c = cfg(); c.captain = !c.captain; save(); renderRoles(); }
+  function wolves(d){ const c = cfg(); c.auto = false; c.wolves = Math.max(1, Math.min(Math.max(1, Math.floor((S.players.length - 1) / 2)), c.wolves + d)); save(); renderRoles(); }
+  function suggestNow(){ S.cfg = suggest(S.players.length); save(); renderRoles(); }
+
+  /* ---------- Verteilen: Handy herumgeben ---------- */
+  function shuffle(a){ for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function deal(){
+    const { n, c, sp, vil, err } = counts(); if(err || n < MIN) return;
+    const bag = shuffle(Array(c.wolves).fill('wolf').concat(sp, Array(Math.max(0, vil)).fill('villager')));
+    S.game = { v: 1, startedAt: nowISO(), stage: 'deal', deal: 0, captainRule: !!c.captain,
+      ps: S.players.map((name, i) => ({ name, pid: pidFor(name), role: bag[i], alive: true, cause: null, when: '' })),
+      phase: { t: 'night', n: 1 }, steps: [], done: [], sel: [],
+      lovers: null, prot: null, lastProt: null, victim: null, white: null, poison: null, healed: false,
+      potions: { heal: true, poison: true }, elder: 1, fool: false, captain: null, winner: null, savedId: null, hist: [] };
+    save(); showPass();
+  }
+  function showPass(){
+    const g = S.game, p = g.ps[g.deal];
+    $id('ww-pass-name').textContent = p.name;
+    $id('ww-pass-progress').textContent = `Spieler ${g.deal + 1} von ${g.ps.length}`;
+    show('scr-ww-pass');
+  }
+  function showRole(){
+    const g = S.game, p = g.ps[g.deal], r = R(p.role);
+    $id('ww-role-player').textContent = p.name;
+    const card = $id('ww-role-card');
+    card.className = 'role-card ww-card ' + r.team;
+    card.innerHTML = `<div class="ww-ci">${icon(p.role)}</div><div class="role-label">Deine Rolle</div><div class="role-name">${r.name}</div>
+      <div class="ww-team">${r.team === 'wolf' ? 'Team Werwölfe' : 'Team Dorf'}</div><p>${r.card}</p>`;
+    $id('ww-role-next').textContent = g.deal + 1 < g.ps.length ? 'Verstanden – weitergeben' : 'Verstanden';
+    show('scr-ww-role');
+  }
+  function nextDeal(){
+    const g = S.game; g.deal++;
+    if(g.deal < g.ps.length){ save(); showPass(); return; }
+    g.stage = 'play'; g.phase = { t: 'night', n: 1 }; g.done = [];
+    g.steps = [{ k: 'ready' }].concat(nightSteps(g));
+    save(); openGame();
+  }
+  function quitDeal(){
+    ask('Verteilen abbrechen?', () => { S.game = null; save(); openRoles(); }, 'Ja, abbrechen', null,
+      { detail: 'Die Rollen werden beim nächsten Mal neu gemischt.', noLabel: 'Weiter verteilen' });
+  }
+
+  /* ---------- Ablauf ---------- */
+  function nightSteps(g){
+    const n = g.phase.n, s = [{ k: 'sleep' }];
+    if(n === 1 && has(g, 'cupid')) s.push({ k: 'cupid' }, { k: 'lovers' });
+    if(alive(g, 'guard')) s.push({ k: 'guard' });
+    if(alive(g, 'seer')) s.push({ k: 'seer' });
+    s.push({ k: 'wolves' });
+    if(n % 2 === 0 && alive(g, 'white') && aliveIdx(g).some(i => isWolf(g, i) && g.ps[i].role !== 'white')) s.push({ k: 'white' });
+    if(alive(g, 'witch')) s.push({ k: 'witch' });
+    s.push({ k: 'dawn' });
+    return s;
+  }
+  function daySteps(g){
+    const s = [];
+    if(g.captainRule && g.captain == null) s.push({ k: 'captain' });
+    s.push({ k: 'vote' });
+    return s;
+  }
+  function startPhase(g){
+    g.done = [];
+    if(g.phase.t === 'night'){ g.phase = { t: 'day', n: g.phase.n }; g.steps = daySteps(g); }
+    else { g.phase = { t: 'night', n: g.phase.n + 1 }; g.steps = nightSteps(g); }
+  }
+  /* Tod mit Folgen: Verliebte sterben mit */
+  function kill(g, i, cause, out, of){
+    const p = g.ps[i]; if(!p || !p.alive) return;
+    p.alive = false; p.cause = cause; p.when = phaseLabel(g);
+    out.push(of != null ? { i, cause, of } : { i, cause });
+    if(g.lovers && g.lovers.includes(i)){ const j = g.lovers[0] === i ? g.lovers[1] : g.lovers[0]; if(g.ps[j].alive) kill(g, j, 'grief', out, i); }
+  }
+  /* Auflösung der Nacht, wenn der Morgen beginnt */
+  function resolveNight(g, st){
+    const d = [], notes = [], v = g.victim;
+    if(v != null){
+      if(g.prot === v) notes.push(`${nm(g, v)} wurde angegriffen, war aber beschützt.`);
+      else if(g.healed) notes.push(`${nm(g, v)} wurde von der Hexe geheilt.`);
+      else if(g.ps[v].role === 'elder' && g.elder > 0){ g.elder--; notes.push(`${nm(g, v)} (Dorfältester) hat den Angriff überlebt.`); }
+      else kill(g, v, 'wolves', d);
+    }
+    if(g.white != null) kill(g, g.white, 'white', d);
+    if(g.poison != null) kill(g, g.poison, 'poison', d);
+    d.filter(x => x.cause !== 'grief').forEach(x => notes.push(`${nm(g, x.i)}: ${CAUSE[x.cause]}.`));
+    st.dead = d; st.notes = notes;
+    g.lastProt = g.prot; g.prot = null; g.victim = null; g.white = null; g.poison = null; g.healed = false;
+  }
+  /* Folgen von Todesfällen: Jäger schießt, Hauptmann bestimmt Nachfolger; danach Siegprüfung */
+  function after(g, dead){
+    const add = [];
+    dead.forEach(x => { if(g.ps[x.i].role === 'hunter') add.push({ k: 'hunter', who: x.i }); });
+    if(g.captain != null && dead.some(x => x.i === g.captain)){ add.push({ k: 'successor', from: g.captain }); g.captain = null; }
+    g.steps.splice(1, 0, ...add);
+    if(!add.some(a => a.k === 'hunter')) settle(g);
+  }
+  function settle(g){ const w = winner(g); if(w){ g.winner = w; g.steps.splice(1); g.steps.push({ k: 'end' }); } }
+  function teamOf(g, i){
+    if(g.lovers && g.lovers.includes(i)){ const [a, b] = g.lovers; if(R(g.ps[a].role).team !== R(g.ps[b].role).team) return 'lovers'; }
+    return g.ps[i].role === 'white' ? 'white' : R(g.ps[i].role).team;
+  }
+  function winner(g){
+    const al = aliveIdx(g);
+    if(!al.length) return 'none';
+    if(g.lovers && al.length === 2 && al.every(i => g.lovers.includes(i)) && teamOf(g, al[0]) === 'lovers') return 'lovers';
+    const w = al.filter(i => isWolf(g, i));
+    if(!w.length) return 'village';
+    if(w.length === al.length) return al.length === 1 && g.ps[al[0]].role === 'white' ? 'white' : 'wolves';
+    return null;
+  }
+  function winSet(g){
+    const set = new Set(), want = { village: 'village', wolves: 'wolf', lovers: 'lovers', white: 'white' }[g.winner];
+    g.ps.forEach((p, i) => { if(want && teamOf(g, i) === want) set.add(i); });
+    return set;
+  }
+  function deathLine(g, x){
+    const p = g.ps[x.i], who = nm(g, x.i), was = `${e2(p.name)} war <b>${R(p.role).art}</b>.`;
+    if(x.cause === 'grief') return `${who} stirbt vor Kummer um ${nm(g, x.of)}. ${was}`;
+    if(x.cause === 'vote') return `${who} wird vom Dorf hingerichtet. ${was}`;
+    if(x.cause === 'shot') return `${who} wird vom Jäger erschossen. ${was}`;
+    return `${who} ist heute Nacht gestorben. ${was}`;
+  }
+  const W8 = '<span class="pause">(warten)</span>';
+  const DEAD_HINT = 'Die Toten zeigen ihre Karte und sprechen ab jetzt nicht mehr.';
+  /* Inhalt eines Schritts: Vorlesetext, Hinweis für die Spielleitung, Auswahl */
+  function view(g, st){
+    const N = g.phase.n, first = N === 1, sel = g.sel || [];
+    switch(st.k){
+      case 'ready': return { say: ['Alle kennen jetzt ihre Rolle.'], hint: 'Gib das Handy der Spielleitung. Sie spielt nicht mit und liest ab jetzt bei jedem Schritt den Text im Kasten vor.', next: 'Nacht 1 beginnen' };
+      case 'sleep': return { say: [first ? 'Es wird Nacht im Dorf. Alle schließen die Augen.' : 'Es wird wieder Nacht. Alle schließen die Augen.'],
+        hint: 'Warte, bis wirklich alle die Augen zu haben. Sprich nachts immer gleich ruhig, damit niemand an deiner Stimme etwas merkt.' };
+      case 'cupid': return { say: ['Amor erwacht.', 'Amor, zeig auf zwei Menschen, die sich unsterblich ineinander verlieben.', `${W8} Amor schläft wieder ein.`],
+        hint: `Amor ist ${nm(g, idxOf(g, 'cupid'))}. Tippe die beiden an, auf die Amor zeigt.`, pick: { opts: aliveIdx(g), n: 2 } };
+      case 'lovers': { const [a, b] = g.lovers || [];
+        return { say: ['Ich berühre jetzt die beiden Verliebten an der Schulter.', 'Ihr Verliebten, öffnet die Augen und seht euch an. Stirbt einer von euch, stirbt der andere vor Kummer.', `${W8} Die Verliebten schlafen wieder ein.`],
+          hint: `Tippe ${nm(g, a)} und ${nm(g, b)} an der Schulter an.${teamOf(g, a) === 'lovers' ? ' Die beiden sind in verschiedenen Teams – sie gewinnen nur, wenn am Ende nur noch sie leben.' : ''}` }; }
+      case 'guard': return { say: ['Der Beschützer erwacht.', 'Beschützer, wen möchtest du heute Nacht beschützen?', `${W8} Der Beschützer schläft wieder ein.`],
+        hint: `Beschützer ist ${nm(g, idxOf(g, 'guard'))}.`, pick: { opts: aliveIdx(g), n: 1, dis: g.lastProt != null ? { [g.lastProt]: 'letzte Nacht' } : {} } };
+      case 'seer': { const a = idxOf(g, 'seer'), t = sel[0] >= 0 ? sel[0] : null;
+        return { say: ['Die Seherin erwacht.', 'Seherin, zeig auf den Menschen, dessen wahre Rolle du sehen möchtest.', '<span class="pause">(Handy zeigen)</span> Die Seherin schläft wieder ein.'],
+          hint: `Seherin ist ${nm(g, a)}. Tippe an, auf wen sie zeigt, und zeig ihr dann das Handy.`, pick: { opts: aliveIdx(g).filter(i => i !== a), n: 1 },
+          extra: t != null ? `<div class="ww-reveal${isWolf(g, t) ? ' wolf' : ''}"><span class="ri">${icon(g.ps[t].role)}</span><b>${R(g.ps[t].role).name}</b><small>${e2(g.ps[t].name)}</small></div>` : '' }; }
+      case 'wolves': { const w = aliveIdx(g).filter(i => isWolf(g, i));
+        return { say: [first ? 'Die Werwölfe erwachen und erkennen einander.' : 'Die Werwölfe erwachen.', 'Werwölfe, einigt euch leise auf ein Opfer und zeigt darauf.', `${W8} Die Werwölfe schlafen wieder ein.`],
+          hint: `${w.length === 1 ? 'Werwolf' : 'Werwölfe'}: ${listNames(g, w)}.${alive(g, 'girl') ? ' Das kleine Mädchen darf jetzt heimlich blinzeln.' : ''}`,
+          pick: { opts: aliveIdx(g).filter(i => !isWolf(g, i)), n: 1 } }; }
+      case 'white': { const a = idxOf(g, 'white');
+        return { say: ['Der weiße Werwolf erwacht.', 'Weißer Werwolf, willst du einen der anderen Werwölfe töten? Dann zeig auf ihn.', `${W8} Der weiße Werwolf schläft wieder ein.`],
+          hint: `Weißer Werwolf ist ${nm(g, a)}. Er darf jede zweite Nacht töten.`, pick: { opts: aliveIdx(g).filter(i => isWolf(g, i) && i !== a), n: 1, none: 'Niemanden' } }; }
+      case 'witch': { const a = idxOf(g, 'witch'), v = g.victim, P = g.potions, say = ['Die Hexe erwacht.'], notes = [`Hexe ist ${nm(g, a)}.`];
+        if(P.heal || P.poison){
+          say.push(v != null ? 'Hexe, das ist das Opfer dieser Nacht. <span class="pause">(auf das Opfer zeigen)</span>' : 'Hexe, heute Nacht gibt es kein Opfer.');
+          if(P.heal && v != null) say.push('Willst du es mit deinem Heiltrank retten?');
+          if(P.poison) say.push('Willst du jemanden mit deinem Gifttrank töten?');
+        }
+        say.push(`${W8} Die Hexe schläft wieder ein.`);
+        if(v != null) notes.push(`Opfer der Werwölfe: ${nm(g, v)}.`);
+        if(v != null && g.prot === v) notes.push(`${nm(g, v)} ist heute beschützt und überlebt ohnehin.`);
+        else if(v != null && g.ps[v].role === 'elder' && g.elder > 0) notes.push(`${nm(g, v)} ist der Dorfälteste und überlebt den ersten Angriff ohnehin.`);
+        if(!P.heal && !P.poison) notes.push('Beide Tränke sind verbraucht – ruf die Hexe trotzdem kurz auf, damit niemand etwas merkt.');
+        else { if(!P.heal) notes.push('Heiltrank verbraucht.'); if(!P.poison) notes.push('Gifttrank verbraucht.'); }
+        const extra = P.heal && v != null ? `<div class="ww-lbl">Heiltrank für ${e2(g.ps[v].name)}?</div><div class="ww-seg">
+          <button class="ww-p" aria-pressed="${!st.heal}" onclick="WW.heal(false)">Nein</button><button class="ww-p" aria-pressed="${!!st.heal}" onclick="WW.heal(true)">Ja, heilen</button></div>` : '';
+        return { say, hint: notes.join(' '), extra, pick: P.poison ? { label: 'Gifttrank', opts: aliveIdx(g).filter(i => i !== a), n: 1, none: 'Niemanden vergiften' } : null, pickLast: true }; }
+      case 'dawn': { const d = st.dead || [], say = ['Es wird Tag. Alle öffnen die Augen.'];
+        if(!d.length) say.push('Heute Nacht ist niemand gestorben.');
+        d.forEach(x => say.push(deathLine(g, x)));
+        const notes = (st.notes || []).length ? ['Nur für dich: ' + st.notes.join(' ')] : [];
+        if(d.length) notes.push(DEAD_HINT);
+        return { say, hint: notes.join(' ') }; }
+      case 'captain': return { say: ['Wählt jetzt einen Hauptmann. Seine Stimme zählt bei jeder Abstimmung doppelt.'], hint: 'Tippe an, wer gewählt wurde.', pick: { opts: aliveIdx(g), n: 1 } };
+      case 'vote': { const notes = [];
+        if(g.captain != null && g.ps[g.captain].alive) notes.push(`Hauptmann ${nm(g, g.captain)} zählt doppelt und entscheidet bei Gleichstand.`);
+        else notes.push('Bei Gleichstand wird heute niemand hingerichtet.');
+        const f = idxOf(g, 'fool'); if(g.fool && f >= 0 && g.ps[f].alive) notes.push(`${nm(g, f)} (Dorfdepp) darf nicht mehr abstimmen.`);
+        notes.push('Tippe an, wer die meisten Stimmen hat.');
+        return { say: ['Diskutiert jetzt, wer ein Werwolf sein könnte.', 'Wenn ihr so weit seid: Auf drei zeigt jeder auf einen Verdächtigen. Eins, zwei, drei!'],
+          hint: notes.join(' '), pick: { opts: aliveIdx(g), n: 1, none: 'Niemand (Gleichstand)', need: true } }; }
+      case 'verdict':
+        if(st.none) return { say: ['Heute wird niemand hingerichtet.'] };
+        if(st.fool != null) return { say: [`${nm(g, st.fool)} ist der Dorfdepp! ${e2(g.ps[st.fool].name)} bleibt am Leben, darf aber ab jetzt nicht mehr abstimmen.`] };
+        return { say: (st.dead || []).map(x => deathLine(g, x)), hint: DEAD_HINT };
+      case 'hunter': return { say: [`${nm(g, st.who)} war der Jäger und nimmt noch jemanden mit in den Tod.`, 'Jäger, auf wen schießt du?'],
+        hint: 'Tippe an, auf wen der Jäger zeigt.', pick: { opts: aliveIdx(g), n: 1, none: 'Niemanden', need: true } };
+      case 'news': return { say: (st.dead || []).map(x => deathLine(g, x)), hint: DEAD_HINT };
+      case 'successor': return { say: [`${nm(g, st.from)} war Hauptmann und bestimmt jetzt einen Nachfolger.`], hint: 'Tippe an, wen der Hauptmann bestimmt.', pick: { opts: aliveIdx(g), n: 1 } };
+    }
+    return { say: [] };
+  }
+  function ready(v, g){
+    const p = v.pick, s = g.sel || [];
+    if(!p) return true;
+    if(p.n === 2) return s.filter(x => x >= 0).length === 2;
+    if(p.none && !p.need) return true;
+    return s.length > 0;
+  }
+  function apply(g, st){
+    const s = g.sel || [], t = s[0] != null && s[0] >= 0 ? s[0] : null;
+    switch(st.k){
+      case 'cupid': g.lovers = s.filter(x => x >= 0).slice(0, 2); break;
+      case 'guard': g.prot = t; break;
+      case 'wolves': g.victim = t; break;
+      case 'white': g.white = t; break;
+      case 'witch':
+        if(st.heal && g.potions.heal && g.victim != null){ g.healed = true; g.potions.heal = false; }
+        if(t != null && g.potions.poison){ g.poison = t; g.potions.poison = false; }
+        break;
+      case 'dawn': case 'verdict': case 'news': after(g, st.dead || []); break;
+      case 'captain': case 'successor': g.captain = t; break;
+      case 'vote': {
+        const v = { k: 'verdict' };
+        if(t == null) v.none = true;
+        else if(g.ps[t].role === 'fool' && !g.fool){ g.fool = true; v.fool = t; }
+        else { v.dead = []; kill(g, t, 'vote', v.dead); }
+        g.steps.splice(1, 0, v); break;
+      }
+      case 'hunter':
+        if(t != null){ const d = []; kill(g, t, 'shot', d); g.steps.splice(1, 0, { k: 'news', dead: d }); }
+        else settle(g);
+        break;
+    }
+  }
+  function pushHist(g){ const c = Object.assign({}, g); delete c.hist; g.hist.push(JSON.stringify(c)); if(g.hist.length > HMAX) g.hist.shift(); }
+  /* beim Betreten eines Schritts: Nacht auflösen bzw. Ergebnis speichern */
+  function enter(g){
+    const st = g.steps[0];
+    if(st.k === 'dawn' && !st.dead) resolveNight(g, st);
+    if(st.k === 'end' && !g.savedId) record(g);
+  }
+  function next(){
+    const g = S.game; if(!g || g.stage !== 'play') return;
+    const st = g.steps[0]; if(!st || st.k === 'end') return;
+    if(!ready(view(g, st), g)) return;
+    pushHist(g);
+    apply(g, st);
+    g.done.push(st.k); g.steps.shift(); g.sel = [];
+    if(!g.steps.length) startPhase(g);
+    enter(g);
+    save(); render(); window.scrollTo(0, 0);
+  }
+  function back(){
+    const g = S.game; if(!g || !g.hist.length) return;
+    if(g.savedId && G.games.some(x => x.id === g.savedId)){ removeItem('games', g.savedId); }
+    const prev = JSON.parse(g.hist.pop()); prev.hist = g.hist; S.game = prev;
+    save(); render(); window.scrollTo(0, 0);
+  }
+  function pick(i){
+    const g = S.game; if(!g) return;
+    const v = view(g, g.steps[0]), p = v.pick; if(!p) return;
+    if(i < 0) g.sel = [-1];
+    else if(p.n === 1) g.sel = [i];
+    else { const s = (g.sel || []).filter(x => x >= 0); g.sel = s.includes(i) ? s.filter(x => x !== i) : s.concat(i).slice(-p.n); }
+    save(); render();
+  }
+  function heal(on){ const g = S.game; if(!g) return; g.steps[0].heal = !!on; save(); render(); }
+  function record(g){
+    if(!g.winner || g.winner === 'none') return;
+    const ws = winSet(g);
+    const players = g.ps.map((p, i) => ({ playerId: pidFor(p.name, p.pid), name: p.name, score: null, place: ws.has(i) ? 1 : 2, role: R(p.role).name }))
+      .sort((a, b) => a.place - b.place);
+    const rec = recordGame('werwolf', players, { startedAt: g.startedAt, winner: WIN[g.winner][3], meta: { result: g.winner, nights: g.phase.n } });
+    g.savedId = rec.id;
+  }
+
+  /* ---------- Ansicht der Spielleitung ---------- */
+  function openGame(){ render(); show('scr-ww-game'); }
+  function render(){
+    const g = S.game, el = $id('ww-game-body'); if(!el) return;
+    if(!g || g.stage !== 'play' || !g.steps[0]){ el.innerHTML = ''; return; }
+    const st = g.steps[0], night = g.phase.t === 'night';
+    $id('ww-game-title').textContent = st.k === 'end' ? 'Werwolf' : phaseLabel(g);
+    $id('ww-game-sub').textContent = `${aliveIdx(g).length} von ${g.ps.length} leben`;
+    if(st.k === 'end'){ el.innerHTML = endHtml(g); return; }
+    const v = view(g, st), s = g.sel || [];
+    const prog = g.done.map(k => `<span class="done">✓ ${TITLES[k]}</span>`).concat(g.steps.map((x, i) => `<span${i ? '' : ' class="cur"'}>${TITLES[x.k]}</span>`)).join('');
+    const p = v.pick;
+    const pk = p ? `${p.label ? `<div class="ww-lbl">${p.label}</div>` : ''}<div class="ww-pick">${p.opts.map(i => {
+        const dis = p.dis && p.dis[i];
+        return `<button class="ww-p" aria-pressed="${s.includes(i)}" ${dis ? 'disabled' : ''} onclick="WW.pick(${i})">${e2(g.ps[i].name)}${dis ? `<small>${dis}</small>` : ''}</button>`;
+      }).join('')}${p.none ? `<button class="ww-p none" aria-pressed="${s[0] === -1 || (!p.need && !s.length)}" onclick="WW.pick(-1)">${p.none}</button>` : ''}</div>` : '';
+    el.innerHTML = `<div class="ww-prog" aria-label="Schritte">${prog}</div>
+      <div class="ww-card-step ${night ? 'night' : 'day'}">
+        <h2><span class="si">${SICON[st.k] || ''}</span>${TITLES[st.k]}</h2>
+        <div class="ww-say"><span class="lbl">Vorlesen</span>${v.say.map(x => `<p>${x}</p>`).join('')}</div>
+        ${v.hint ? `<p class="ww-hint">${v.hint}</p>` : ''}
+        ${v.pickLast ? (v.extra || '') + pk : pk + (v.extra || '')}
+      </div>
+      <div class="ww-nav">${g.hist.length ? '<button class="ghost" onclick="WW.back()">Zurück</button>' : ''}<button class="primary" id="ww-next" onclick="WW.next()" ${ready(v, g) ? '' : 'disabled'}>${v.next || 'Weiter'}</button></div>`;
+  }
+  function endHtml(g){
+    const w = WIN[g.winner] || WIN.none, ws = winSet(g);
+    const rows = g.ps.map((p, i) => ({ p, i })).sort((a, b) => (ws.has(b.i) - ws.has(a.i)) || (b.p.alive - a.p.alive)).map(({ p, i }) =>
+      `<div class="ww-row${p.alive ? '' : ' dead'}${ws.has(i) ? ' win' : ''}"><span class="ri">${icon(p.role)}</span>
+        <span class="rb"><b>${e2(p.name)}</b><small>${[R(p.role).name, g.lovers && g.lovers.includes(i) ? 'verliebt' : '', p.alive ? '' : CAUSE[p.cause] + (p.when ? ' (' + p.when + ')' : '')].filter(Boolean).join(' · ')}</small></span>
+        ${ws.has(i) ? '<span class="tag" aria-label="Gewonnen">🏆</span>' : ''}</div>`).join('');
+    const nights = g.phase.n;
+    return `<div class="ww-win"><div class="wi">${w[0]}</div><h2>${w[1]}!</h2><p>${w[2]} · ${nights} ${nights === 1 ? 'Nacht' : 'Nächte'}</p>
+        ${g.savedId ? '<div class="ww-saved">✓ Im Verlauf gespeichert</div>' : ''}</div>
+      <div class="ww-list">${rows}</div>
+      <div class="ww-nav"><button class="ghost" onclick="WW.back()">Zurück</button><button class="primary" onclick="WW.again()">Neue Partie</button></div>
+      <button class="ghost" onclick="WW.openRoles()">Rollen ändern</button>
+      <button class="ghost" onclick="show('scr-spiele')">Zurück zu Spiele</button>`;
+  }
+  function again(){ S.game = null; save(); if(counts().err){ openRoles(); return; } deal(); }
+
+  /* ---------- Menü, Status, Anleitung ---------- */
+  function menu(){
+    const g = S.game, opts = [];
+    if(g && g.stage === 'play') opts.push({ label: 'Rollen und Status', sub: 'Nur für die Spielleitung', tone: 'blue', icon: 'people', run: status });
+    opts.push({ label: 'So geht Werwolf', tone: 'blue', icon: 'note', run: guide });
+    if(running(g)) opts.push({ label: 'Spiel beenden', tone: 'red', icon: 'stop', run: endManual });
+    optionsSheet('Werwolf', g && g.stage === 'play' ? phaseLabel(g) : '', opts);
+  }
+  function status(){
+    const g = S.game; if(!g) return;
+    const rows = g.ps.map((p, i) => `<div class="ww-row${p.alive ? '' : ' dead'}"><span class="ri">${icon(p.role)}</span><span class="rb"><b>${e2(p.name)}</b>
+      <small>${[R(p.role).name, g.lovers && g.lovers.includes(i) ? '💞 verliebt' : '', g.captain === i ? '🎖️ Hauptmann' : '', p.role === 'fool' && g.fool ? 'enttarnt' : '', p.alive ? '' : CAUSE[p.cause]].filter(Boolean).join(' · ')}</small></span></div>`).join('');
+    const info = [];
+    if(has(g, 'witch')) info.push(`Hexe: Heiltrank ${g.potions.heal ? 'noch da' : 'verbraucht'}, Gifttrank ${g.potions.poison ? 'noch da' : 'verbraucht'}.`);
+    if(has(g, 'elder')) info.push(`Dorfältester: Extraleben ${g.elder > 0 ? 'noch da' : 'verbraucht'}.`);
+    if(has(g, 'guard') && g.lastProt != null) info.push(`Zuletzt beschützt: ${e2(g.ps[g.lastProt].name)}.`);
+    openSheet(`<h2>Rollen und Status</h2><div class="ww-list">${rows}</div>${info.length ? `<p class="ww-hint">${info.join('<br>')}</p>` : ''}
+      <button class="btn block" style="margin-top:14px" onclick="closeSheet()">Schließen</button>`);
+  }
+  async function endManual(){
+    const v = await dlg({ title: 'Spiel beenden?', text: 'Wer hat gewonnen?', buttons: [
+      { label: 'Das Dorf', value: 'village', style: 'primary' }, { label: 'Die Werwölfe', value: 'wolves' },
+      { label: 'Ohne Ergebnis beenden', value: 'none' }, { label: 'Weiterspielen', value: null, cancel: true }] });
+    const g = S.game; if(!v || !running(g)) return;
+    pushHist(g); g.winner = v; g.steps = [{ k: 'end' }]; g.sel = []; enter(g);
+    save(); render();
+  }
+  function guide(){
+    openSheet(`<div class="ww-guide"><h2>So geht Werwolf</h2>
+      <ol class="ww-steps">
+        <li><span><b>Spielleitung bestimmen</b>Eine Person leitet das Spiel. Sie spielt nicht mit und hält das Handy.</span></li>
+        <li><span><b>Spieler und Rollen wählen</b>Alle Mitspieler eintragen, dann die Rollen aussuchen. Wer keine Sonderrolle bekommt, ist Dorfbewohner.</span></li>
+        <li><span><b>Rollen verteilen</b>Das Handy geht reihum. Jeder schaut sich seine Rolle geheim an und gibt weiter. Zum Schluss bekommt die Spielleitung das Handy.</span></li>
+        <li><span><b>Nacht</b>Alle schließen die Augen. Die Spielleitung weckt die Rollen nacheinander. Die App zeigt bei jedem Schritt, was vorzulesen ist, und merkt sich, auf wen gezeigt wird.</span></li>
+        <li><span><b>Morgen</b>Alle öffnen die Augen. Die Spielleitung sagt, wer gestorben ist. Tote zeigen ihre Rolle und sprechen ab jetzt nicht mehr.</span></li>
+        <li><span><b>Tag</b>Das Dorf diskutiert, wer ein Werwolf sein könnte, und stimmt ab. Wer die meisten Stimmen hat, wird hingerichtet.</span></li>
+        <li><span><b>Bis eine Seite gewinnt</b>Nacht und Tag wechseln sich ab. Das Dorf gewinnt, wenn alle Werwölfe tot sind. Die Werwölfe gewinnen, wenn nur noch Werwölfe leben.</span></li>
+      </ol>
+      <h3>Rollen</h3>
+      <div class="ww-guide-roles">${['wolf', 'villager'].concat(SPECIAL).map(k => `<div><span class="ri">${icon(k)}</span><span><b>${R(k).name}</b>${R(k).card}</span></div>`).join('')}</div>
+      <h3>Tipps</h3>
+      <p class="ww-hint">Nachts ganz still sein und nicht blinzeln. Die Spielleitung spricht immer gleich ruhig. Vertippt? „Zurück“ macht jeden Schritt rückgängig.</p>
+      <button class="btn block" style="margin-top:16px" onclick="closeSheet()">Schließen</button></div>`);
+  }
+
+  /* ---------- Einstieg ---------- */
+  function open(){
+    const g = S.game;
+    if(g && g.stage === 'deal' && g.deal < g.ps.length){ showPass(); return; }
+    if(running(g)){ openGame(); return; }
+    openSetup();
+  }
+  function runLabel(){ const g = S.game; return g && g.stage === 'deal' ? 'Rollen verteilen' : running(g) ? phaseLabel(g) : ''; }
+  const outcome = m => (WIN[(m || {}).result] || WIN.none)[1];
+  try{ const inp = $id('ww-name-input'); if(inp) inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); addPlayer(); } }); }catch(e){}
+
+  return { open, openSetup, openRoles, addPlayer, removePlayer, chip, renderSetup, toggleRole, toggleCaptain, wolves, suggestNow,
+    deal, showRole, nextDeal, quitDeal, pick, heal, next, back, again, menu, guide, runLabel, outcome,
+    ROLES, get state(){ return S; } };
+})();
+function openWerwolf(){ WW.open(); }
+
+const GAME_TYPES = ['flip7', 'uno', 'tracker', 'imposter', 'werwolf'];
 const GAME_INFO = {
   flip7:    { name:'Flip7',          icon:'7',  color:'var(--yellow)' },
   uno:      { name:'Uno',            icon:'🎴', color:'var(--coral)' },
   tracker:  { name:'Punkte-Tracker', icon:'🎯', color:'var(--blue)' },
   imposter: { name:'Imposter',       icon:'🕵️', color:'var(--violet)' },
+  werwolf:  { name:'Werwolf',        icon:'🐺', color:'var(--violet)' },
 };
 let G = null;                       // die (einzige) lokale Spielgruppe
 let UI = lsGet(UIKEY, {}) || {};    // nur dieses Gerät: Filter, letzte Imposter-Runde
@@ -4224,6 +4909,7 @@ function recordGame(type, players, o){
 }
 /* Mitteilung an die anderen Geräte der geteilten Spielgruppe (still, blockiert nie) */
 function pushText(g){
+  if(g.type === 'werwolf') return WW.outcome(g.meta);
   if(g.type === 'imposter'){
     const m = g.meta || {}, n = m.imposter || '';
     const many = n.includes(' & ');
@@ -4607,6 +5293,7 @@ function renderActive(){
   else if(id === 'scr-tr-setup') trRenderSetup();
   else if(id === 'scr-uno-setup') unoRenderSetup();
   else if(id === 'scr-imp-cat') impRenderCats();
+  else if(id === 'scr-ww-setup') WW.renderSetup();
   renderOwn(id);
 }
 
@@ -4631,6 +5318,7 @@ function renderSpiele(){
   $id('games-list').innerHTML =
     card('openFlip7()', 'var(--yellow)', '7', 'Flip7', 'Punktezähler · Erster bei 200 gewinnt', r.flip7)
     + card('openImposter()', 'var(--coral)', '🕵️', 'Imposter', 'Einer kennt das Wort nicht · Findet ihn!', IMPM.runLabel())
+    + card('openWerwolf()', 'var(--violet)', '🐺', 'Werwolf', 'Rollen wählen · Spielleitung Schritt für Schritt', WW.runLabel())
     + card('openTracker()', 'var(--blue)', '🎯', 'Punkte-Tracker', 'Für alle Brett- &amp; Kartenspiele', r.tracker)
     + card('openUno()', 'var(--coral)', '🎴', 'Uno-Punktetracker', 'Rundenweise zählen bis zum Ziel', r.uno)
     + card('openPoker()', 'var(--violet)', '🃏', 'Poker-Assistent', 'Gewinnwahrscheinlichkeit live berechnen', r.poker)
@@ -4671,6 +5359,7 @@ function histRow(g){
   const I = GAME_INFO[g.type];
   const sub = g.type === 'imposter'
     ? impOutcome(g.meta) + ' · ' + g.players.length + ' Spieler'
+    : g.type === 'werwolf' ? WW.outcome(g.meta) + ' · ' + g.players.length + ' Spieler'
     : g.players.map(p => p.name + (p.score != null ? ' ' + p.score : '')).join(' · ');
   return `<button class="hist-row" onclick="openGame('${g.id}')">
     <span class="hi" style="background:${I.color}">${I.icon}</span>
@@ -4717,9 +5406,10 @@ function openGame(id){
   const extra = g.type === 'uno' ? `Ziel ${g.meta.goal || '?'} · ${g.meta.mode === 'own' ? 'Jeder eigene Karten' : 'Sieger sammelt'} · ${g.meta.rounds || 0} Runden`
     : g.type === 'flip7' ? `${g.meta.rounds || 0} Runden · Ziel ${g.meta.goal || 200}`
     : g.type === 'tracker' ? (g.meta.mode === 'leben' ? 'Leben' : 'Punkte') + ` · Start ${g.meta.start ?? 0}`
+    : g.type === 'werwolf' ? WW.outcome(g.meta) + (g.meta.nights ? ` · ${g.meta.nights} ${g.meta.nights === 1 ? 'Nacht' : 'Nächte'}` : '')
     : (g.meta.result === 'imposter' ? '😈 ' : '🕵️ ') + impOutcome(g.meta);
   const rows = g.players.map(p => `<div class="gd-row"><span class="rank-badge ${p.place === 1 ? 'r1' : p.place === 2 ? 'r2' : p.place === 3 ? 'r3' : ''}">${p.place || '–'}.</span>
-    <span class="n">${e2(p.name)}${p.role === 'imposter' ? '<span class="gd-role">IMPOSTER</span>' : ''}</span>${p.score != null ? `<span class="s">${p.score}</span>` : ''}</div>`).join('');
+    <span class="n">${e2(p.name)}${p.role === 'imposter' ? '<span class="gd-role">IMPOSTER</span>' : g.type === 'werwolf' && p.role ? `<span class="gd-role${/werwolf/i.test(p.role) ? '' : ' vil'}">${e2(p.role)}</span>` : ''}</span>${p.score != null ? `<span class="s">${p.score}</span>` : ''}</div>`).join('');
   const body = `<div class="gd-meta">${d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}, ${fmtTime(g.finishedAt)} Uhr${dur}<br>${e2(extra)}</div>
     <div class="gd-table">${rows}</div>${g.note ? `<div class="gd-note">${e2(g.note)}</div>` : ''}`;
   optionsSheet(`${g.type === 'flip7' ? '' : I.icon + ' '}${I.name}${g.winner ? ' · 🏆 ' + g.winner : ''}`, '', [
