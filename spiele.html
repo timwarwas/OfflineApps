@@ -944,6 +944,51 @@
   .f7-goal-edit{font-size:14px;font-weight:600;color:var(--rim)}
   .imp-count{margin-top:4px}
   .impm-step button:disabled{opacity:.35}
+  /* Stirnraten (01.01.2027) */
+  .fchips{flex-wrap:wrap}
+  .sr-time{margin-bottom:4px}
+  .sr-cats{display:flex;flex-wrap:wrap;gap:8px}
+  .sr-cats .pchip{min-height:44px}
+  #sr-opts{margin-bottom:16px}
+  .sr-next{text-align:center;padding:18px 16px 16px;border-radius:20px;border:1px solid var(--line);background:var(--plate);box-shadow:var(--shadow)}
+  .sr-next .big-name{margin:4px 0 2px}
+  .sr-next .primary{margin-top:14px}
+  .sr-scores{display:grid;gap:6px}
+  .sr-score{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px;border-radius:14px;background:var(--plate);border:1px solid var(--line)}
+  .sr-score .grow{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+  .sr-score small{font-weight:600;color:var(--rim);font-size:13px}
+  .sr-score b{font:600 22px var(--serif);font-variant-numeric:tabular-nums}
+  .sr-score.next{border-color:var(--rim)}
+  #scr-sr-turn{padding:0}
+  .sr-stage{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:36;background:#15213A;color:#fff;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .15s}
+  .sr-stage.ok{background:#1D8F52} .sr-stage.skip{background:#C9731F}
+  .sr-top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:12px;z-index:3}
+  .sr-x{width:44px;height:44px;flex-shrink:0;border-radius:12px;background:rgba(255,255,255,.16);border:0;color:#fff;font-size:18px}
+  .sr-who{flex:1;text-align:left;font-weight:700;font-size:17px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sr-timer{font:700 30px var(--serif);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+  .sr-ready{display:flex;flex-direction:column;align-items:center;gap:12px;padding:70px 24px 24px;max-width:560px;z-index:2}
+  .sr-name{font:700 min(12vw,52px) var(--serif);line-height:1.1}
+  .sr-hint{font-size:16px;line-height:1.45;opacity:.85;max-width:90%}
+  .sr-hint b{opacity:1}
+  .sr-start{margin-top:10px;min-width:200px;min-height:60px;border-radius:18px;border:0;background:#fff;color:#15213A;font:700 22px var(--sans)}
+  .sr-start:active{opacity:.8}
+  .sr-count{font:700 min(34vw,38vh) var(--serif);line-height:1}
+  .sr-over{font-size:min(16vw,22vh)}
+  .sr-word{width:90%;height:58%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;line-height:1.05;
+    overflow:hidden;word-break:keep-all;overflow-wrap:normal;hyphens:manual;z-index:1;pointer-events:none}
+  .sr-wt{display:block;width:100%;text-align:center}
+  .sr-pts{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;font-weight:700;font-size:17px;opacity:.85;z-index:1;pointer-events:none}
+  .sr-zones{position:absolute;inset:0;display:flex;z-index:2}
+  .sr-zone{flex:1;background:none;border:0;color:rgba(255,255,255,.45);font-size:15px;font-weight:700;display:flex;align-items:flex-end;padding:0 18px max(16px,env(safe-area-inset-bottom))}
+  .sr-zone:first-child{justify-content:flex-start} .sr-zone:last-child{justify-content:flex-end}
+  .sr-zone:active{background:rgba(255,255,255,.08)}
+  .sr-res{display:grid;gap:6px;margin-bottom:16px}
+  .sr-res-row{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 14px;border-radius:14px;background:var(--plate);border:1.5px solid var(--line);color:var(--speckle);font-weight:600;font-size:16px;text-align:left;width:100%}
+  .sr-res-row .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+  .sr-res-row.ok{color:var(--ink);border-color:var(--basil)}
+  .sr-res-i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--surface2);font-weight:800}
+  .sr-res-row.ok .sr-res-i{background:var(--basil);color:#fff}
   /* Spielerliste bearbeiten (01.01.2027) */
   .hdr-txt{flex-shrink:0;min-height:44px;min-width:44px;padding:0 10px;margin-right:-10px;background:none;border:0;color:var(--rim);font:600 16px var(--sans)}
   .hdr-txt.on{font-weight:700}
@@ -1524,6 +1569,54 @@
     <button class="impm-menu" onclick="WW.menu()" aria-label="Menü">•••</button>
   </header>
   <div id="ww-game-body"></div>
+</div>
+
+<!-- ========== STIRNRATEN: SPIELER & EINSTELLUNGEN ========== -->
+<div class="screen" id="scr-sr-setup">
+  <header>
+    <button class="back" onclick="show('scr-spiele')" aria-label="Zurück">‹</button>
+    <div>
+      <h1>Stirnraten · Spieler</h1>
+      <div class="sub" id="sr-setup-sub">Mindestens 2 Spieler</div>
+    </div>
+  </header>
+  <div class="player-input">
+    <input id="sr-name-input" type="text" placeholder="Name eingeben" autocomplete="off" enterkeyhint="done" maxlength="40">
+    <button class="add-btn" onclick="SR.addPlayer()" aria-label="Spieler hinzufügen">+</button>
+  </div>
+  <div class="pchips" id="sr-setup-chips"></div>
+  <div class="plist" id="sr-setup-list"></div>
+  <div id="sr-opts"></div>
+  <button class="primary" id="sr-start-btn" onclick="SR.start()" disabled>Spiel starten</button>
+</div>
+
+<!-- ========== STIRNRATEN: PUNKTESTAND ========== -->
+<div class="screen" id="scr-sr-game">
+  <header>
+    <button class="back" onclick="show('scr-spiele')" aria-label="Zurück zu Spiele">‹</button>
+    <div>
+      <h1>Stirnraten</h1>
+      <div class="sub" id="sr-game-sub"></div>
+    </div>
+  </header>
+  <div id="sr-game-body"></div>
+</div>
+
+<!-- ========== STIRNRATEN: ZUG (Vollbild) ========== -->
+<div class="screen" id="scr-sr-turn">
+  <div class="sr-stage" id="sr-stage"></div>
+</div>
+
+<!-- ========== STIRNRATEN: AUSWERTUNG ========== -->
+<div class="screen" id="scr-sr-result">
+  <header>
+    <button class="back" style="visibility:hidden" aria-hidden="true" tabindex="-1">‹</button>
+    <div>
+      <h1 id="sr-res-title"></h1>
+      <div class="sub">Antippen zum Korrigieren</div>
+    </div>
+  </header>
+  <div id="sr-res-body"></div>
 </div>
 
 <!-- ========== TRACKER: SETUP ========== -->
@@ -4831,13 +4924,308 @@ const WW = (() => {
 })();
 function openWerwolf(){ WW.open(); }
 
-const GAME_TYPES = ['flip7', 'uno', 'tracker', 'imposter', 'werwolf'];
+/* ==================== STIRNRATEN ====================
+   Ein Handy. Wer dran ist, hält das Handy an die Stirn (Bildschirm zu den anderen), die anderen erklären.
+   Nach unten kippen = richtig, nach oben kippen = weiter (Bewegungssensor; auf dem iPhone mit Erlaubnis beim Start),
+   Tippen geht immer: rechte Hälfte richtig, linke weiter. Zeit je Zug 30–120 s, danach Auswertung (korrigierbar),
+   Punkte je Spieler, Ergebnis in den Verlauf. Begriffe: eigene Stirnraten-Kategorien + alle Imposter-Kategorien
+   (auch selbst angelegte). Das Wort richtet sich nach der Lage des Handys aus, auch bei gesperrter Drehung. */
+const SR_CATS = [
+  { key: 's:laender', name: 'Länder', emoji: '🌍', words: ['Deutschland', 'Frankreich', 'Italien', 'Spanien', 'Portugal', 'England', 'Irland', 'Schweiz', 'Österreich', 'Niederlande',
+    'Belgien', 'Dänemark', 'Schweden', 'Norwegen', 'Finnland', 'Island', 'Polen', 'Griechenland', 'Türkei', 'Russland', 'Ägypten', 'Marokko', 'Südafrika', 'Kenia', 'USA',
+    'Kanada', 'Mexiko', 'Brasilien', 'Argentinien', 'Peru', 'Chile', 'Kuba', 'Japan', 'China', 'Indien', 'Thailand', 'Australien', 'Neuseeland', 'Vietnam', 'Indonesien'] },
+  { key: 's:pantomime', name: 'Pantomime', emoji: '🎭', words: ['Zähneputzen', 'Schwimmen', 'Fahrrad fahren', 'Kochen', 'Staubsaugen', 'Angeln', 'Bügeln', 'Tanzen', 'Skifahren', 'Reiten',
+    'Surfen', 'Klavier spielen', 'Gitarre spielen', 'Fotografieren', 'Einkaufen', 'Zelt aufbauen', 'Rasenmähen', 'Holz hacken', 'Tauchen', 'Klettern', 'Boxen', 'Jonglieren',
+    'Schlafen', 'Niesen', 'Duschen', 'Autofahren', 'Fensterputzen', 'Pizza backen', 'Geschenk auspacken', 'Brief schreiben', 'Bowling', 'Golf spielen', 'Seilspringen', 'Yoga',
+    'Zaubern', 'Dirigieren', 'Haare föhnen', 'Schminken', 'Spaghetti essen', 'Baby wickeln'] },
+  { key: 's:figuren', name: 'Figuren', emoji: '🦸', words: ['Rotkäppchen', 'Schneewittchen', 'Aschenputtel', 'Dornröschen', 'Rapunzel', 'Hänsel und Gretel', 'Rumpelstilzchen', 'Frau Holle',
+    'Pinocchio', 'Peter Pan', 'Robin Hood', 'Pippi Langstrumpf', 'Heidi', 'Biene Maja', 'Pumuckl', 'Sandmännchen', 'Sherlock Holmes', 'Dracula', 'Frankenstein', 'Tarzan', 'Aladdin',
+    'Harry Potter', 'Batman', 'Superman', 'Spider-Man', 'Micky Maus', 'Donald Duck', 'Asterix', 'Obelix', 'Winnie Puuh', 'Garfield', 'SpongeBob', 'Shrek', 'Der Grinch',
+    'Darth Vader', 'Yoda', 'James Bond', 'Super Mario', 'Pikachu', 'Nemo'] },
+  { key: 's:menschen', name: 'Berühmte Menschen', emoji: '⭐', words: ['Albert Einstein', 'Mozart', 'Beethoven', 'Bach', 'Goethe', 'Shakespeare', 'Kleopatra', 'Julius Caesar', 'Napoleon',
+    'Leonardo da Vinci', 'Michelangelo', 'Picasso', 'Van Gogh', 'Isaac Newton', 'Galileo Galilei', 'Charles Darwin', 'Marie Curie', 'Kolumbus', 'Marco Polo', 'Neil Armstrong',
+    'Martin Luther', 'Karl der Große', 'Elvis Presley', 'Michael Jackson', 'Freddie Mercury', 'Charlie Chaplin', 'Marilyn Monroe', 'Mahatma Gandhi', 'Nelson Mandela',
+    'Sigmund Freud', 'Sissi', 'Queen Elizabeth', 'Wilhelm Tell', 'Dschingis Khan', 'Alexander der Große', 'Johannes Gutenberg', 'Walt Disney', 'Bob Marley', 'Steve Jobs', 'Robin Williams'] },
+];
+const SR = (() => {
+  const KEY = 'sr-state', TIMES = [30, 60, 90, 120], MIN = 2;
+  let S = lsGet(KEY, null);
+  if(!S || typeof S !== 'object') S = {};
+  S.players = Array.isArray(S.players) ? S.players.filter(n => typeof n === 'string' && n.trim()) : [];
+  S.time = TIMES.includes(+S.time) ? +S.time : 60;
+  S.cats = Array.isArray(S.cats) ? S.cats.filter(k => typeof k === 'string') : null;   // null = Standard
+  S.game = S.game && typeof S.game === 'object' && S.game.scores && Array.isArray(S.game.players) ? S.game : null;
+  const save = () => lsSet(KEY, S);
+
+  /* ---------- Kategorien ---------- */
+  const allCats = () => SR_CATS.concat(impCatList());
+  const defaultCats = () => allCats().filter(c => !/Ü18/.test(c.name)).map(c => c.key);
+  function selCats(){ const keys = allCats().map(c => c.key), s = (S.cats || defaultCats()).filter(k => keys.includes(k)); return s.length ? s : defaultCats(); }
+  function optsHtml(){
+    const sel = selCats(), cats = allCats(), n = cats.filter(c => sel.includes(c.key)).reduce((a, c) => a + c.words.length, 0);
+    return `<div class="uno-sect">Zeit pro Zug</div>
+      <div class="toggle sr-time">${TIMES.map(t => `<button class="${S.time === t ? 'on' : ''}" onclick="SR.setTime(${t})">${t} s</button>`).join('')}</div>
+      <div class="uno-sect">Kategorien · ${n} Begriffe</div>
+      <div class="sr-cats">${cats.map((c, i) => `<button class="pchip${sel.includes(c.key) ? ' on' : ''}" onclick="SR.toggleCat(${i})" aria-pressed="${sel.includes(c.key)}">${e2((c.emoji || '🎲') + ' ' + c.name)}</button>`).join('')}</div>`;
+  }
+  function setTime(t){ if(TIMES.includes(t)){ S.time = t; save(); rerender(); } }
+  function toggleCat(i){
+    const c = allCats()[i]; if(!c) return;
+    let s = selCats().slice();
+    s = s.includes(c.key) ? s.filter(k => k !== c.key) : s.concat(c.key);
+    if(!s.length){ notify('Mindestens eine Kategorie'); return; }
+    S.cats = s; save(); rerender();
+  }
+  function rerender(){ if(CUR === 'scr-sr-setup') renderSetup(); else if(CUR === 'scr-sr-game') renderGame(); if($id('sr-opts-sheet')) $id('sr-opts-sheet').innerHTML = optsHtml(); }
+
+  /* ---------- Spieler ---------- */
+  function openSetup(){ renderSetup(); show('scr-sr-setup'); }
+  function addPlayer(){
+    const inp = $id('sr-name-input'), name = inp.value.trim().replace(/\s+/g, ' ').slice(0, 40);
+    if(!name) return;
+    if(S.players.some(n => lc(n) === lc(name))){ notify(`„${name}“ ist schon dabei.`); inp.select(); return; }
+    S.players.push(name); ensurePlayer(name);
+    inp.value = ''; inp.focus(); save(); renderSetup();
+  }
+  function removePlayer(i){ S.players.splice(i, 1); save(); renderSetup(); }
+  function chip(pid){
+    const p = G.players.find(x => x.id === pid); if(!p) return;
+    const i = S.players.findIndex(n => lc(n) === lc(p.name));
+    if(i >= 0) S.players.splice(i, 1); else S.players.push(p.name);
+    save(); renderSetup();
+  }
+  function renderSetup(){
+    const n = S.players.length;
+    $id('sr-setup-list').innerHTML = n ? S.players.map((x, i) => `<div class="prow"><span class="dot" style="background:${COLORS[i % COLORS.length]}"></span>
+      <span>${e2(x)}</span><button class="del" onclick="SR.removePlayer(${i})" aria-label="${e2(x)} entfernen">✕</button></div>`).join('')
+      : '<div class="empty">Noch keine Spieler.<br>Füge oben Namen hinzu.</div>';
+    $id('sr-setup-sub').textContent = n ? `${n} Spieler` : `Mindestens ${MIN} Spieler`;
+    $id('sr-opts').innerHTML = optsHtml();
+    const b = $id('sr-start-btn');
+    b.disabled = n < MIN;
+    b.textContent = S.game ? 'Neues Spiel starten' : 'Spiel starten';
+    renderChips('sr-setup-chips', S.players.map(x => ({ name: x })), 'SR.chip');
+  }
+  function start(){
+    if(S.players.length < MIN) return;
+    const go = () => { S.game = { startedAt: nowISO(), players: S.players.slice(), scores: {}, turn: 0, turns: 0, used: [] };
+      S.players.forEach(x => S.game.scores[x] = 0); save(); openGame(); };
+    if(S.game && S.game.turns) ask('Laufendes Spiel verwerfen?', go, 'Ja, neu starten', null, { detail: 'Die bisherigen Punkte werden nicht gespeichert. Zum Speichern: „Spiel beenden & speichern“.', noLabel: 'Abbrechen' });
+    else go();
+  }
+
+  /* ---------- Punktestand ---------- */
+  const cur = g => g.players[g.turn % g.players.length];
+  const round = g => Math.floor(g.turn / g.players.length) + 1;
+  function openGame(){ if(!S.game){ openSetup(); return; } renderGame(); show('scr-sr-game'); }
+  function renderGame(){
+    const g = S.game, el = $id('sr-game-body'); if(!g || !el) return;
+    $id('sr-game-sub').textContent = `Runde ${round(g)} · ${S.time} s pro Zug`;
+    const next = cur(g), ranked = g.players.slice().sort((a, b) => (g.scores[b] || 0) - (g.scores[a] || 0));
+    el.innerHTML = `<div class="sr-next"><div class="hint">Als Nächstes</div><div class="big-name">${e2(next)}</div>
+        <div class="hint">Handy an die Stirn – die anderen erklären</div>
+        <button class="primary" id="sr-go-btn" onclick="SR.ready()">Los geht's</button></div>
+      <div class="uno-sect">Punkte</div>
+      <div class="sr-scores">${ranked.map((x, i) => `<div class="sr-score${x === next ? ' next' : ''}"><span class="rank-badge ${i === 0 && g.turns ? 'r1' : ''}">${i + 1}.</span>
+        <span class="grow">${e2(x)}${x === next ? ' <small>ist dran</small>' : ''}</span><b>${g.scores[x] || 0}</b></div>`).join('')}</div>
+      <button class="ghost" onclick="SR.opts()">Zeit &amp; Kategorien</button>
+      <button class="ghost" onclick="SR.finish()">${g.turns ? 'Spiel beenden &amp; speichern' : 'Spiel beenden'}</button>`;
+  }
+  function opts(){ openSheet(`<h2>Zeit &amp; Kategorien</h2><div id="sr-opts-sheet">${optsHtml()}</div><button class="btn block" style="margin-top:16px" onclick="closeSheet()">Fertig</button>`); }
+  function finish(){
+    const g = S.game; if(!g) return;
+    if(!g.turns){ S.game = null; save(); openSetup(); return; }
+    const snap = JSON.stringify(g);
+    const ps = withPlaces(g.players.map(x => ({ playerId: pidFor(x), name: x, score: g.scores[x] || 0 })), true);
+    const rec = recordGame('stirn', ps, { startedAt: g.startedAt, meta: { rounds: Math.ceil(g.turns / g.players.length), time: S.time } });
+    S.game = null; save(); openSetup();
+    savedToast(rec, () => { S.game = JSON.parse(snap); save(); openGame(); });
+  }
+
+  /* ---------- Zug (Vollbild) ---------- */
+  let T = null, AC = null, WL = null;
+  function audioInit(){ try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === 'suspended') AC.resume(); }catch(e){ AC = null; } }
+  function beep(f, d, type, vol){
+    if(!AC) return;
+    try{ const o = AC.createOscillator(), gn = AC.createGain(), t = AC.currentTime;
+      o.type = type || 'sine'; o.frequency.value = f; gn.gain.setValueAtTime(vol || 0.2, t); gn.gain.exponentialRampToValueAtTime(0.001, t + d);
+      o.connect(gn); gn.connect(AC.destination); o.start(t); o.stop(t + d); }catch(e){}
+  }
+  const buzz = ms => { try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} };
+  async function wake(on){ try{ if(on && navigator.wakeLock) WL = await navigator.wakeLock.request('screen'); else if(!on && WL){ WL.release(); WL = null; } }catch(e){} }
+  function deck(g){
+    const sel = selCats(), words = [...new Set(allCats().filter(c => sel.includes(c.key)).flatMap(c => c.words))];
+    let free = words.filter(w => !g.used.includes(w));
+    if(!free.length){ g.used = []; free = words.slice(); }
+    return free.sort(() => Math.random() - 0.5);
+  }
+  function ready(){
+    const g = S.game; if(!g) return;
+    T = { player: cur(g), phase: 'ready', words: [], word: null, deck: deck(g), rot: 0, u0s: [], u0: 0, seen: false, armed: true, lock: false };
+    show('scr-sr-turn'); renderTurn();
+  }
+  /* Start-Knopf (Nutzergeste): Ton freischalten, Bewegung erlauben (iPhone fragt), Bildschirm wach halten */
+  async function go(){
+    if(!T || T.phase !== 'ready') return;
+    audioInit();
+    let perm = false;
+    try{
+      if(typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') perm = (await DeviceOrientationEvent.requestPermission()) === 'granted';
+      else perm = typeof DeviceOrientationEvent !== 'undefined';
+    }catch(e){ perm = false; }
+    if(!T || T.phase !== 'ready') return;
+    T.perm = perm;
+    window.addEventListener('deviceorientation', onOri);   // ohne Erlaubnis kommen einfach keine Ereignisse – Tippen geht immer
+    wake(true);
+    T.phase = 'count'; T.count = 3; renderTurn(); beep(660, 0.12);
+    T.iv = setInterval(() => {
+      if(!T || T.phase !== 'count') return;
+      T.count--;
+      if(T.count > 0){ beep(660, 0.12); renderTurn(); return; }
+      clearInterval(T.iv); play();
+    }, 1000);
+  }
+  function play(){
+    const u = T.u0s.slice().sort((a, b) => a - b);
+    T.u0 = u.length ? Math.max(-0.4, Math.min(0.4, u[u.length >> 1])) : 0;
+    T.phase = 'play'; T.end = Date.now() + S.time * 1000; T.lastSec = S.time; T.armed = true;
+    beep(990, 0.18); nextWord();
+    T.iv = setInterval(tick, 200);
+  }
+  function tick(){
+    if(!T || T.phase !== 'play' || T.paused) return;
+    const left = Math.max(0, Math.ceil((T.end - Date.now()) / 1000));
+    if(left !== T.lastSec){ T.lastSec = left; if(left > 0 && left <= 3) beep(880, 0.08, 'square', 0.12); const el = $id('sr-timer'); if(el) el.textContent = left; }
+    if(left <= 0) endTurn();
+  }
+  function nextWord(){
+    if(!T.deck.length) T.deck = deck(S.game).filter(w => !T.words.some(x => x.w === w));
+    if(!T.deck.length){ T.deck = deck(S.game); }
+    T.word = T.deck.shift();
+    renderTurn();
+  }
+  function act(ok){
+    if(!T || T.phase !== 'play' || T.lock || T.paused || !T.word) return;
+    T.words.push({ w: T.word, ok: !!ok }); S.game.used.push(T.word);
+    T.lock = true; T.flash = ok ? 'ok' : 'skip';
+    if(ok){ beep(1180, 0.14); setTimeout(() => beep(1570, 0.16), 110); buzz(60); } else { beep(300, 0.22, 'triangle'); buzz([30, 40, 30]); }
+    renderTurn();
+    setTimeout(() => { if(!T) return; T.lock = false; T.flash = ''; if(T.phase === 'play') nextWord(); }, 650);
+  }
+  /* Neigung: u = cos β · cos γ = wie weit der Bildschirm nach oben (+1) bzw. unten (−1) zeigt; unabhängig von hoch/quer.
+     Nach unten (Kinn zur Brust) = richtig, nach oben = weiter; danach erst wieder zurück in die Mitte. */
+  function onOri(e){
+    if(!T || e.beta == null || e.gamma == null) return;
+    const b = e.beta * Math.PI / 180, gm = e.gamma * Math.PI / 180, u = Math.cos(b) * Math.cos(gm);
+    orient(-Math.sin(gm) * Math.cos(b), Math.sin(b));
+    if(T.phase === 'count'){ T.u0s.push(u); T.seen = true; return; }
+    if(T.phase !== 'play' || T.paused) return;
+    T.seen = true;
+    const d = u - T.u0;
+    if(!T.armed){ if(Math.abs(d) < 0.25) T.armed = true; return; }
+    if(T.lock) return;
+    if(d < -0.5){ T.armed = false; act(true); }
+    else if(d > 0.5){ T.armed = false; act(false); }
+  }
+  /* Wort nach der Lage ausrichten, wenn die Seite hochkant bleibt (Drehsperre), das Handy aber quer gehalten wird */
+  function orient(upX, upY){
+    let r = T.rot;
+    if(window.innerWidth > window.innerHeight) r = 0;
+    else if(Math.abs(upX) > 0.75) r = upX > 0 ? 90 : -90;
+    else if(Math.abs(upY) > 0.75) r = 0;
+    if(r !== T.rot){ T.rot = r; placeStage(); fitWord(); }
+  }
+  function placeStage(){
+    const st = $id('sr-stage'); if(!st) return;
+    if(T && T.rot){ st.style.width = window.innerHeight + 'px'; st.style.height = window.innerWidth + 'px';
+      st.style.left = '50%'; st.style.top = '50%'; st.style.transform = `translate(-50%,-50%) rotate(${T.rot}deg)`; }
+    else { st.style.width = st.style.height = st.style.left = st.style.top = st.style.transform = ''; }
+  }
+  /* Schrift so groß wie möglich; gemessen am inneren Block (ein zentriertes Feld meldet Überlauf nicht zuverlässig) */
+  function fitWord(){
+    const box = $id('sr-word'); if(!box) return;
+    const t = box.firstElementChild || box, st = $id('sr-stage'), W = st.clientWidth, H = st.clientHeight;
+    const fits = () => t.scrollWidth <= box.clientWidth + 1 && t.scrollHeight <= box.clientHeight + 1;
+    let size = Math.min(W * 0.17, H * 0.3);
+    box.style.fontSize = size + 'px';
+    for(let i = 0; i < 50 && size > 18 && !fits(); i++){ size *= 0.93; box.style.fontSize = size + 'px'; }
+  }
+  function renderTurn(){
+    const st = $id('sr-stage'); if(!st || !T) return;
+    st.className = 'sr-stage' + (T.flash ? ' ' + T.flash : '');
+    const top = `<div class="sr-top"><button class="sr-x" onclick="SR.abort()" aria-label="Zug abbrechen">✕</button>
+      <span class="sr-who">${e2(T.player)}</span><span class="sr-timer" id="sr-timer">${T.phase === 'play' ? Math.max(0, Math.ceil((T.end - Date.now()) / 1000)) : ''}</span></div>`;
+    if(T.phase === 'ready'){
+      st.innerHTML = top + `<div class="sr-ready"><div class="sr-name">${e2(T.player)}</div>
+        <p class="sr-hint">Handy an die Stirn halten, Bildschirm zu den anderen.</p>
+        <p class="sr-hint"><b>Nach unten kippen</b> = richtig · <b>nach oben kippen</b> = weiter<br>oder tippen: rechts richtig, links weiter</p>
+        <button class="sr-start" onclick="SR.go()">Start</button></div>`;
+    }else if(T.phase === 'count'){
+      st.innerHTML = top + `<div class="sr-count">${T.count}</div><p class="sr-hint">Handy an die Stirn!</p>`;
+    }else if(T.phase === 'play'){
+      const n = T.words.filter(x => x.ok).length;
+      st.innerHTML = top + `<div class="sr-word" id="sr-word"><span class="sr-wt">${T.flash === 'ok' ? '✓' : T.flash === 'skip' ? 'Weiter' : e2(T.word || '')}</span></div>
+        <div class="sr-pts">${n} ${n === 1 ? 'Punkt' : 'Punkte'}</div>
+        <div class="sr-zones"><button class="sr-zone" onclick="SR.act(false)" aria-label="Weiter">← Weiter</button><button class="sr-zone" onclick="SR.act(true)" aria-label="Richtig">Richtig →</button></div>`;
+      fitWord();
+    }else if(T.phase === 'over'){
+      st.innerHTML = top + `<div class="sr-count sr-over">Zeit um!</div>`;
+    }
+    placeStage();
+  }
+  function cleanup(){ if(!T) return; clearInterval(T.iv); window.removeEventListener('deviceorientation', onOri); wake(false); }
+  function endTurn(){
+    if(!T || T.phase !== 'play') return;
+    cleanup(); T.phase = 'over'; T.flash = '';
+    beep(220, 0.6, 'sawtooth', 0.15); buzz(300);
+    renderTurn();
+    setTimeout(() => { if(T && T.phase === 'over') showResult(); }, 1400);
+  }
+  function abort(){
+    if(!T) return;
+    if(T.phase === 'ready'){ cleanup(); T = null; openGame(); return; }
+    const was = T.phase; T.paused = Date.now();
+    ask('Zug abbrechen?', () => { cleanup(); T = null; openGame(); }, 'Ja, abbrechen', () => { if(T && T.paused && was === 'play'){ T.end += Date.now() - T.paused; } if(T) T.paused = 0; },
+      { detail: 'Die Begriffe dieses Zugs zählen nicht.', noLabel: 'Weiterspielen' });
+  }
+
+  /* ---------- Auswertung ---------- */
+  function showResult(){
+    T.phase = 'result'; renderResult(); show('scr-sr-result');
+  }
+  function renderResult(){
+    const n = T.words.filter(x => x.ok).length;
+    $id('sr-res-title').textContent = `${T.player}: ${n} ${n === 1 ? 'Punkt' : 'Punkte'}`;
+    $id('sr-res-body').innerHTML = (T.words.length ? `<div class="sr-res">${T.words.map((x, i) => `<button class="sr-res-row${x.ok ? ' ok' : ''}" onclick="SR.flip(${i})" aria-pressed="${x.ok}">
+        <span class="sr-res-i">${x.ok ? '✓' : '✗'}</span><span class="grow">${e2(x.w)}</span></button>`).join('')}</div>`
+      : '<div class="empty">Kein Begriff in diesem Zug.</div>')
+      + `<button class="primary" id="sr-res-ok" onclick="SR.take()">Punkte übernehmen</button>`;
+  }
+  function flip(i){ if(T && T.words[i]){ T.words[i].ok = !T.words[i].ok; renderResult(); } }
+  function take(){
+    const g = S.game; if(!g || !T) return;
+    g.scores[T.player] = (g.scores[T.player] || 0) + T.words.filter(x => x.ok).length;
+    g.turns++; g.turn++; T = null; save(); openGame();
+  }
+
+  function open(){ if(S.game) openGame(); else openSetup(); }
+  function runLabel(){ const g = S.game; return g && g.turns ? `Runde ${round(g)}` : ''; }
+  try{ const inp = $id('sr-name-input'); if(inp) inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); addPlayer(); } }); }catch(e){}
+  window.addEventListener('resize', () => { if(T && CUR === 'scr-sr-turn'){ placeStage(); if(T.phase === 'play') fitWord(); } });
+
+  return { open, openSetup, renderSetup, addPlayer, removePlayer, chip, setTime, toggleCat, start, opts, finish,
+    ready, go, act, abort, flip, take, runLabel, get state(){ return S; }, get turn(){ return T; } };
+})();
+function openStirn(){ SR.open(); }
+
+const GAME_TYPES = ['flip7', 'uno', 'tracker', 'imposter', 'werwolf', 'stirn'];
 const GAME_INFO = {
   flip7:    { name:'Flip7',          icon:'7',  color:'var(--yellow)' },
   uno:      { name:'Uno',            icon:'🎴', color:'var(--coral)' },
   tracker:  { name:'Punkte-Tracker', icon:'🎯', color:'var(--blue)' },
   imposter: { name:'Imposter',       icon:'🕵️', color:'var(--violet)' },
   werwolf:  { name:'Werwolf',        icon:'🐺', color:'var(--violet)' },
+  stirn:    { name:'Stirnraten',     icon:'🤔', color:'var(--mint)' },
 };
 let G = null;                       // die (einzige) lokale Spielgruppe
 let UI = lsGet(UIKEY, {}) || {};    // nur dieses Gerät: Filter, letzte Imposter-Runde
@@ -5431,6 +5819,7 @@ function renderActive(){
   else if(id === 'scr-uno-setup') unoRenderSetup();
   else if(id === 'scr-imp-cat') impRenderCats();
   else if(id === 'scr-ww-setup') WW.renderSetup();
+  else if(id === 'scr-sr-setup') SR.renderSetup();
   renderOwn(id);
 }
 
@@ -5456,6 +5845,7 @@ function renderSpiele(){
     card('openFlip7()', 'var(--yellow)', '7', 'Flip7', `Punktezähler · Erster bei ${f7Goal()} gewinnt`, r.flip7)
     + card('openImposter()', 'var(--coral)', '🕵️', 'Imposter', 'Einer kennt das Wort nicht · Findet ihn!', IMPM.runLabel())
     + card('openWerwolf()', 'var(--violet)', '🐺', 'Werwolf', 'Rollen wählen · Spielleitung Schritt für Schritt', WW.runLabel())
+    + card('openStirn()', 'var(--mint)', '🤔', 'Stirnraten', 'Handy an die Stirn · die anderen erklären', SR.runLabel())
     + card('openTracker()', 'var(--blue)', '🎯', 'Punkte-Tracker', 'Für alle Brett- &amp; Kartenspiele', r.tracker)
     + card('openUno()', 'var(--coral)', '🎴', 'Uno-Punktetracker', 'Rundenweise zählen bis zum Ziel', r.uno)
     + card('openPoker()', 'var(--violet)', '🃏', 'Poker-Assistent', 'Gewinnwahrscheinlichkeit live berechnen', r.poker)
