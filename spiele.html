@@ -1095,6 +1095,35 @@
   .ww-guide-roles .ri{font-size:24px;text-align:center}
   .ww-guide-roles b{display:block;color:var(--ink);font-size:15px}
   .ww-guide h3{font-size:13px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--speckle);margin:18px 0 0}
+  /* ==== Werwolf: mehrere Handys (02.01.2027) ==== */
+  #ww-dev-toggle{margin-bottom:16px}
+  .wwm-intro{margin:0 0 14px}
+  #wwm-body .role-card{margin-bottom:16px}
+  #wwm-body .primary+.ghost,#wwm-body .ghost+.ghost{margin-top:10px}
+  .wwm-cta{margin-top:14px;width:100%}
+  .wwm-lead{margin-top:12px;font-size:16px;line-height:1.45;color:var(--ink)}
+  .wwm-ok{margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--basil) 12%,var(--plate));color:var(--basil);font-weight:700;font-size:15px;line-height:1.4}
+  .wwm-ok b{color:inherit}
+  .wwm-note{margin-top:10px;font-size:14px;color:var(--speckle);line-height:1.4}
+  .wwm-alert{margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--tomato) 12%,var(--plate));color:var(--tomato);font-weight:700;font-size:15px;line-height:1.4}
+  .wwm-alert b{color:inherit}
+  .wwm-love{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--tomato) 7%,var(--plate));border:1px solid color-mix(in srgb,var(--tomato) 35%,var(--line));font-size:15px;line-height:1.45}
+  .wwm-dead{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--surface2);color:var(--speckle);font-weight:700;text-align:center;line-height:1.4}
+  .wwm-roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
+  .wwm-roles .ri{margin-right:6px}
+  .wwm-news{display:grid;gap:10px;margin-bottom:12px}
+  .wwm-ev{padding:14px 16px;border-radius:16px;background:var(--plate);border:1px solid var(--line);box-shadow:var(--shadow);font-size:16px;line-height:1.45}
+  .wwm-ev h3{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:4px}
+  .wwm-ev p + p{margin-top:6px}
+  .wwm-votes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .wwm-votes span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--surface2);color:var(--speckle)}
+  .wwm-graves{margin:-2px 0 12px;font-size:14px;color:var(--speckle);line-height:1.4}
+  .wwm-pack{margin-top:10px;font-weight:700}
+  .wwm-ghost{margin-top:8px;font-size:15px;line-height:1.4}
+  .wwm-known{flex-shrink:0;font-size:14px;font-weight:600;color:var(--speckle);padding-right:6px}
+  #wwm-body .ww-card-step{margin-bottom:12px}
+  #wwm-body .impm-wait{margin:12px 0}
+  .wwm-cfg{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -1490,6 +1519,12 @@
     </div>
     <button class="ww-help" onclick="WW.guide()" aria-label="So geht Werwolf">?</button>
   </header>
+  <div class="toggle" id="ww-dev-toggle">
+    <button id="ww-dev-one" class="on" onclick="wwDev('one')">Ein Handy</button>
+    <button id="ww-dev-multi" onclick="wwDev('multi')">Mehrere Handys</button>
+  </div>
+  <div id="ww-multi-panel" hidden></div>
+  <div id="ww-one-panel">
   <div class="player-input">
     <input id="ww-name-input" type="text" placeholder="Name eingeben" autocomplete="off" enterkeyhint="done" maxlength="40">
     <button class="add-btn" onclick="WW.addPlayer()" aria-label="Spieler hinzufügen">+</button>
@@ -1498,6 +1533,21 @@
   <div class="plist" id="ww-setup-list"></div>
   <button class="primary" id="ww-next-btn" onclick="WW.openRoles()" disabled>Weiter zu den Rollen</button>
   <button class="ghost" onclick="WW.guide()">So geht Werwolf</button>
+  </div>
+</div>
+
+<!-- ========== WERWOLF: MEHRERE HANDYS ========== -->
+<div class="screen" id="scr-wwm">
+  <header>
+    <button class="back" onclick="show('scr-spiele')" aria-label="Zurück">‹</button>
+    <div>
+      <h1 id="wwm-title">Werwolf</h1>
+      <div class="sub" id="wwm-sub"></div>
+    </div>
+    <span class="impm-pill" id="wwm-pill"></span>
+    <button class="impm-menu" data-wwm="menu" aria-label="Menü">•••</button>
+  </header>
+  <div id="wwm-body"></div>
 </div>
 
 <!-- ========== WERWOLF: ROLLEN ========== -->
@@ -2553,6 +2603,7 @@ function showOrig(id){
   if(id==='scr-game') renderGame();
   if(id==='scr-imp-setup') impRenderSetup();
   if(id==='scr-impm') IMPM.render();
+  if(id==='scr-wwm') WWM.render();
   if(id==='scr-imp-cat') impRenderCats();
   if(id==='scr-tr-setup') trRenderSetup();
   if(id==='scr-tr-game') trRenderGame();
@@ -4451,6 +4502,7 @@ const WW = (() => {
     b.disabled = n < MIN;
     b.textContent = n && n < MIN ? `Noch ${MIN - n} ${MIN - n === 1 ? 'Spieler' : 'Spieler'} nötig` : 'Weiter zu den Rollen';
     renderChips('ww-setup-chips', S.players.map(x => ({ name: x })), 'WW.chip');
+    wwDevRender();
   }
 
   /* ---------- Rollen wählen ---------- */
@@ -4901,6 +4953,8 @@ const WW = (() => {
       </ol>
       <h3>Rollen</h3>
       <div class="ww-guide-roles">${['wolf', 'villager'].concat(SPECIAL).map(k => `<div><span class="ri">${icon(k)}</span><span><b>${R(k).name}</b>${R(k).card}</span></div>`).join('')}</div>
+      <h3>Mit mehreren Handys</h3>
+      <p class="ww-hint">Jeder spielt am eigenen Handy, eine Spielleitung braucht ihr nicht. Nachts schaut jeder nur auf sein Handy: Sonderrollen machen dort ihre Aktion, alle anderen notieren eine Vermutung. Die Werwölfe sehen, wen die anderen wählen, und müssen sich einigen. Tagsüber stimmt jeder am Handy ab.</p>
       <h3>Tipps</h3>
       <p class="ww-hint">Nachts ganz still sein und nicht blinzeln. Die Spielleitung spricht immer gleich ruhig. Vertippt? „Zurück“ macht jeden Schritt rückgängig.</p>
       <button class="btn block" style="margin-top:16px" onclick="closeSheet()">Schließen</button></div>`);
@@ -4920,9 +4974,940 @@ const WW = (() => {
   return { open, openSetup, openRoles, addPlayer, removePlayer, chip, renderSetup, toggleRole, toggleCaptain, wolves, suggestNow,
     deal, showRole, nextDeal, quitDeal, pick, heal, next, back, again, menu, guide, runLabel, outcome,
     openAssign, assignBack, setAssign, assignDone,
-    ROLES, get state(){ return S; } };
+    ROLES, get state(){ return S; },
+    core: { ROLES, SPECIAL, MIN, CAUSE, WIN, R, icon, suggest, kill, winner, teamOf, winSet, deathLine } };
 })();
-function openWerwolf(){ WW.open(); }
+function openWerwolf(){ if(WWM.active()) show('scr-wwm'); else WW.open(); }
+
+/* ==================== WERWOLF: MEHRERE HANDYS (02.01.2027) ====================
+   Jeder spielt am eigenen Handy, eine Spielleitung braucht es nicht. Lobby wie bei Imposter: verschlüsselter Datensatz in
+   „trips“ auf dem Pi, Code → PBKDF2 (200.000, Salt „werwolf-v1“) → HKDF → Datensatz-ID, Zugangsnachweis, AES-GCM-Schlüssel.
+   meta (Einstellungen cfg, Spielstand g) schreibt nur das Gastgeber-Handy (★, neuester Stand gewinnt); jeder Spieler schreibt
+   nur seinen eigenen Eintrag: act = Aktion im aktuellen Schritt (act.s = Schritt-ID), sus = eigene Vermutungen (Index → Rolle).
+   Das Gastgeber-Handy wertet aus, sobald alle fertig sind (Regeln aus WW.core: Tod, Verliebte, Sieg).
+   Nachts hat jeder etwas zu tippen: Sonderrollen ihre Aktion, alle anderen eine Vermutung („Wen verdächtigst du?“) –
+   so verrät das Tippen niemanden. Die Werwölfe sehen live, wen die anderen Werwölfe wählen, und müssen sich einigen.
+   Hinweis: Alle Geräte erhalten alle Rollen; angezeigt wird nur, was der Spieler sehen darf. */
+const WWM = (() => {
+  const KEY = 'wwm-state', MAX_AGE = 24 * 3600e3, POLL = 2000, C = WW.core, MIN = C.MIN;
+  const te = t => new TextEncoder().encode(t);
+  const now = () => Date.now();
+  const rnd = n => b64e(crypto.getRandomValues(new Uint8Array(n)));
+  let S = lsGet(KEY, null) || {};
+  if(!S.me || !S.me.id) S.me = { id: rnd(9), name: '' };
+  if(!S.me.name){ const o = lsGet('impm-state', null); if(o && o.me && o.me.name) S.me.name = String(o.me.name).slice(0, 24); }
+  if(!S.cfg || typeof S.cfg !== 'object') S.cfg = { auto: true, wolves: 1, roles: {}, captain: false };
+  const persist = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+  const GM = () => S.game;
+  const D = () => S.game && S.game.data;
+  const GG = () => D() && D().meta.g;
+  const isHost = () => !!(D() && D().meta.host === S.me.id);
+  const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const anyOf = a => a[Math.floor(Math.random() * a.length)];
+
+  /* ---------- Schlüssel, Server ---------- */
+  const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', IDABC = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  const normCode = s => String(s || '').toUpperCase().split('').filter(c => ABC.includes(c)).join('').slice(0, 6);
+  const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => ABC[b % 32]).join('');
+  const kc = new Map();
+  function keys(code){
+    if(!kc.has(code)) kc.set(code, (async () => {
+      const salt = te('werwolf-v1');
+      const pw = await crypto.subtle.importKey('raw', te(code), 'PBKDF2', false, ['deriveBits']);
+      const master = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 200000 }, pw, 256);
+      const base = await crypto.subtle.importKey('raw', master, 'HKDF', false, ['deriveKey', 'deriveBits']);
+      const bits = async info => new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info: te(info) }, base, 256));
+      const idb = await bits('id'); let id = ''; for(let i = 0; i < 15; i++) id += IDABC[idb[i] % 36];
+      const enc = await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt, info: te('enc') }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      return { enc, auth: b64e(await bits('auth')), id };
+    })().catch(e => { kc.delete(code); throw e; }));
+    return kc.get(code);
+  }
+  async function req(method, path, auth, body){
+    const h = {}; if(auth) h['X-Trip-Auth'] = auth; if(body) h['Content-Type'] = 'application/json';
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+    try{
+      const r = await fetch(server() + '/api/collections/trips/records' + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', signal: ctl.signal });
+      let j = null; try{ j = await r.json(); }catch(e){}
+      return { status: r.status, json: j };
+    }finally{ clearTimeout(to); }
+  }
+  const errText = e => e && e.name === 'AbortError' ? 'Zeitüberschreitung' : (e && e.message && !/fetch|network|load failed/i.test(e.message) ? e.message : 'keine Verbindung');
+
+  /* ---------- Daten prüfen ---------- */
+  const str = (v, n) => String(v == null ? '' : v).slice(0, n);
+  const clone = o => JSON.parse(JSON.stringify(o));
+  function canon(o){ return JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((a, x) => { a[x] = v[x]; return a; }, {}) : v); }
+  const okPid = pid => /^[\w-]{4,40}$/.test(pid);
+  const int = (v, lo, hi) => { if(v === null || v === undefined || v === '') return null; v = Math.round(+v); return Number.isFinite(v) && v >= lo && v <= hi ? v : null; };
+  const STEPS = ['deal', 'night', 'hunter', 'successor', 'captain', 'vote', 'dusk', 'end'];
+  const EVT = ['night', 'vote', 'shot', 'captain', 'succ'];
+  function sanCfg(c){
+    c = c && typeof c === 'object' ? c : {};
+    const roles = {}; if(c.roles && typeof c.roles === 'object') C.SPECIAL.forEach(k => { if(c.roles[k]) roles[k] = true; });
+    return { auto: c.auto === undefined ? true : !!c.auto, wolves: int(c.wolves, 1, 8) || 1, roles, captain: !!c.captain };
+  }
+  function sanG(g){
+    if(!g || typeof g !== 'object' || !Array.isArray(g.ps) || g.ps.length < 2) return null;
+    const ps = g.ps.slice(0, 40).map(p => ({ pid: str(p && p.pid, 40), name: str(p && p.name || '?', 24), role: p && C.ROLES[p.role] ? p.role : 'villager',
+      alive: !(p && p.alive === false), cause: p && C.CAUSE[p.cause] ? p.cause : null, when: str(p && p.when, 20) }));
+    const N = ps.length, ix = v => int(v, 0, N - 1), ixn = v => +v === -1 ? -1 : ix(v);
+    const st = g.step && typeof g.step === 'object' ? g.step : {};
+    const dl = a => (Array.isArray(a) ? a : []).slice(0, 40).map(x => x && typeof x === 'object' ? { i: ix(x.i), cause: C.CAUSE[x.cause] ? x.cause : 'wolves', of: ix(x.of) } : null).filter(x => x && x.i != null);
+    const votes = o => { const r = {}; if(o && typeof o === 'object') Object.keys(o).slice(0, 40).forEach(k => { const a = ix(k), b = ixn(o[k]); if(a != null && b != null) r[a] = b; }); return r; };
+    const ev = (Array.isArray(g.ev) ? g.ev : []).slice(-12).map(e => e && EVT.includes(e.t) ? { t: e.t, n: int(e.n, 0, 99) || 0, dead: dl(e.dead), i: ix(e.i), by: ix(e.by),
+      from: ix(e.from), votes: votes(e.votes), none: !!e.none, tie: !!e.tie, lot: !!e.lot, fool: ix(e.fool) } : null).filter(Boolean);
+    const lv = Array.isArray(g.lovers) && g.lovers.length === 2 ? g.lovers.map(ix) : null;
+    const el = int(g.elder, 0, 1), pt = g.potions && typeof g.potions === 'object' ? g.potions : {};
+    return { gid: +g.gid || 0, ps, phase: { t: g.phase && g.phase.t === 'day' ? 'day' : 'night', n: int(g.phase && g.phase.n, 1, 99) || 1 },
+      step: { id: +st.id || 0, k: STEPS.includes(st.k) ? st.k : 'deal', who: ix(st.who), from: ix(st.from) },
+      queue: (Array.isArray(g.queue) ? g.queue : []).slice(0, 10).map(q => q && (q.k === 'hunter' || q.k === 'successor') ? { k: q.k, who: ix(q.who), from: ix(q.from) } : null).filter(Boolean),
+      then: ['day', 'dusk'].includes(g.then) ? g.then : '',
+      lovers: lv && lv[0] != null && lv[1] != null && lv[0] !== lv[1] ? lv : null, lastProt: ix(g.lastProt),
+      potions: { heal: pt.heal !== false, poison: pt.poison !== false }, elder: el == null ? 1 : el, fool: !!g.fool,
+      captain: ix(g.captain), captainRule: !!g.captainRule, winner: C.WIN[g.winner] ? g.winner : null, ev };
+  }
+  const ACT_INT = ['w', 'white', 'seer', 'guard', 'saw', 'poison', 'v', 'h', 'c'];   // Spieler-Index oder −1 (niemand)
+  const ACT_BOOL = ['wd', 'heal', 'sus', 'next'];
+  function sanAct(a){
+    if(!a || typeof a !== 'object') return null;
+    const o = { s: +a.s || 0 };
+    ACT_INT.forEach(k => { const v = int(a[k], -1, 39); if(v != null) o[k] = v; });
+    ACT_BOOL.forEach(k => { if(a[k]) o[k] = 1; });
+    if(Array.isArray(a.cupid)){ const c = a.cupid.map(x => int(x, 0, 39)); if(c.length === 2 && c[0] != null && c[1] != null && c[0] !== c[1]) o.cupid = c; }
+    if(a.girl && typeof a.girl === 'object') o.girl = { p: a.girl.p ? 1 : 0, w: int(a.girl.w, 0, 39), c: a.girl.c ? 1 : 0 };
+    return o;
+  }
+  function sanitize(d){
+    if(!d || typeof d !== 'object' || !d.meta || !d.players || typeof d.players !== 'object') return null;
+    const m = d.meta;
+    const out = { v: 1, meta: { host: str(m.host, 40), at: +m.at || 0, cfg: sanCfg(m.cfg), g: m.g ? sanG(m.g) : null }, players: {} };
+    Object.keys(d.players).slice(0, 40).forEach(pid => {
+      const p = d.players[pid]; if(!okPid(pid) || !p || typeof p !== 'object') return;
+      const sus = {};
+      if(p.sus && typeof p.sus === 'object') Object.keys(p.sus).slice(0, 40).forEach(k => { const i = int(k, 0, 39); if(i != null && C.ROLES[p.sus[k]]) sus[i] = p.sus[k]; });
+      out.players[pid] = { name: str(p.name || '?', 24), at: +p.at || 0, left: !!p.left, leftAt: +p.leftAt || 0, ok: +p.ok || 0, act: sanAct(p.act), sg: +p.sg || 0, sus };
+    });
+    return out;
+  }
+  function merge(a, b){
+    const meta = clone(b.meta.at > a.meta.at ? b.meta : a.meta), players = {};
+    new Set(Object.keys(a.players).concat(Object.keys(b.players))).forEach(pid => {
+      const x = a.players[pid], y = b.players[pid];
+      if(!x || !y){ players[pid] = clone(x || y); return; }
+      const base = y.at > x.at ? y : x, lw = y.leftAt > x.leftAt ? y : x;
+      players[pid] = Object.assign(clone(base), { left: lw.left, leftAt: lw.leftAt, ok: Math.max(x.ok, y.ok) });
+    });
+    return sanitize({ v: 1, meta, players });
+  }
+  const lastActivity = d => Math.max(d.meta.at, ...Object.values(d.players).map(p => p.at));
+  const active = d => Object.keys(d.players).filter(pid => !d.players[pid].left).sort((a, b) => d.players[a].name.localeCompare(d.players[b].name, 'de'));
+  const nameOf = (d, pid) => (d.players[pid] || {}).name || '?';
+
+  /* ---------- Spielregeln (Gastgeber-Handy wertet aus) ---------- */
+  const aliveIdx = g => g.ps.map((p, i) => p.alive ? i : -1).filter(i => i >= 0);
+  const isWolf = (g, i) => C.R(g.ps[i].role).team === 'wolf';
+  const wolvesIdx = g => aliveIdx(g).filter(i => isWolf(g, i));
+  const aliveRole = (g, k) => aliveIdx(g).find(i => g.ps[i].role === k);
+  const myIdx = g => g ? g.ps.findIndex(p => p.pid === S.me.id) : -1;
+  const validAlive = (g, t) => t != null && t >= 0 && !!g.ps[t] && g.ps[t].alive;
+  const whiteNight = g => g.phase.n % 2 === 0 && aliveRole(g, 'white') != null && wolvesIdx(g).some(i => g.ps[i].role !== 'white');
+  const voters = g => aliveIdx(g).filter(i => !(g.fool && g.ps[i].role === 'fool'));
+  function actOf(d, g, i){ const p = g.ps[i] && d.players[g.ps[i].pid]; return p && p.act && p.act.s === g.step.id ? p.act : {}; }
+  /* Opfer, auf das sich alle lebenden Werwölfe geeinigt haben (sonst null) */
+  function consensus(d, g){
+    const w = wolvesIdx(g); if(!w.length) return null;
+    const t = actOf(d, g, w[0]).w;
+    if(!validAlive(g, t) || isWolf(g, t)) return null;
+    return w.every(i => actOf(d, g, i).w === t) ? t : null;
+  }
+  /* Aufgabe in der Nacht: Sonderrollen ihre Aktion, alle anderen eine Vermutung */
+  function task(g, i){
+    const r = g.ps[i].role;
+    if(r === 'wolf' || r === 'white') return 'wolves';
+    if(r === 'seer' || r === 'guard' || r === 'girl') return r;
+    if(r === 'cupid' && g.phase.n === 1) return 'cupid';
+    if(r === 'witch' && (g.potions.heal || g.potions.poison)) return 'witch';
+    return 'sus';
+  }
+  function nightDone(d, g, i){
+    const a = actOf(d, g, i);
+    switch(task(g, i)){
+      case 'wolves': return consensus(d, g) != null && (g.ps[i].role !== 'white' || !whiteNight(g) || a.white != null);
+      case 'seer': return a.seer != null;
+      case 'guard': return a.guard != null;
+      case 'cupid': return !!a.cupid;
+      case 'girl': return !!a.girl;
+      case 'witch': { const v = consensus(d, g); return v != null && !!a.wd && a.saw === v; }
+      default: return !!a.sus;
+    }
+  }
+  function stepDone(d, g){
+    const st = g.step;
+    switch(st.k){
+      case 'deal': return g.ps.every(p => (d.players[p.pid] || {}).ok === g.gid);
+      case 'night': return aliveIdx(g).every(i => nightDone(d, g, i));
+      case 'captain': return aliveIdx(g).every(i => validAlive(g, actOf(d, g, i).v));
+      case 'vote': return voters(g).every(i => actOf(d, g, i).v != null);
+      case 'hunter': return st.who != null && actOf(d, g, st.who).h != null;
+      case 'successor': return st.from != null && actOf(d, g, st.from).c != null;
+      case 'dusk': return g.ps.some((p, i) => !!actOf(d, g, i).next);
+    }
+    return false;
+  }
+  function setStep(g, st){ g.step = Object.assign({ who: null, from: null }, st, { id: Math.max(now(), g.step.id + 1) }); }
+  function topOf(tally){
+    const ks = Object.keys(tally); if(!ks.length) return [];
+    const mx = Math.max(...ks.map(k => tally[k]));
+    return ks.filter(k => tally[k] === mx).map(Number);
+  }
+  /* Nach Todesfällen: Jäger schießt, Hauptmann bestimmt Nachfolger – dann Siegprüfung */
+  function queueAfter(g, dead){
+    const q = [];
+    dead.forEach(x => { if(g.ps[x.i].role === 'hunter') q.push({ k: 'hunter', who: x.i }); });
+    if(g.captain != null && dead.some(x => x.i === g.captain)){ q.push({ k: 'successor', from: g.captain }); g.captain = null; }
+    g.queue = q.concat(g.queue);
+  }
+  function proceed(g){
+    if(g.queue.length && g.queue[0].k === 'hunter'){ setStep(g, g.queue.shift()); return; }
+    const w = C.winner(g);
+    if(w){ g.winner = w; g.queue = []; setStep(g, { k: 'end' }); return; }
+    if(g.queue.length){ setStep(g, g.queue.shift()); return; }
+    const t = g.then; g.then = '';
+    if(t === 'dusk'){ setStep(g, { k: 'dusk' }); return; }
+    g.phase = { t: 'day', n: g.phase.n };
+    setStep(g, { k: g.captainRule && g.captain == null ? 'captain' : 'vote' });
+  }
+  function resolveNight(d, g){
+    const A = i => actOf(d, g, i);
+    let v = consensus(d, g);
+    if(v == null){   // „Nicht mehr warten“: Mehrheit der Werwolf-Stimmen, bei Gleichstand das Los
+      const tally = {};
+      wolvesIdx(g).forEach(i => { const t = A(i).w; if(validAlive(g, t) && !isWolf(g, t)) tally[t] = (tally[t] || 0) + 1; });
+      const top = topOf(tally); v = top.length ? anyOf(top) : null;
+    }
+    const gi = aliveRole(g, 'guard'), gt = gi != null ? A(gi).guard : null;
+    const prot = validAlive(g, gt) && gt !== g.lastProt ? gt : null;
+    const wi = aliveRole(g, 'witch'), wa = wi != null ? A(wi) : {}, wok = wi != null && !!wa.wd && wa.saw === v;
+    const heal = wok && g.potions.heal && v != null && !!wa.heal;
+    const poison = wok && g.potions.poison && validAlive(g, wa.poison) && wa.poison !== wi ? wa.poison : null;
+    const wh = aliveRole(g, 'white'), wt = wh != null && whiteNight(g) ? A(wh).white : null;
+    const white = validAlive(g, wt) && isWolf(g, wt) && wt !== wh ? wt : null;
+    if(g.phase.n === 1){
+      const ci = aliveRole(g, 'cupid'), cp = ci != null ? A(ci).cupid : null;
+      if(cp && validAlive(g, cp[0]) && validAlive(g, cp[1])) g.lovers = cp.slice();
+    }
+    const dead = [];
+    if(v != null){
+      if(prot === v || heal){ /* beschützt oder geheilt */ }
+      else if(g.ps[v].role === 'elder' && g.elder > 0) g.elder--;
+      else C.kill(g, v, 'wolves', dead);
+    }
+    if(heal) g.potions.heal = false;
+    if(white != null) C.kill(g, white, 'white', dead);
+    if(poison != null){ g.potions.poison = false; C.kill(g, poison, 'poison', dead); }
+    g.lastProt = prot;
+    g.ev = [{ t: 'night', n: g.phase.n, dead }];
+    g.then = 'day'; queueAfter(g, dead); proceed(g);
+  }
+  function electCaptain(d, g){
+    const votes = {}, tally = {};
+    aliveIdx(g).forEach(i => { const t = actOf(d, g, i).v; if(validAlive(g, t)){ votes[i] = t; tally[t] = (tally[t] || 0) + 1; } });
+    let top = topOf(tally); if(!top.length) top = aliveIdx(g);
+    g.captain = anyOf(top);
+    g.ev.push({ t: 'captain', n: g.phase.n, i: g.captain, votes, lot: top.length > 1 });
+    setStep(g, { k: 'vote' });
+  }
+  function resolveVote(d, g){
+    const votes = {}, tally = {}, cap = validAlive(g, g.captain) ? g.captain : null;
+    voters(g).forEach(i => {
+      const t = actOf(d, g, i).v; if(t == null || (t >= 0 && !validAlive(g, t))) return;
+      votes[i] = t; tally[t] = (tally[t] || 0) + (i === cap ? 2 : 1);
+    });
+    let top = topOf(tally);
+    if(top.length > 1 && cap != null && votes[cap] != null && top.includes(votes[cap])) top = [votes[cap]];   // Hauptmann entscheidet bei Gleichstand
+    const e = { t: 'vote', n: g.phase.n, votes, dead: [] };
+    if(top.length !== 1 || top[0] < 0){ e.none = true; e.tie = top.length > 1; }
+    else {
+      e.i = top[0];
+      if(g.ps[e.i].role === 'fool' && !g.fool){ g.fool = true; e.fool = e.i; }
+      else C.kill(g, e.i, 'vote', e.dead);
+    }
+    g.ev.push(e); g.then = 'dusk'; queueAfter(g, e.dead); proceed(g);
+  }
+  function shoot(d, g){
+    const h = g.step.who, t = h != null ? actOf(d, g, h).h : null, e = { t: 'shot', n: g.phase.n, by: h, dead: [] };
+    if(validAlive(g, t)){ e.i = t; C.kill(g, t, 'shot', e.dead); } else e.none = true;
+    g.ev.push(e); queueAfter(g, e.dead); proceed(g);
+  }
+  function succeed(d, g){
+    const f = g.step.from, t = f != null ? actOf(d, g, f).c : null;
+    if(validAlive(g, t)){ g.captain = t; g.ev.push({ t: 'succ', n: g.phase.n, from: f, i: t }); }
+    proceed(g);
+  }
+  function advance(force){
+    const d = D(); if(!d || !isHost()) return;
+    const g0 = d.meta.g; if(!g0 || g0.step.k === 'end') return;
+    if(!force && !stepDone(d, g0)) return;
+    const g = clone(g0);
+    switch(g.step.k){
+      case 'deal': setStep(g, { k: 'night' }); break;
+      case 'night': resolveNight(d, g); break;
+      case 'captain': electCaptain(d, g); break;
+      case 'vote': resolveVote(d, g); break;
+      case 'hunter': shoot(d, g); break;
+      case 'successor': succeed(d, g); break;
+      case 'dusk': g.phase = { t: 'night', n: g.phase.n + 1 }; setStep(g, { k: 'night' }); break;
+    }
+    if(g.step.k === 'end') record(g);
+    hostSet(m => { m.g = g; });
+  }
+  let tickT = null;
+  function tick(){
+    clearTimeout(tickT);
+    tickT = setTimeout(() => { const d = D(); if(d && isHost() && d.meta.g && stepDone(d, d.meta.g)) advance(false); }, 60);
+  }
+  function record(g){
+    if(!g.winner || g.winner === 'none' || (S.saved && S.saved.gid === g.gid)) return;
+    const ws = C.winSet(g);
+    const players = g.ps.map((p, i) => ({ playerId: pidFor(p.name), name: p.name, score: null, place: ws.has(i) ? 1 : 2, role: C.R(p.role).name }))
+      .sort((a, b) => a.place - b.place);
+    const rec = recordGame('werwolf', players, { startedAt: new Date(g.gid).toISOString(), winner: C.WIN[g.winner][3], note: 'mehrere Handys',
+      meta: { result: g.winner, nights: g.phase.n, multi: 1 } });
+    S.saved = { gid: g.gid, id: rec.id }; persist();
+  }
+
+  /* ---------- Abgleich ---------- */
+  let syncing = false, pending = false, timer = null, lastSync = 0;
+  const later = ms => { clearTimeout(timer); timer = setTimeout(sync, ms == null ? 300 : ms); };
+  function mutate(fn){
+    const g = GM(); if(!g) return;
+    fn(g.data); g.data = sanitize(g.data) || g.data; g.dirty = true; persist(); render(); later(80);
+  }
+  function hostSet(fn){ if(!isHost()) return; mutate(d => { fn(d.meta); d.meta.at = now(); }); }
+  async function sync(){
+    const g = GM(); if(!g) return;
+    if(syncing){ pending = true; return; }
+    const same = () => S.game === g;
+    let changed = false;
+    syncing = true; lastSync = now();
+    try{
+      const k = await keys(g.code);
+      for(let i = 0; i < 6; i++){
+        const r = await req('GET', '/' + k.id, k.auth);
+        if(!same()) return;
+        if(r.status === 404){ gone(); return; }
+        if(r.status !== 200 || !r.json) throw new Error('Server antwortet mit ' + r.status);
+        const rec = r.json;
+        if(rec.updated === g.seen && !g.dirty) break;
+        const remote = sanitize(await decryptPayload(k.enc, rec.data));
+        if(!remote) throw new Error('Daten auf dem Server sind ungültig');
+        if(!same()) return;
+        g.dirty = false;
+        const merged = merge(sanitize(g.data), remote);
+        if(now() - lastActivity(merged) > MAX_AGE){ await req('DELETE', '/' + k.id, k.auth).catch(() => {}); gone('Die Lobby war länger als einen Tag ungenutzt und wurde gelöscht.'); return; }
+        if(canon(merged) !== canon(g.data)){ g.data = merged; persist(); changed = true; }
+        if(canon(merged) === canon(remote)){ g.seen = rec.updated; persist(); break; }
+        const u = await req('PATCH', '/' + k.id, k.auth, { data: await encryptPayload(k.enc, merged), rev: (+rec.rev || 0) + 1 });
+        if(!same()) return;
+        if(u.status === 404){ gone(); return; }
+        if(u.status !== 200 || !u.json) throw new Error('Server antwortet mit ' + u.status);
+        g.seen = u.json.updated; persist();
+      }
+      if(g.err){ g.err = ''; persist(); changed = true; }
+      const me = g.data.players[S.me.id];
+      if(!me || me.left){ leave('Du wurdest aus der Lobby entfernt.'); return; }
+    }catch(e){
+      if(same()){ g.dirty = true; if(!g.err) changed = true; g.err = errText(e); persist(); }
+    }finally{
+      syncing = false;
+      if(changed && same()) render();
+      if(pending){ pending = false; later(150); }
+    }
+  }
+  function clear(){ S.game = null; S.saved = null; persist(); wake(false); }
+  function gone(msg){ if(!GM()) return; clear(); refresh(); info('Lobby beendet', msg || 'Die Lobby wurde gelöscht.'); }
+  function leave(msg){ clear(); refresh(); if(msg) notify(msg); }
+  function refresh(){
+    if(CUR === 'scr-wwm' && !GM()){ uiSet('wwDev', 'multi'); WW.openSetup(); }
+    else if(CUR === 'scr-wwm') render();
+    else if(CUR === 'scr-ww-setup') renderSetup();
+    else if(CUR === 'scr-spiele') renderSpiele();
+  }
+  /* Bildschirm bleibt an, solange eine Partie läuft (Safari ab iOS 16.4) */
+  let lock = null;
+  async function wake(on){
+    try{
+      if(on && !lock && navigator.wakeLock && document.visibilityState === 'visible'){ lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
+      if(!on && lock){ const l = lock; lock = null; await l.release(); }
+    }catch(e){ lock = null; }
+  }
+
+  /* ---------- Anzeige: Bausteine ---------- */
+  const nm = (g, i) => `<b>${e2(g.ps[i] ? g.ps[i].name : '?')}</b>`;
+  const ORDER = ['wolf', 'white', 'seer', 'witch', 'hunter', 'cupid', 'guard', 'girl', 'elder', 'fool', 'villager'];
+  const roleKeys = g => ORDER.filter(k => g.ps.some(p => p.role === k));
+  const mySus = (d, g) => { const p = d.players[S.me.id]; return p && p.sg === g.gid ? p.sus : {}; };
+  const seenMap = g => S.seen && S.seen.gid === g.gid ? S.seen.m : {};
+  function tagsFor(d, g){
+    const t = {}, sus = mySus(d, g), seen = seenMap(g);
+    g.ps.forEach((p, i) => { if(seen[i]) t[i] = '✓ ' + C.R(seen[i]).name; else if(sus[i]) t[i] = C.R(sus[i]).name + '?'; });
+    return t;
+  }
+  function grid(g, opts, sel, fn, o){
+    o = o || {};
+    const btn = i => { const dis = o.dis && o.dis[i], tag = o.tags && o.tags[i];
+      return `<button class="ww-p" aria-pressed="${sel.includes(i)}"${dis ? ' disabled' : ''} data-wwm="${fn}" data-i="${i}">${e2(g.ps[i].name)}${g.captain === i ? ' 🎖️' : ''}${dis ? `<small>${dis}</small>` : tag ? `<small>${tag}</small>` : ''}</button>`; };
+    return `<div class="ww-pick">${opts.map(btn).join('')}${o.none ? `<button class="ww-p none" aria-pressed="${sel.includes(-1)}" data-wwm="${fn}" data-i="-1">${o.none}</button>` : ''}</div>`;
+  }
+  const cta = (fn, label, on) => `<button class="primary wwm-cta" data-wwm="${fn}"${on ? '' : ' disabled'}>${label}</button>`;
+  const card = (icon, title, inner, cls) => `<div class="ww-card-step ${cls || 'day'}"><h2><span class="si">${icon}</span>${title}</h2>${inner}</div>`;
+  function prow(d, pid, right){
+    const i = Object.keys(d.players).sort().indexOf(pid);
+    return `<div class="prow"><span class="dot" style="background:${COLORS[Math.max(0, i) % COLORS.length]}"></span><span class="grow">${e2(nameOf(d, pid))}${pid === S.me.id ? ' <span class="me">(du)</span>' : ''}${pid === d.meta.host ? ' ★' : ''}</span>${right || ''}</div>`;
+  }
+  function roleCard(g, i){
+    const k = g.ps[i].role, r = C.R(k);
+    let extra = '';
+    if(r.team === 'wolf'){
+      const w = g.ps.map((p, j) => j).filter(j => j !== i && isWolf(g, j));
+      extra = `<p class="wwm-pack">${w.length ? 'Dein Rudel: ' + w.map(j => e2(g.ps[j].name)).join(', ') : 'Du bist der einzige Werwolf.'}</p>`;
+    }
+    return `<div class="role-card ww-card ${r.team}"><div class="ww-ci">${C.icon(k)}</div><div class="role-label">Deine Rolle</div><div class="role-name">${r.name}</div>
+      <div class="ww-team">${r.team === 'wolf' ? 'Team Werwölfe' : 'Team Dorf'}</div><p>${r.card}</p>${extra}</div>`;
+  }
+  let peek = false, peekGid = 0, susPick = null, pick = [], wDraft = null, lastSid = 0, doneAt = null;
+  const roleToggle = (g, me) => (peek ? roleCard(g, me) : '') + `<button class="ghost" data-wwm="peek">${peek ? 'Rolle verbergen' : 'Meine Rolle ansehen'}</button>`;
+  function hostLag(d, g){
+    if(isHost() || !doneAt || doneAt.id !== g.step.id || now() - doneAt.t < 15000) return '';
+    return `<button class="ghost" data-wwm="takeover">${e2(nameOf(d, d.meta.host))} antwortet nicht – selbst weitermachen</button>`;
+  }
+  function votesHtml(g, votes){
+    const ks = Object.keys(votes); if(!ks.length) return '';
+    return `<div class="wwm-votes">${ks.map(i => `<span>${e2(g.ps[i].name)} → ${votes[i] < 0 ? 'niemand' : e2(g.ps[votes[i]].name)}</span>`).join('')}</div>`;
+  }
+  function evHtml(g, e){
+    const dl = x => `<p>${C.deathLine(g, x)}</p>`;
+    switch(e.t){
+      case 'night': return `<div class="wwm-ev"><h3>🌅 Morgen ${e.n}</h3>${e.dead.length ? e.dead.map(dl).join('') : '<p>Heute Nacht ist niemand gestorben.</p>'}</div>`;
+      case 'captain': return `<div class="wwm-ev"><h3>🎖️ Hauptmann</h3><p>${nm(g, e.i)} ist Hauptmann${e.lot ? ' (per Los)' : ''}. Die Stimme zählt doppelt.</p>${votesHtml(g, e.votes)}</div>`;
+      case 'vote': return `<div class="wwm-ev"><h3>🗳️ Abstimmung</h3>${e.none ? `<p>${e.tie ? 'Gleichstand – heute' : 'Heute'} wird niemand hingerichtet.</p>`
+        : e.fool != null ? `<p>${nm(g, e.fool)} ist der Dorfdepp! ${e2(g.ps[e.fool].name)} bleibt am Leben, darf aber nicht mehr abstimmen.</p>` : e.dead.map(dl).join('')}${votesHtml(g, e.votes)}</div>`;
+      case 'shot': return `<div class="wwm-ev"><h3>🏹 Der Jäger</h3>${e.none ? `<p>${nm(g, e.by)} nimmt niemanden mit.</p>` : e.dead.map(dl).join('')}</div>`;
+      case 'succ': return `<div class="wwm-ev"><h3>🎖️ Neuer Hauptmann</h3><p>${nm(g, e.from)} bestimmt ${nm(g, e.i)}.</p></div>`;
+    }
+    return '';
+  }
+  const newsHtml = g => g.ev.length ? `<div class="wwm-news">${g.ev.map(e => evHtml(g, e)).join('')}</div>` : '';
+  function loveHtml(g, me){
+    if(!g.lovers) return '';
+    const [a, b] = g.lovers;
+    if(g.lovers.includes(me)){
+      const o = a === me ? b : a, mixed = C.teamOf(g, me) === 'lovers';
+      return `<div class="wwm-love">💞 Du bist verliebt in ${nm(g, o)}. Stirbt einer, stirbt der andere.${mixed ? ' Ihr seid in verschiedenen Teams – ihr gewinnt nur, wenn am Ende nur ihr zwei übrig seid.' : ''}</div>`;
+    }
+    return g.ps[me].role === 'cupid' ? `<div class="wwm-love">💘 Du hast ${nm(g, a)} und ${nm(g, b)} verliebt.</div>` : '';
+  }
+  function rolesList(g, title){
+    return `<div class="uno-sect">${title}</div><div class="ww-list">${g.ps.map((p, i) => `<div class="ww-row${p.alive ? '' : ' dead'}"><span class="ri">${C.icon(p.role)}</span>
+      <span class="rb"><b>${e2(p.name)}</b><small>${[C.R(p.role).name, g.lovers && g.lovers.includes(i) ? 'verliebt' : '', g.captain === i ? 'Hauptmann' : '', p.alive ? '' : C.CAUSE[p.cause]].filter(Boolean).join(' · ')}</small></span></div>`).join('')}</div>`;
+  }
+  function deadLine(g){
+    const dd = g.ps.filter(p => !p.alive);
+    return dd.length ? `<p class="wwm-graves">🪦 ${dd.map(p => `${e2(p.name)} (${C.R(p.role).name})`).join(', ')}</p>` : '';
+  }
+
+  /* ---------- Nacht ---------- */
+  function wolvesHtml(d, g, me, a){
+    const w = wolvesIdx(g), v = consensus(d, g), targets = aliveIdx(g).filter(i => !isWolf(g, i)), others = w.filter(i => i !== me), tags = {};
+    targets.forEach(t => { const by = w.filter(i => actOf(d, g, i).w === t).map(i => i === me ? 'du' : e2(g.ps[i].name)); if(by.length) tags[t] = '🐺 ' + by.join(', '); });
+    let h = `<p class="wwm-lead">🐺 ${others.length ? 'Dein Rudel: ' + others.map(i => nm(g, i)).join(', ') : 'Du bist der einzige Werwolf.'}</p>`;
+    const gi = aliveRole(g, 'girl'), ga = gi != null ? actOf(d, g, gi).girl : null;
+    if(ga && ga.p && ga.c) h += `<div class="wwm-alert">👧 ${nm(g, gi)} hat geblinzelt – das ist das kleine Mädchen!</div>`;
+    h += `<div class="ww-lbl">Wen fresst ihr heute Nacht?</div>` + grid(g, targets, a.w != null ? [a.w] : [], 'w', { tags });
+    h += v != null ? `<div class="wwm-ok">✓ Einig: ${nm(g, v)}</div>` : others.length ? '<p class="wwm-note">Ihr müsst euch auf dasselbe Opfer einigen.</p>' : '';
+    if(g.ps[me].role === 'white' && whiteNight(g))
+      h += `<div class="ww-lbl">Weißer Werwolf: Tötest du heute einen Werwolf?</div>` + grid(g, others, a.white != null ? [a.white] : [], 'white', { none: 'Niemanden' });
+    return h;
+  }
+  function susHtml(d, g, me, a){
+    const others = aliveIdx(g).filter(i => i !== me);
+    let h = `<div class="ww-lbl">🔎 Wen verdächtigst du?</div>` + grid(g, others, susPick != null ? [susPick] : [], 'susp', { tags: tagsFor(d, g) });
+    if(susPick != null && g.ps[susPick]){
+      const cur = mySus(d, g)[susPick];
+      h += `<div class="ww-lbl">Was ist ${e2(g.ps[susPick].name)} für dich?</div><div class="wwm-roles">${roleKeys(g).map(k =>
+        `<button class="ww-p" aria-pressed="${cur === k}" data-wwm="susr" data-r="${k}"><span class="ri">${C.icon(k)}</span>${C.R(k).name}</button>`).join('')}</div>`;
+    }
+    if(a.sus) h += '<div class="wwm-ok">✓ Notiert. Du kannst noch mehr notieren.</div>';
+    return h;
+  }
+  function witchHtml(d, g, me, a){
+    const v = consensus(d, g);
+    if(v == null) return '<p class="wwm-lead">🧪 Die Werwölfe suchen noch ihr Opfer … gleich bist du dran.</p>' + susHtml(d, g, me, {});
+    if(a.wd && a.saw === v){
+      const parts = [a.heal ? `Du heilst ${nm(g, v)}` : g.potions.heal ? 'Du heilst niemanden' : '', a.poison >= 0 ? `Du vergiftest ${nm(g, a.poison)}` : ''].filter(Boolean);
+      return `<p class="wwm-lead">🧪 Opfer der Werwölfe: ${nm(g, v)}</p><div class="wwm-ok">✓ ${parts.length ? parts.join(' und ') : 'Du tust heute nichts'}.</div>`;
+    }
+    if(!wDraft || wDraft.s !== g.step.id) wDraft = { s: g.step.id, heal: 0, poison: -1 };
+    const w = wDraft;
+    let h = `<p class="wwm-lead">🧪 Opfer der Werwölfe: ${nm(g, v)}</p>`;
+    h += g.potions.heal ? `<div class="ww-lbl">Heiltrank</div><div class="ww-seg"><button class="ww-p" aria-pressed="${!w.heal}" data-wwm="heal" data-v="0">Nicht heilen</button><button class="ww-p" aria-pressed="${!!w.heal}" data-wwm="heal" data-v="1">Heilen</button></div>`
+      : '<p class="wwm-note">Heiltrank verbraucht.</p>';
+    h += g.potions.poison ? `<div class="ww-lbl">Gifttrank</div>` + grid(g, aliveIdx(g).filter(i => i !== me), [w.poison], 'poison', { none: 'Niemanden vergiften' })
+      : '<p class="wwm-note">Gifttrank verbraucht.</p>';
+    return h + cta('witch', 'Fertig', true);
+  }
+  function nightHtml(d, g, me){
+    const t = task(g, me), a = actOf(d, g, me), al = aliveIdx(g);
+    let h = '';
+    switch(t){
+      case 'wolves': h = wolvesHtml(d, g, me, a); break;
+      case 'seer':
+        if(a.seer != null){ const s = a.seer, r = g.ps[s].role;
+          h = `<div class="ww-reveal${isWolf(g, s) ? ' wolf' : ''}"><span class="ri">${C.icon(r)}</span><b>${C.R(r).name}</b><small>${e2(g.ps[s].name)}</small></div>`; }
+        else h = `<div class="ww-lbl">🔮 Wessen Rolle willst du sehen?</div>` + grid(g, al.filter(i => i !== me), pick, 'pk', { tags: tagsFor(d, g) }) + cta('seer', 'Rolle ansehen', pick.length === 1);
+        break;
+      case 'guard':
+        h = `<div class="ww-lbl">🛡️ Wen beschützt du heute Nacht?</div>` + grid(g, al, a.guard != null ? [a.guard] : [], 'guard', { dis: g.lastProt != null ? { [g.lastProt]: 'letzte Nacht' } : {} })
+          + (a.guard != null ? `<div class="wwm-ok">✓ Du beschützt ${nm(g, a.guard)}.</div>` : '');
+        break;
+      case 'cupid':
+        h = a.cupid ? `<div class="wwm-ok">💘 ${nm(g, a.cupid[0])} und ${nm(g, a.cupid[1])} verlieben sich.</div>`
+          : `<div class="ww-lbl">💘 Wen verliebst du? Tippe zwei an.</div>` + grid(g, al, pick, 'pk2') + cta('cupid', 'Verlieben', pick.length === 2);
+        break;
+      case 'girl': {
+        const gr = a.girl;
+        if(!gr) h = `<p class="wwm-lead">👧 Die Werwölfe sind wach. Blinzelst du? Vielleicht erkennst du einen – aber sie könnten dich sehen.</p>
+          <div class="ww-seg"><button class="ww-p" data-wwm="girl" data-v="0">Lieber nicht</button><button class="ww-p" data-wwm="girl" data-v="1">Blinzeln</button></div>`;
+        else if(!gr.p) h = '<div class="wwm-ok">Du hast die Augen zugelassen.</div>';
+        else h = (gr.w != null ? `<div class="wwm-ok">Du erkennst ${nm(g, gr.w)} – ein Werwolf!</div>` : '<p class="wwm-lead">Zu dunkel – du hast niemanden erkannt.</p>')
+          + (gr.c ? '<div class="wwm-alert">Oh nein – die Werwölfe haben dich gesehen!</div>' : '<p class="wwm-note">Niemand hat dich bemerkt.</p>');
+        break;
+      }
+      case 'witch': h = witchHtml(d, g, me, a); break;
+      default: h = susHtml(d, g, me, a);
+    }
+    let out = card('🌙', 'Nacht ' + g.phase.n, '<p class="ww-hint">Schau nur auf dein eigenes Handy.</p>' + h, 'night');
+    if(nightDone(d, g, me)) out += waitNight(d, g);
+    return out;
+  }
+  function waitNight(d, g){
+    const open = aliveIdx(g).filter(i => !nightDone(d, g, i)).length;
+    return `<div class="impm-wait">${open ? `Warte auf die anderen … (noch ${open})` : 'Gleich wird es Morgen …'}</div>`
+      + (isHost() && open ? '<button class="ghost" data-wwm="force">Nicht mehr warten</button>' : '') + hostLag(d, g);
+  }
+  /* Geisterblick: Tote sehen, was nachts passiert */
+  function ghostNight(d, g){
+    const L = [], w = wolvesIdx(g), A = i => actOf(d, g, i), role = k => aliveRole(g, k), who = i => e2(g.ps[i].name);
+    if(w.length) L.push('🐺 ' + w.map(i => `${who(i)} → ${validAlive(g, A(i).w) ? who(A(i).w) : '…'}`).join(' · '));
+    const s = role('seer'); if(s != null && A(s).seer != null) L.push(`🔮 ${who(s)} prüft ${who(A(s).seer)}`);
+    const gd = role('guard'); if(gd != null && A(gd).guard != null) L.push(`🛡️ ${who(gd)} beschützt ${who(A(gd).guard)}`);
+    const c = role('cupid'); if(c != null && A(c).cupid) L.push(`💘 ${who(c)} verliebt ${who(A(c).cupid[0])} und ${who(A(c).cupid[1])}`);
+    const gi = role('girl'); if(gi != null && A(gi).girl) L.push(`👧 ${who(gi)} ${A(gi).girl.p ? 'blinzelt' : 'blinzelt nicht'}`);
+    const wi = role('witch'); if(wi != null && A(wi).wd) L.push(`🧪 ${who(wi)}: ${A(wi).heal ? 'heilt' : 'heilt nicht'}${A(wi).poison >= 0 ? `, vergiftet ${who(A(wi).poison)}` : ''}`);
+    return card('🌙', 'Nacht ' + g.phase.n, `<p class="ww-hint">Geisterblick – nur für Tote:</p>${L.length ? L.map(l => `<p class="wwm-ghost">${l}</p>`).join('') : '<p class="wwm-ghost">Noch ist nichts passiert.</p>'}`, 'night')
+      + waitNight(d, g);
+  }
+
+  /* ---------- Tag ---------- */
+  function voteHtml(d, g, me, cap){
+    const vs = cap ? aliveIdx(g) : voters(g), a = actOf(d, g, me), open = vs.filter(i => actOf(d, g, i).v == null);
+    let h = `<p class="wwm-lead">${cap ? 'Wählt einen Hauptmann. Seine Stimme zählt bei jeder Abstimmung doppelt.' : 'Diskutiert, wer ein Werwolf sein könnte – dann stimmt jeder ab.'}</p>`;
+    if(!cap) h += `<p class="ww-hint">${validAlive(g, g.captain) ? `Hauptmann ${nm(g, g.captain)} zählt doppelt und entscheidet bei Gleichstand.` : 'Bei Gleichstand wird niemand hingerichtet.'} Die Stimmen siehst du, wenn alle abgestimmt haben.</p>`;
+    if(vs.includes(me)) h += grid(g, aliveIdx(g).filter(i => cap || i !== me), a.v != null ? [a.v] : [], 'v', { none: cap ? '' : 'Niemand', tags: tagsFor(d, g) });
+    else h += `<p class="wwm-note">${g.ps[me].alive ? 'Als Dorfdepp darfst du nicht mehr abstimmen.' : 'Tote stimmen nicht ab.'}</p>`;
+    h += `<div class="impm-wait">${vs.length - open.length} von ${vs.length} haben abgestimmt${open.length ? ' · es fehlen: ' + open.map(i => e2(g.ps[i].name)).join(', ') : ''}</div>`;
+    if(isHost() && open.length && (a.v != null || !vs.includes(me))) h += '<button class="ghost" data-wwm="force">Nicht mehr warten</button>';
+    return card(cap ? '🎖️' : '🗳️', cap ? 'Hauptmann wählen' : 'Abstimmung', h + hostLag(d, g));
+  }
+  function dayHtml(d, g, me){
+    const st = g.step, al = aliveIdx(g);
+    switch(st.k){
+      case 'hunter':
+        if(st.who === me) return card('🏹', 'Du warst der Jäger', '<p class="wwm-lead">Du nimmst noch jemanden mit in den Tod. Auf wen schießt du?</p>'
+          + grid(g, al, pick, 'pk', { none: 'Niemanden' }) + cta('shoot', 'Schießen', pick.length === 1));
+        return card('🏹', 'Der Jäger', `<p class="wwm-lead">${nm(g, st.who)} war der Jäger und zielt …</p>${hostLag(d, g)}`);
+      case 'successor':
+        if(st.from === me) return card('🎖️', 'Dein Nachfolger', '<p class="wwm-lead">Du warst Hauptmann. Wer übernimmt?</p>' + grid(g, al, pick, 'pk') + cta('succ', 'Bestimmen', pick.length === 1));
+        return card('🎖️', 'Neuer Hauptmann', `<p class="wwm-lead">${nm(g, st.from)} bestimmt einen Nachfolger …</p>${hostLag(d, g)}`);
+      case 'captain': return voteHtml(d, g, me, true);
+      case 'vote': return voteHtml(d, g, me, false);
+      case 'dusk': {
+        const any = g.ps.some((p, i) => actOf(d, g, i).next);
+        return `<button class="primary wwm-cta" data-wwm="next"${any ? ' disabled' : ''}>${any ? 'Gleich wird es Nacht …' : '🌙 Es wird Nacht'}</button>${hostLag(d, g)}`;
+      }
+    }
+    return '';
+  }
+
+  /* ---------- Ansichten ---------- */
+  function dealHtml(d, g, me){
+    if((d.players[S.me.id] || {}).ok !== g.gid)
+      return peek ? roleCard(g, me) + cta('ok', 'Verstanden', true)
+        : '<button class="role-card impm-cover" data-wwm="peek"><div class="role-label">Deine Rolle</div><div class="role-name">Antippen</div><p>Nur für deine Augen</p></button><button class="primary" disabled>Verstanden</button>';
+    const open = g.ps.filter(p => (d.players[p.pid] || {}).ok !== g.gid);
+    return `<div class="impm-stage"><div class="hint">${open.length ? 'Warte, bis alle ihre Rolle kennen' : 'Alle bereit – gleich wird es Nacht'}</div></div>
+      <div class="plist">${g.ps.map(p => prow(d, p.pid, (d.players[p.pid] || {}).ok === g.gid ? '<span class="tick" aria-label="bereit">✓</span>' : '<span class="pend" aria-label="noch nicht">…</span>')).join('')}</div>
+      ${isHost() && open.length ? '<button class="ghost" data-wwm="force">Nicht mehr warten</button>' : ''}${hostLag(d, g)}
+      <p class="ww-hint">Nachts schaut jeder nur auf sein eigenes Handy. Wer keine Aufgabe hat, notiert eine Vermutung – so verrät das Tippen niemanden.</p>
+      ${roleToggle(g, me)}`;
+  }
+  function noses(d, g){
+    const rows = g.ps.map((p, i) => {
+      const pl = d.players[p.pid], sus = pl && pl.sg === g.gid ? pl.sus : {};
+      const ks = Object.keys(sus).map(Number).filter(j => j !== i && g.ps[j]);
+      const hit = ks.filter(j => sus[j] === g.ps[j].role || (sus[j] === 'wolf' && g.ps[j].role === 'white')).length;
+      return { i, hit, n: ks.length };
+    }).filter(r => r.n).sort((a, b) => b.hit - a.hit || a.n - b.n);
+    if(!rows.length) return '';
+    return `<div class="uno-sect">🔎 Spürnasen</div><div class="ww-list">${rows.map((r, k) => `<div class="ww-row"><span class="ri">${k === 0 && r.hit ? '🏅' : '🔎'}</span>
+      <span class="rb"><b>${e2(g.ps[r.i].name)}</b><small>${r.hit} von ${r.n} ${r.n === 1 ? 'Vermutung' : 'Vermutungen'} richtig</small></span></div>`).join('')}</div>`;
+  }
+  function endHtml(d, g){
+    const w = C.WIN[g.winner] || C.WIN.none, ws = C.winSet(g), nights = g.phase.n;
+    const rows = g.ps.map((p, i) => ({ p, i })).sort((a, b) => (ws.has(b.i) - ws.has(a.i)) || (b.p.alive - a.p.alive)).map(({ p, i }) =>
+      `<div class="ww-row${p.alive ? '' : ' dead'}${ws.has(i) ? ' win' : ''}"><span class="ri">${C.icon(p.role)}</span>
+        <span class="rb"><b>${e2(p.name)}</b><small>${[C.R(p.role).name, g.lovers && g.lovers.includes(i) ? 'verliebt' : '', p.alive ? '' : C.CAUSE[p.cause] + (p.when ? ' (' + p.when + ')' : '')].filter(Boolean).join(' · ')}</small></span>
+        ${ws.has(i) ? '<span class="tag" aria-label="Gewonnen">🏆</span>' : ''}</div>`).join('');
+    let h = newsHtml(g) + `<div class="ww-win"><div class="wi">${w[0]}</div><h2>${w[1]}!</h2><p>${w[2]} · ${nights} ${nights === 1 ? 'Nacht' : 'Nächte'}</p>
+      ${isHost() && S.saved && S.saved.gid === g.gid ? '<div class="ww-saved">✓ Im Verlauf gespeichert</div>' : ''}</div><div class="ww-list">${rows}</div>${noses(d, g)}`;
+    if(isHost()){
+      const k = counts(active(d).length, effCfg(d));
+      h += cta('start', k.err || 'Neue Partie', !k.err) + '<button class="ghost" data-wwm="lobby">Einstellungen ändern</button>';
+    }else h += `<div class="impm-wait">${e2(nameOf(d, d.meta.host))} startet die nächste Partie.</div>`;
+    return h;
+  }
+  function effCfg(d){ const c = d.meta.cfg; return c.auto ? Object.assign(C.suggest(active(d).length), { captain: c.captain }) : c; }
+  function counts(n, c){
+    const sp = C.SPECIAL.filter(k => c.roles[k]), vil = n - c.wolves - sp.length, wolfTeam = c.wolves + (c.roles.white ? 1 : 0);
+    const err = n < MIN ? `Noch ${MIN - n} Spieler nötig` : vil < 0 ? `Zu viele Rollen für ${n} Spieler` : wolfTeam * 2 >= n ? 'Zu viele Werwölfe' : '';
+    return { sp, vil, err };
+  }
+  function lobbyHtml(d){
+    const act = active(d), n = act.length, host = isHost(), c = effCfg(d), k = counts(n, c);
+    let h = `<div class="impm-card center"><div class="impm-lbl">Lobby-Code</div><div class="impm-code">${e2(GM().code)}</div><button class="ghost" data-wwm="share">Einladen</button></div>
+      <div class="uno-sect">Spieler · ${n}</div><div class="plist">${act.map(pid => prow(d, pid, host && pid !== S.me.id ? `<button class="del" data-wwm="kick" data-pid="${e2(pid)}" aria-label="${e2(nameOf(d, pid))} entfernen">✕</button>` : '')).join('')}</div>`;
+    const parts = [`${c.wolves} ${c.wolves === 1 ? 'Werwolf' : 'Werwölfe'}`].concat(k.sp.map(x => C.R(x).name));
+    if(k.vil > 0) parts.push(`${k.vil} Dorfbewohner`);
+    if(c.captain) parts.push('Hauptmann');
+    h += `<div class="uno-sect">Rollen</div><div class="ww-sum${k.err && n >= MIN ? ' bad' : ''}"><b>${parts.join(' · ')}</b>${k.err && n >= MIN ? `<p>${k.err}</p>` : ''}</div>`;
+    if(!host) return h + `<div class="impm-wait">${e2(nameOf(d, d.meta.host))} verteilt die Rollen.</div>`;
+    const maxW = Math.max(1, Math.floor((n - 1) / 2));
+    const row = x => `<button class="ww-role" aria-pressed="${!!c.roles[x]}" data-wwm="role" data-k="${x}"><span class="ri">${C.icon(x)}</span><span class="rb"><b>${C.R(x).name}</b><small>${C.R(x).short}</small></span><span class="rc"></span></button>`;
+    h += `<div class="ww-roles wwm-cfg"><div class="ww-role"><span class="ri">${C.icon('wolf')}</span><span class="rb"><b>Werwölfe</b><small>${C.R('wolf').short}</small></span>
+        <span class="ww-step"><button data-wwm="wm" aria-label="Ein Werwolf weniger"${c.wolves <= 1 ? ' disabled' : ''}>−</button><b>${c.wolves}</b><button data-wwm="wp" aria-label="Ein Werwolf mehr"${c.wolves >= maxW ? ' disabled' : ''}>+</button></span></div>
+      ${C.SPECIAL.map(row).join('')}
+      <button class="ww-role" aria-pressed="${!!c.captain}" data-wwm="cap"><span class="ri">🎖️</span><span class="rb"><b>Hauptmann wählen</b><small>Am ersten Tag gewählt, seine Stimme zählt doppelt.</small></span><span class="rc"></span></button></div>
+      ${c.auto ? '' : `<button class="ghost" data-wwm="sugg">Vorschlag für ${n} Spieler</button>`}
+      ${cta('start', k.err || 'Rollen verteilen', !k.err)}`;
+    return h;
+  }
+  function render(){
+    const g0 = GM(), body = $id('wwm-body'); if(!body) return;
+    if(!g0){ body.innerHTML = ''; return; }
+    const d = g0.data, g = d.meta.g;
+    $id('wwm-pill').textContent = g0.err ? '⚠︎ offline' : '';
+    if(!g){
+      $id('wwm-title').textContent = 'Werwolf · Lobby'; $id('wwm-sub').textContent = 'Code ' + g0.code;
+      body.innerHTML = lobbyHtml(d); wake(false); tick(); return;
+    }
+    if(g.step.id !== lastSid){ lastSid = g.step.id; susPick = null; pick = []; wDraft = null; }
+    if(g.gid !== peekGid){ peekGid = g.gid; peek = false; }
+    const me = myIdx(g), k = g.step.k;
+    $id('wwm-title').textContent = k === 'deal' ? 'Werwolf · Rollen' : k === 'end' ? 'Werwolf · Ende' : `Werwolf · ${k === 'night' ? 'Nacht' : 'Tag'} ${g.phase.n}`;
+    $id('wwm-sub').textContent = 'Code ' + g0.code + (k !== 'deal' && k !== 'end' ? ` · ${aliveIdx(g).length} von ${g.ps.length} leben` : '');
+    let h;
+    if(me < 0) h = '<div class="impm-stage"><div class="hint">Die Partie läuft schon.</div><div class="big-name">Gleich bist du dabei</div><div class="hint">Ab der nächsten Partie bekommst du eine Rolle.</div></div>';
+    else if(k === 'deal') h = dealHtml(d, g, me);
+    else if(k === 'end') h = endHtml(d, g);
+    else {
+      const dead = !g.ps[me].alive;
+      h = (dead ? '<div class="wwm-dead">🪦 Du bist tot – schau zu, aber verrate nichts.</div>' : '')
+        + (k !== 'night' ? newsHtml(g) + deadLine(g) : '') + loveHtml(g, me)
+        + (k === 'night' ? (dead ? ghostNight(d, g) : nightHtml(d, g, me)) : dayHtml(d, g, me))
+        + (dead ? rolesList(g, 'Alle Rollen') : roleToggle(g, me));
+    }
+    body.innerHTML = h;
+    wake(CUR === 'scr-wwm' && k !== 'end');
+    tick();
+  }
+  function renderSetup(){
+    const el = $id('ww-multi-panel'); if(!el) return;
+    const g = GM();
+    if(g){
+      el.innerHTML = `<div class="impm-card center"><div class="impm-lbl">Du bist in der Lobby</div><div class="impm-code">${e2(g.code)}</div><div class="impm-lbl">${active(g.data).length} Spieler</div></div>
+        <button class="primary" data-wwm="open">Zur Lobby</button>`;
+      return;
+    }
+    const names = (G.players || []).map(p => p.name).slice(0, 30);
+    const keep = { n: $id('wwm-name'), c: $id('wwm-code'), f: document.activeElement && document.activeElement.id };
+    if(keep.n) S.me.name = keep.n.value.slice(0, 24);
+    const code = keep.c ? keep.c.value : '';
+    el.innerHTML = `<p class="ww-hint wwm-intro">Jeder spielt am eigenen Handy – ohne Spielleitung. Nachts tippt jeder etwas, die Werwölfe einigen sich am Handy.</p>
+      <label class="impm-lbl" for="wwm-name">Dein Name</label>
+      <input class="impm-in" id="wwm-name" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="Name eingeben" value="${e2(S.me.name)}">
+      ${names.length ? `<div class="pchips">${names.map(n => `<button class="pchip${n === S.me.name ? ' on' : ''}" data-wwm="me" data-n="${e2(n)}">${e2(n)}</button>`).join('')}</div>` : ''}
+      <button class="primary" data-wwm="create">Lobby erstellen</button>
+      <div class="uno-sect">Oder mitspielen</div>
+      <input class="impm-in code" id="wwm-code" maxlength="7" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code">
+      <button class="ghost" data-wwm="join">Beitreten</button>
+      <div class="impm-msg" id="wwm-msg" hidden></div>`;
+    const c = $id('wwm-code');
+    c.value = code;
+    if(keep.f === 'wwm-name' || keep.f === 'wwm-code') $id(keep.f).focus();
+    c.addEventListener('input', () => { const v = normCode(c.value); if(c.value !== v) c.value = v; });
+    c.addEventListener('keydown', e => { if(e.key === 'Enter') act.join(); });
+  }
+  function msg(t){ const el = $id('wwm-msg'); if(el){ el.textContent = t || ''; el.hidden = !t; } }
+
+  /* ---------- Aktionen ---------- */
+  function readName(){
+    const inp = $id('wwm-name'), n = (inp ? inp.value : S.me.name).trim().slice(0, 24);
+    if(!n){ msg('Bitte zuerst deinen Namen eintragen.'); if(inp) inp.focus(); return ''; }
+    S.me.name = n; persist(); return n;
+  }
+  const newPlayer = name => ({ name, at: now(), left: false, leftAt: 0, ok: 0, act: null, sg: 0, sus: {} });
+  function enter(code, data, seen){
+    const old = data.players[S.me.id];
+    if(old){ old.name = S.me.name; old.at = now(); if(old.left){ old.left = false; old.leftAt = now(); } }
+    else data.players[S.me.id] = newPlayer(S.me.name);
+    S.game = { code, data: sanitize(data), seen: seen || '', dirty: true, err: '' };
+    persist(); show('scr-wwm'); sync();
+  }
+  /* eigene Aktion im aktuellen Schritt */
+  function myAct(fn){
+    const g = GG(); if(!g) return;
+    const sid = g.step.id;
+    mutate(d => { const p = d.players[S.me.id]; if(!p || !d.meta.g || d.meta.g.step.id !== sid) return;
+      if(!p.act || p.act.s !== sid) p.act = { s: sid }; fn(p.act); p.at = now(); });
+  }
+  function setSus(i, r){
+    const d = D(), g = GG(); if(!g || !g.ps[i] || (r !== '-' && !C.ROLES[r])) return;
+    const me = myIdx(g), night = g.step.k === 'night' && me >= 0 && g.ps[me].alive && task(g, me) === 'sus';
+    mutate(dd => { const p = dd.players[S.me.id]; if(!p) return;
+      if(p.sg !== g.gid){ p.sg = g.gid; p.sus = {}; }
+      if(r === '-') delete p.sus[i]; else p.sus[i] = r;
+      if(night && r !== '-'){ if(!p.act || p.act.s !== g.step.id) p.act = { s: g.step.id }; p.act.sus = 1; }
+      p.at = now(); });
+  }
+  function cfgSet(fn){
+    hostSet(m => { const c = m.cfg.auto ? Object.assign(C.suggest(active(D()).length), { captain: m.cfg.captain }) : m.cfg; fn(c); m.cfg = c; S.cfg = clone(c); persist(); });
+  }
+  function startGame(){
+    const d = D(); if(!d || !isHost()) return;
+    const act = active(d), n = act.length, c = effCfg(d), k = counts(n, c); if(k.err) return;
+    const bag = shuffle(Array(c.wolves).fill('wolf').concat(k.sp, Array(Math.max(0, k.vil)).fill('villager')));
+    const gid = now();
+    const g = { gid, ps: act.map((pid, i) => ({ pid, name: nameOf(d, pid), role: bag[i], alive: true, cause: null, when: '' })),
+      phase: { t: 'night', n: 1 }, step: { id: gid, k: 'deal' }, queue: [], then: '', lovers: null, lastProt: null,
+      potions: { heal: true, poison: true }, elder: 1, fool: false, captain: null, captainRule: !!c.captain, winner: null, ev: [] };
+    S.cfg = clone(d.meta.cfg); persist();
+    hostSet(m => { m.g = g; });
+  }
+  async function force(){
+    const g = GG(); if(!g || !isHost()) return;
+    if(!await dlg({ title: 'Nicht mehr warten?', text: 'Wer noch nichts getippt hat, setzt diesmal aus.', buttons: [{ label: 'Weiter', value: true, style: 'primary' }, { label: 'Warten', value: false, cancel: true }] })) return;
+    if(GG() && GG().step.id === g.step.id) advance(true);
+  }
+  function takeover(){ mutate(d => { d.meta.host = S.me.id; d.meta.at = now(); }); notify('Dein Handy wertet jetzt aus'); }
+  async function endManual(){
+    const v = await dlg({ title: 'Spiel beenden?', text: 'Wer hat gewonnen?', buttons: [
+      { label: 'Das Dorf', value: 'village', style: 'primary' }, { label: 'Die Werwölfe', value: 'wolves' },
+      { label: 'Ohne Ergebnis beenden', value: 'none' }, { label: 'Weiterspielen', value: null, cancel: true }] });
+    const g0 = GG(); if(!v || !g0 || !isHost() || g0.step.k === 'end') return;
+    const g = clone(g0); g.winner = v; g.queue = []; setStep(g, { k: 'end' }); record(g);
+    hostSet(m => { m.g = g; });
+  }
+  function notesSheet(){
+    const d = D(), g = GG(); if(!g) return;
+    const me = myIdx(g), sus = mySus(d, g), seen = seenMap(g), opts = roleKeys(g);
+    const rows = g.ps.map((p, i) => {
+      if(i === me) return '';
+      if(!p.alive || seen[i]) return `<div class="ww-as"><span class="ri">${C.icon(p.role)}</span><span class="nm">${e2(p.name)}</span><span class="wwm-known">${!p.alive ? '🪦 ' : '✓ '}${C.R(p.role).name}</span></div>`;
+      return `<label class="ww-as${sus[i] ? ' set' : ''}"><span class="ri">${sus[i] ? C.icon(sus[i]) : '❔'}</span><span class="nm">${e2(p.name)}</span>
+        <select class="edit-select ww-sel" data-wwms="${i}" aria-label="Vermutung zu ${e2(p.name)}"><option value="-">—</option>${opts.map(k => `<option value="${k}"${sus[i] === k ? ' selected' : ''}>${C.R(k).name}</option>`).join('')}</select></label>`;
+    }).join('');
+    openSheet(`<h2>Meine Vermutungen</h2><p class="ww-hint">Nur du siehst sie. Am Ende zeigt die App, wer am besten geraten hat.</p><div class="ww-assign">${rows}</div>
+      <button class="btn block" style="margin-top:14px" onclick="closeSheet()">Schließen</button>`);
+  }
+  function rolesSheet(){
+    const g = GG(); if(!g) return;
+    const n = {}; g.ps.forEach(p => n[p.role] = (n[p.role] || 0) + 1);
+    openSheet(`<h2>Rollen in dieser Partie</h2><div class="ww-guide-roles">${roleKeys(g).map(k => `<div><span class="ri">${C.icon(k)}</span><span><b>${n[k] > 1 ? n[k] + '× ' : ''}${C.R(k).name}</b>${C.R(k).card}</span></div>`).join('')}</div>
+      ${g.captainRule ? '<p class="ww-hint">Dazu: Hauptmann – am ersten Tag gewählt, seine Stimme zählt doppelt.</p>' : ''}
+      <button class="btn block" style="margin-top:16px" onclick="closeSheet()">Schließen</button>`);
+  }
+  function menu(){
+    const g0 = GM(); if(!g0) return;
+    const d = g0.data, g = d.meta.g, host = isHost(), me = myIdx(g), opts = [{ label: 'Einladen', tone: 'green', icon: 'share', run: () => act.share() }];
+    if(g && me >= 0 && g.step.k !== 'deal') opts.push({ label: 'Meine Vermutungen', hint: 'Wer hat welche Rolle?', tone: 'blue', icon: 'pencil', run: notesSheet });
+    if(g) opts.push({ label: 'Rollen in dieser Partie', tone: 'blue', icon: 'people', run: rolesSheet });
+    opts.push({ label: 'So geht Werwolf', tone: 'blue', icon: 'note', run: () => WW.guide() });
+    if(host && g && g.step.k !== 'end' && !stepDone(d, g)) opts.push({ label: 'Nicht mehr warten', hint: 'Wer noch nichts getippt hat, setzt aus', tone: 'blue', icon: 'stop', run: force });
+    if(!host) opts.push({ label: 'Gastgeber werden', hint: 'Dein Handy wertet dann aus', tone: 'blue', icon: 'person', run: hostTake });
+    if(host && g && g.step.k !== 'end') opts.push({ label: 'Spiel beenden', tone: 'red', icon: 'stop', run: endManual });
+    opts.push(host ? { label: 'Lobby löschen', tone: 'red', icon: 'trash', run: delLobby } : { label: 'Lobby verlassen', tone: 'red', icon: 'stop', run: leaveLobby });
+    optionsSheet('Lobby ' + g0.code, '', opts);
+  }
+  async function hostTake(){
+    const d = D(); if(!d) return;
+    if(!await dlg({ title: 'Gastgeber werden?', text: `Dann wertet dein Handy das Spiel aus statt das von ${nameOf(d, d.meta.host)}. Lass es dafür eingeschaltet.`, buttons: [{ label: 'Übernehmen', value: true, style: 'primary' }, { label: 'Abbrechen', value: false, cancel: true }] })) return;
+    if(D()) takeover();
+  }
+  async function delLobby(){
+    const g = GM(); if(!g) return;
+    if(!await dlg({ title: 'Lobby löschen?', text: 'Die Lobby wird für alle vom Server gelöscht.', buttons: [{ label: 'Löschen', value: true, style: 'danger' }, { label: 'Behalten', value: false, cancel: true }] })) return;
+    try{ const k = await keys(g.code), rr = await req('DELETE', '/' + k.id, k.auth); if(rr.status !== 204 && rr.status !== 404) throw new Error('Server antwortet mit ' + rr.status); leave('Lobby gelöscht'); }
+    catch(e){ info('Nicht gelöscht', `Der Server ist nicht erreichbar (${errText(e)}).`); }
+  }
+  async function leaveLobby(){
+    const g = GM(); if(!g) return;
+    if(!await dlg({ title: 'Lobby verlassen?', text: '', buttons: [{ label: 'Verlassen', value: true, style: 'danger' }, { label: 'Bleiben', value: false, cancel: true }] })) return;
+    const me = g.data.players[S.me.id]; if(me){ me.left = true; me.leftAt = now(); g.dirty = true; }
+    try{ await sync(); }catch(e){}
+    if(GM()) leave('Lobby verlassen');
+  }
+  const idx = el => +el.dataset.i;
+  const act = {
+    async create(){
+      const name = readName(); if(!name) return;
+      msg('');
+      try{
+        for(let i = 0; i < 5; i++){
+          const code = newCode(), k = await keys(code), data = { v: 1, meta: { host: S.me.id, at: now(), cfg: sanCfg(S.cfg), g: null }, players: {} };
+          data.players[S.me.id] = newPlayer(name);
+          const r = await req('POST', '', null, { id: k.id, auth: k.auth, data: await encryptPayload(k.enc, data), rev: 1 });
+          if(r.status === 400) continue;
+          if(r.status !== 200 || !r.json) throw new Error('Server antwortet mit ' + r.status);
+          enter(code, data, r.json.updated); return;
+        }
+        throw new Error('kein freier Code');
+      }catch(e){ msg(`Lobby konnte nicht angelegt werden (${errText(e)}).`); }
+    },
+    async join(codeArg){
+      const name = readName(); if(!name) return;
+      const inp = $id('wwm-code'), code = normCode(typeof codeArg === 'string' ? codeArg : inp ? inp.value : '');
+      if(code.length !== 6){ msg('Der Code hat 6 Zeichen.'); if(inp) inp.focus(); return; }
+      msg('');
+      try{
+        const k = await keys(code), r = await req('GET', '/' + k.id, k.auth);
+        if(r.status === 404){ msg('Keine Lobby mit diesem Code gefunden.'); return; }
+        if(r.status !== 200 || !r.json) throw new Error('Server antwortet mit ' + r.status);
+        const data = sanitize(await decryptPayload(k.enc, r.json.data)); if(!data) throw new Error('Daten ungültig');
+        enter(code, data, '');
+      }catch(e){ msg(`Beitreten nicht möglich (${errText(e)}).`); }
+    },
+    async share(){
+      const g = GM(); if(!g) return;
+      const text = `Werwolf – Lobby ${g.code}`, url = location.origin + location.pathname + '#ww=' + g.code;
+      try{ if(navigator.share){ await navigator.share({ text, url }); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+      try{ await navigator.clipboard.writeText(text + '\n' + url); notify('Link kopiert'); }catch(e){ notify('Code: ' + g.code); }
+    },
+    open(){ show('scr-wwm'); },
+    me(el){ const inp = $id('wwm-name'); if(inp){ inp.value = el.dataset.n; S.me.name = el.dataset.n; persist(); renderSetup(); } },
+    async kick(el){
+      const pid = el.dataset.pid, d = D(); if(!d || !isHost() || !d.players[pid]) return;
+      if(!await dlg({ title: nameOf(d, pid) + ' entfernen?', text: '', buttons: [{ label: 'Entfernen', value: true, style: 'danger' }, { label: 'Abbrechen', value: false, cancel: true }] })) return;
+      mutate(dd => { const p = dd.players[pid]; if(p){ p.left = true; p.leftAt = now(); } });
+    },
+    wm(){ cfgSet(c => { c.auto = false; c.wolves = Math.max(1, c.wolves - 1); }); },
+    wp(){ cfgSet(c => { c.auto = false; c.wolves = Math.min(Math.max(1, Math.floor((active(D()).length - 1) / 2)), c.wolves + 1); }); },
+    role(el){ const k = el.dataset.k; if(C.SPECIAL.includes(k)) cfgSet(c => { c.auto = false; c.roles[k] = !c.roles[k]; }); },
+    cap(){ cfgSet(c => { c.captain = !c.captain; }); },
+    sugg(){ cfgSet(c => { c.auto = true; }); },
+    start(){ startGame(); },
+    lobby(){ hostSet(m => { m.g = null; }); },
+    peek(){ peek = !peek; render(); },
+    ok(){ const g = GG(); if(!g) return; mutate(d => { const p = d.players[S.me.id]; if(p){ p.ok = g.gid; p.at = now(); } }); peek = false; render(); },
+    force(){ force(); },
+    takeover(){ takeover(); },
+    w(el){ myAct(a => { a.w = idx(el); }); },
+    white(el){ myAct(a => { a.white = idx(el); }); },
+    guard(el){ myAct(a => { a.guard = idx(el); }); },
+    pk(el){ pick = [idx(el)]; render(); },
+    pk2(el){ const i = idx(el); pick = pick.includes(i) ? pick.filter(x => x !== i) : pick.concat(i).slice(-2); render(); },
+    seer(){
+      const g = GG(); if(!g || pick.length !== 1) return;
+      const i = pick[0];
+      if(!S.seen || S.seen.gid !== g.gid) S.seen = { gid: g.gid, m: {} };
+      S.seen.m[i] = g.ps[i].role; persist();
+      myAct(a => { if(a.seer == null) a.seer = i; });
+    },
+    cupid(){ if(pick.length === 2){ const p = pick.slice(); myAct(a => { a.cupid = p; }); } },
+    girl(el){
+      const g = GG(); if(!g) return;
+      if(el.dataset.v === '1'){
+        const w = wolvesIdx(g), see = w.length && Math.random() < 0.5 ? anyOf(w) : null, caught = Math.random() < 0.3;
+        if(see != null){ if(!S.seen || S.seen.gid !== g.gid) S.seen = { gid: g.gid, m: {} }; S.seen.m[see] = g.ps[see].role; persist(); }
+        myAct(a => { if(!a.girl) a.girl = { p: 1, w: see, c: caught ? 1 : 0 }; });
+      }else myAct(a => { if(!a.girl) a.girl = { p: 0 }; });
+    },
+    heal(el){ if(wDraft){ wDraft.heal = el.dataset.v === '1' ? 1 : 0; render(); } },
+    poison(el){ if(wDraft){ wDraft.poison = idx(el); render(); } },
+    witch(){
+      const d = D(), g = GG(); if(!g) return;
+      const v = consensus(d, g), w = wDraft || {}; if(v == null) return;
+      myAct(a => { a.wd = 1; a.saw = v; a.heal = g.potions.heal && w.heal ? 1 : 0; a.poison = g.potions.poison && w.poison >= 0 ? w.poison : -1; });
+    },
+    susp(el){ const i = idx(el); susPick = susPick === i ? null : i; render(); },
+    susr(el){ if(susPick == null) return; const i = susPick; susPick = null; setSus(i, el.dataset.r); },
+    v(el){ myAct(a => { a.v = idx(el); }); },
+    shoot(){ if(pick.length === 1){ const t = pick[0]; myAct(a => { a.h = t; }); } },
+    succ(){ if(pick.length === 1){ const t = pick[0]; myAct(a => { a.c = t; }); } },
+    next(){ myAct(a => { a.next = 1; }); },
+    menu(){ menu(); },
+  };
+  document.addEventListener('click', ev => {
+    const el = ev.target.closest('[data-wwm]'); if(!el || el.disabled) return;
+    const fn = act[el.dataset.wwm]; if(fn) fn(el);
+  });
+  document.addEventListener('change', ev => {
+    const el = ev.target.closest('[data-wwms]'); if(!el) return;
+    setSus(+el.dataset.wwms, el.value);
+    const row = el.closest('.ww-as'); if(row){ row.classList.toggle('set', el.value !== '-'); const ri = row.querySelector('.ri'); if(ri) ri.innerHTML = el.value !== '-' ? C.icon(el.value) : '❔'; }
+  });
+  setInterval(() => {
+    if(!GM() || document.visibilityState !== 'visible') return;
+    const d = D(), g = d && d.meta.g;
+    if(g && !isHost() && CUR === 'scr-wwm' && stepDone(d, g)){
+      if(!doneAt || doneAt.id !== g.step.id) doneAt = { id: g.step.id, t: now(), shown: false };
+      else if(!doneAt.shown && now() - doneAt.t > 15000){ doneAt.shown = true; render(); }
+    }
+    if(syncing) return;
+    if((CUR === 'scr-wwm' && now() - lastSync > POLL) || now() - lastSync > 30000) sync();
+  }, 500);
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && GM()){ sync(); if(CUR === 'scr-wwm') render(); } });
+  function readHash(){
+    const mm = /[#&]ww=([A-Za-z0-9]{6})/.exec(location.hash || ''); if(!mm) return;
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+    const code = normCode(mm[1]);
+    if(GM()){ if(GM().code !== code) notify('Du bist noch in Lobby ' + GM().code); show('scr-wwm'); return; }
+    uiSet('wwDev', 'multi'); WW.openSetup();
+    const inp = $id('wwm-code'); if(inp) inp.value = code;
+    if(S.me.name) act.join(code); else { msg('Trag deinen Namen ein und tippe auf „Beitreten“.'); const n = $id('wwm-name'); if(n) n.focus(); }
+  }
+  window.addEventListener('hashchange', readHash);
+  return {
+    active: () => !!GM(),
+    render, renderSetup,
+    runLabel(){
+      const g0 = GM(); if(!g0) return '';
+      const g = g0.data.meta.g; if(!g) return 'Lobby ' + g0.code;
+      const k = g.step.k;
+      return (k === 'deal' ? 'Rollen' : k === 'end' ? 'Ende' : (k === 'night' ? 'Nacht ' : 'Tag ') + g.phase.n) + ' · ' + g0.code;
+    },
+    boot(){ readHash(); if(GM()) sync(); },
+  };
+})();
+/* Werwolf: ein Handy (Spielleitung) oder mehrere Handys (Lobby über den Pi) */
+function wwDev(m){ uiSet('wwDev', m); wwDevRender(); }
+function wwDevRender(){
+  const one = $id('ww-dev-one'); if(!one) return;
+  const multi = UI.wwDev === 'multi';
+  one.classList.toggle('on', !multi); $id('ww-dev-multi').classList.toggle('on', multi);
+  $id('ww-one-panel').hidden = multi; $id('ww-multi-panel').hidden = !multi;
+  if(multi){ $id('ww-setup-sub').textContent = 'Jeder am eigenen Handy · mindestens 5'; WWM.renderSetup(); }
+}
 
 /* ==================== STIRNRATEN ====================
    Ein Handy. Wer dran ist, hält das Handy an die Stirn (Bildschirm zu den anderen), die anderen erklären.
@@ -5844,7 +6829,7 @@ function renderSpiele(){
   $id('games-list').innerHTML =
     card('openFlip7()', 'var(--yellow)', '7', 'Flip7', `Punktezähler · Erster bei ${f7Goal()} gewinnt`, r.flip7)
     + card('openImposter()', 'var(--coral)', '🕵️', 'Imposter', 'Einer kennt das Wort nicht · Findet ihn!', IMPM.runLabel())
-    + card('openWerwolf()', 'var(--violet)', '🐺', 'Werwolf', 'Rollen wählen · Spielleitung Schritt für Schritt', WW.runLabel())
+    + card('openWerwolf()', 'var(--violet)', '🐺', 'Werwolf', 'Mit Spielleitung oder jeder am eigenen Handy', WWM.runLabel() || WW.runLabel())
     + card('openStirn()', 'var(--mint)', '🤔', 'Stirnraten', 'Handy an die Stirn · die anderen erklären', SR.runLabel())
     + card('openTracker()', 'var(--blue)', '🎯', 'Punkte-Tracker', 'Für alle Brett- &amp; Kartenspiele', r.tracker)
     + card('openUno()', 'var(--coral)', '🎴', 'Uno-Punktetracker', 'Rundenweise zählen bis zum Ziel', r.uno)
@@ -6480,6 +7465,7 @@ Promise.all([loadState(), trLoad(), unoLoad(), pkLoad()]).then(() => {
   else syncAll();
   kontoStart();
   IMPM.boot();
+  WWM.boot();
 });
 
 </script>
