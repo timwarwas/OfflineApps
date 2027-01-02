@@ -513,6 +513,25 @@ a.gi:active,button.gi:active,label.gi:active{background:var(--rim-soft)}
 .lt-preview-box{box-shadow:0 1px 2px rgba(23,32,51,.08),0 8px 24px rgba(23,32,51,.10);border:1px solid var(--line)}
 @media (prefers-color-scheme: dark){.lt-preview-box{box-shadow:0 8px 24px rgba(0,0,0,.4);border-color:transparent}}
 .tap-hint{color:var(--speckle);opacity:1;font-weight:400}
+/* Lizenzen & Hinweise (02.01.2027) */
+.menu-foot{margin:26px 0 6px;text-align:center}
+.foot-link{min-height:44px;padding:0 16px;background:none;border:0;color:var(--speckle);font:500 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.foot-link:active{opacity:.6}
+.hw-card{padding:4px 16px}
+.hw-card p{margin:12px 0;font-size:15px;line-height:1.5;color:var(--ink)}
+.hw-card p + p{margin-top:0}
+.hw-card a,.hw-body a{color:var(--rim);text-underline-offset:2px}
+.hw-lic + .hw-lic{border-top:1px solid var(--line)}
+.hw-lic summary{list-style:none;display:flex;align-items:center;min-height:60px;padding:0 14px 0 16px;cursor:pointer}
+.hw-lic summary::-webkit-details-marker{display:none}
+.hw-lic summary .gbody{display:flex;align-items:center;gap:10px;width:100%}
+.hw-lic summary .glbl{flex:1;display:flex;flex-direction:column;font-weight:600;color:var(--ink)}
+.hw-lic summary .glbl small{font-weight:400;font-size:13px;color:var(--speckle);margin-top:2px}
+.hw-lic summary .gchev{width:16px;height:16px;flex-shrink:0;color:var(--speckle);transition:transform .2s}
+.hw-lic[open] summary .gchev{transform:rotate(90deg)}
+.hw-body{padding:0 16px 14px}
+.hw-body p{margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--ink)}
+.hw-body pre{margin:0;padding:12px;border-radius:12px;background:var(--surface2);white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--speckle)}
 </style>
 </head>
 <body>
@@ -557,6 +576,71 @@ a.gi:active,button.gi:active,label.gi:active{background:var(--rim-soft)}
       <span class="gbody"><span class="glbl">Mitteilungen<small id="push-row-sub">Kochtimer, Einladungen &amp; Co.</small></span><span class="gval" id="push-row-val">Aus</span><svg class="gchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
   </div>
+  <div class="menu-foot"><button class="foot-link" id="hinweise-link" onclick="show('scr-hinweise')">Lizenzen &amp; Hinweise</button></div>
+</div>
+
+<!-- ========== LIZENZEN & HINWEISE (02.01.2027) ========== -->
+<div class="screen" id="scr-hinweise">
+  <header>
+    <button class="back" onclick="show('scr-menu')" aria-label="Zurück">‹</button>
+    <div>
+      <h1>Lizenzen &amp; Hinweise</h1>
+      <div class="sub">Fremde Bausteine, Dienste, Datenschutz</div>
+    </div>
+  </header>
+  <h3 class="ghead">Diese Sammlung</h3>
+  <div class="glist hw-card"><p>Privates Hobbyprojekt ohne kommerzielle Zwecke – ohne Werbung, ohne Tracking, ohne Cookies. Alle Apps sind selbst entwickelt, die App-Symbole selbst gestaltet; angezeigt werden nur die Schriften und Emojis deines Geräts.</p>
+    <p><a href="https://github.com/timwarwas/OfflineApps" target="_blank" rel="noopener">Quellcode auf GitHub</a></p></div>
+
+  <h3 class="ghead">Fremde Software</h3>
+  <div class="glist">
+    <details class="hw-lic">
+      <summary><span class="gbody"><span class="glbl">QRCode.js 1.0.0<small>davidshimjs · MIT-Lizenz</small></span><svg class="gchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></summary>
+      <div class="hw-body"><p>Erzeugt den QR-Code bei „Seite teilen“ im Hauptmenü und wird nur dann von cdnjs.cloudflare.com geladen. Enthält „QR Code for JavaScript“, © 2009 Kazuhiko Arase (MIT-Lizenz). „QR Code“ ist eine eingetragene Marke der DENSO WAVE INCORPORATED. <a href="https://github.com/davidshimjs/qrcodejs" target="_blank" rel="noopener">Projektseite</a></p>
+        <pre>The MIT License (MIT)
+
+Copyright (c) davidshimjs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></div>
+    </details>
+    <details class="hw-lic">
+      <summary><span class="gbody"><span class="glbl">Leaflet 1.9.4<small>© Volodymyr Agafonkin, CloudMade · BSD-2-Clause</small></span><svg class="gchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></summary>
+      <div class="hw-body"><p>Zeigt die Karte in „Verstecken“ und wird nur dann von unpkg.com geladen. <a href="https://leafletjs.com" target="_blank" rel="noopener">leafletjs.com</a></p>
+        <pre>BSD 2-Clause License
+
+Copyright (c) 2010-2023, Volodymyr Agafonkin
+Copyright (c) 2010-2011, CloudMade
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></div>
+    </details>
+  </div>
+
+  <h3 class="ghead">Karten in „Verstecken“</h3>
+  <div class="glist hw-card">
+    <p><b>OpenStreetMap</b> – Kartendaten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>, verfügbar unter der Open Database License (ODbL); Kartenkacheln der OpenStreetMap Foundation.</p>
+    <p><b>OpenTopoMap</b> – Kartendarstellung © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC-BY-SA 3.0</a>); Daten © OpenStreetMap-Mitwirkende, SRTM.</p>
+    <p><b>Satellit</b> – Powered by <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a>. Quelle: Esri, Maxar, Earthstar Geographics und die GIS User Community.</p>
+    <p><b>Dunkel</b> – Kartendarstellung © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>; Daten © OpenStreetMap-Mitwirkende.</p>
+  </div>
+
+  <h3 class="ghead">Datenschutz</h3>
+  <div class="glist hw-card">
+    <p>Deine Eingaben bleiben auf deinem Gerät. Nur wenn du Konto, Teilen/Abgleich, Mitteilungen oder „Verstecken“ nutzt, gehen Daten an den eigenen Server der Sammlung – dort liegen sie nur verschlüsselt.</p>
+    <p>Beim Aufruf verarbeitet GitHub (GitHub Pages, Hosting) technisch nötige Daten wie deine IP-Adresse. Nur wenn du die jeweilige Funktion nutzt, erhalten deine IP-Adresse außerdem: Cloudflare (QR-Code), unpkg und die Kartendienste oben (Karte in „Verstecken“) sowie Apple bzw. Google (Zustellung von Mitteilungen).</p>
+    <p>Der alte Abgleich der Essensplanung über ein eigenes privates GitHub-Repository speichert die Daten dort – nur falls er noch eingerichtet ist. Links zu PayPal, Karten-Apps oder KI-Diensten öffnen erst beim Antippen die Seite des jeweiligen Anbieters.</p>
+  </div>
+  <p class="gfoot">Stand: 02.01.2027</p>
 </div>
 
 <!-- ========== KONTO: ANMELDEN ========== -->
@@ -2783,6 +2867,7 @@ function ltPrint(){
         ${P}.p-attach{margin-top:10mm;font-size:${Math.max(8,size-1)}pt;page-break-inside:avoid}
         ${P}.p-attach b{display:block;margin-bottom:1mm}
       }
+    
     </style>${ltBuildPreviewHTML()}`;
   document.body.appendChild(host);
   const done=()=>{ window.removeEventListener('afterprint',done); setTimeout(()=>{ const h=document.getElementById('lt-print'); if(h) h.remove(); },300); };
@@ -3540,6 +3625,13 @@ function pushTest(){
 Push.onChange(pushRender);
 Konto.onChange(pushRender);
 window.addEventListener('hashchange', pushHash);
+/* Lizenzen & Hinweise: direkt aufrufbar über #hinweise */
+function hinweiseHash(){
+  if(location.hash!=='#hinweise') return;
+  try{ history.replaceState(null, '', location.pathname+location.search); }catch(e){}
+  show('scr-hinweise');
+}
+window.addEventListener('hashchange', hinweiseHash);
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') pushRender(); });
 
 /* ---------- Start ---------- */
@@ -3552,6 +3644,7 @@ kontoBgSync();
 kontoInvRefresh();
 pushRender();
 pushHash();
+hinweiseHash();
 Push.sync().catch(()=>{});
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

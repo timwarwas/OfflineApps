@@ -717,10 +717,10 @@ function tickText() {
 
 /* ---------- Karte (Leaflet, wird erst für Sucher aus dem Netz geladen) ---------- */
 const LAYERS = [
-  { key: 'osm', name: 'OSM', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', max: 19, attr: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' },
-  { key: 'topo', name: 'Topo', url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', max: 17, attr: '© OpenStreetMap, SRTM · <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' },
-  { key: 'sat', name: 'Satellit', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', max: 19, attr: 'Esri, Maxar, Earthstar Geographics' },
-  { key: 'dunkel', name: 'Dunkel', url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', sub: 'abcd', max: 20, attr: '© OpenStreetMap © <a href="https://carto.com/attributions">CARTO</a>' },
+  { key: 'osm', name: 'OSM', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', max: 19, attr: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende' },
+  { key: 'topo', name: 'Topo', url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', max: 17, attr: 'Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende, SRTM · Darstellung © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' },
+  { key: 'sat', name: 'Satellit', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', max: 19, attr: 'Powered by <a href="https://www.esri.com">Esri</a> · Quelle: Esri, Maxar, Earthstar Geographics und die GIS User Community' },
+  { key: 'dunkel', name: 'Dunkel', url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', sub: 'abcd', max: 20, attr: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende © <a href="https://carto.com/attributions">CARTO</a>' },
 ];
 const Karte = (() => {
   const CDN = 'https://unpkg.com/leaflet@1.9.4/dist/';
